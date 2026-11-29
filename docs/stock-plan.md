@@ -4,6 +4,8 @@
 
 ## 0. En bref
 
+> **Mise à jour du 29/11** : lancement de la publicité repoussé au lundi 04/01/2027, site ouvert aux commandes entre-temps. Le calendrier du § 6 se décale : commander le stock de départ (au minimum les produits A, 841 €) au plus tard le **lundi 14/12** (reçu le 21/12, avant la fermeture de fin d'année de Roly, à confirmer), et non plus le 24/11 ; renfort de janvier décidé vers le 28/12 selon les commandes de décembre. Les dates de Noël (10/12, 16/12) ne valent que pour les commandes reçues d'ici là.
+
 1. **Sans stock, le délai standard de 7 jours ouvrés tient, mais pile.** 5 jours pour recevoir Roly + 2 jours d'impression = 7. Il n'y a aucune marge : un jour de retard chez Roly, une commande Roly passée le lendemain ou une rupture chez Roly, et la date annoncée est ratée.
 2. **Aujourd'hui, le site promet deux choses impossibles sans stock** : l'express en 4 jours (sans stock, il faut au moins 7 jours) et le textile vierge « expédié sous 2 jours » (il en faut 5 à 6). Il les affiche pour tous les articles parce qu'aucun stock n'est saisi.
 3. **Décision : un petit stock « de service », pas un stock « de volume ».** Il sert à l'express, aux commandes de 1 à 5 pièces, au textile vierge, aux échantillons et à la sécurité de Noël, sur 21 produits : 10 en stock permanent (A) et 11 en petit stock tampon (B). Les 20 autres produits (C), les couleurs rares, les tailles 4XL et 5XL et les grosses commandes d'équipe restent 100 % à la commande, en 7 jours.

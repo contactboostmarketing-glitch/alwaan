@@ -34,6 +34,13 @@ Aucun.
 
 ---
 
+## 29/11/2026 : lancement repoussé au lundi 04/01/2027 (décision du gérant)
+- **Pas de publicité en décembre.** Les 3 campagnes (Marque, Search pro, Shopping) ne doivent pas diffuser avant le 04/01/2027 : date de début des campagnes mise au 04/01 (ou campagnes en pause jusque-là). Les éléments « Noël » (annonces, extensions, règle « Noël pro ») deviennent sans objet ; la règle du 21/12 (passage à 10 €/j) est à supprimer, celle du 04/01 6 h (30 € / 8 € / 2 €) est conservée.
+- **Le site reste ouvert aux commandes** pendant le report (référencement naturel, fiches gratuites Google Shopping, réseau du gérant). L'express reste masqué tant qu'aucun stock n'est saisi.
+- **Budget** : décembre 0 € (au lieu de 980 €) ; janvier 1 050 € et février 1 225 € inchangés, à confirmer au lancement. Les prévisions de `docs/ads-strategie.md` § 7 se décalent d'un mois (S1 = semaine du 04/01). On perd la saison de Noël mais on lance sur le pic des commandes de pros (janvier).
+- **Rappels reprogrammés** : contrôle de lancement le 04/01/2027 à 8 h 10, point seuil d'arrêt le 14/01/2027 à 8 h 40 (400 € sans commande → pause hors marque).
+- **Stock** (`docs/stock-plan.md`) : commander le stock de départ (produits A, 841 €) au plus tard le **lundi 14/12** pour une réception le 21/12, avant la fermeture de fin d'année de Roly (à confirmer) ; saisir le stock à réception.
+
 ## 23/11/2026 (nuit) : recalage sur les données Semrush
 
 **Données lues (Semrush, environ 7 700 unités consommées sur ce passage, 40 150 restantes)** : volumes Belgique sur 36 mots-clés ; concurrents payants de maboutiquepro.com ; mots-clés achetés par th4.com, teamshirts.fr et vetementpro.com (30 chacun) ; variantes en requête large de « vetement de travail personnalisé », « polo entreprise », « gilet personnalisé », « logo entreprise vetement », « tablier personnalisé » ; volumes FR de 42 mots-clés candidats ; 10 textes d'annonces de maboutiquepro.com. Plus les données du coordinateur (57 mots-clés FR, annonceurs, maboutiquepro et graphywest). Bruts dans `docs/semrush/`.
