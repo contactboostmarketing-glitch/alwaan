@@ -1,6 +1,6 @@
 # alwaan
 
-> alwaan personnalise des vêtements professionnels à votre logo, imprimés en DTF, dès 1 pièce, avec maquette en direct sur le site. Livraison en France et en Belgique en 7 jours ouvrés (4 en express).
+> alwaan personnalise des vêtements professionnels à votre logo, imprimés en DTF, dès 1 pièce, avec maquette en direct sur le site. Livraison en France et en Belgique en 7 jours ouvrés (4 en express, si tout le panier est en stock à l'atelier).
 
 - Clients : entreprises, artisans, commerçants, restaurants, hôtels, BTP et logistique, associations, clubs, particuliers.
 - Technique : impression DTF (Direct To Film), toutes couleurs, tous textiles, sans minimum ni frais de préparation.
@@ -17,6 +17,8 @@
 - [Gilets de sécurité et vêtements haute visibilité personnalisés](https://alwaan.fr/vetements/haute-visibilite-personnalisee)
 - [Sweats personnalisés](https://alwaan.fr/vetements/sweats-personnalises)
 - [Vestes, polaires et softshells personnalisées](https://alwaan.fr/vetements/vestes-personnalisees)
+- [Flocage de t-shirt (réalisé en DTF, dès 1 pièce, prix et délais)](https://alwaan.fr/flocage-t-shirt)
+- [Bonnet personnalisé à votre logo (prix par palier, coloris, délais)](https://alwaan.fr/bonnet-personnalise)
 
 ## Métiers
 - [Restauration](https://alwaan.fr/metiers/restauration)

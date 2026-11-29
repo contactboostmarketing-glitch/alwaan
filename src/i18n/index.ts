@@ -4,6 +4,7 @@ import { ROLY_INFO } from '@/lib/rolyInfo';
 import { COLOR_NAMES, getCategory, getSector, zonesFor, type Category, type Product, type Sector, type Zone } from '@/lib/catalog';
 import { CATEGORIES_EN, COLOR_EN, GENERAL_FAQ_EN, PRODUCTS_EN, SECTORS_EN, ZONE_EN } from './catalog-en';
 import { EN } from './en';
+import { LANDINGS } from '@/lib/landings';
 
 export type Lang = 'fr' | 'en';
 export const langOf = (path: string | null | undefined): Lang => (path === '/en' || path?.startsWith('/en/') ? 'en' : 'fr');
@@ -16,7 +17,7 @@ export function tr(lang: Lang, fr: string, vars?: Record<string, string | number
 }
 
 // Correspondance des adresses françaises → anglaises. Les pages non traduites (guides, CGV…) restent en français.
-const MAP: [string, string][] = [['/vetements/', '/en/clothing/'], ['/produits/', '/en/products/'], ['/metiers/', '/en/industries/'], ['/panier', '/en/cart'], ['/assistant', '/en/assistant'], ['/faq', '/en/faq'], ['/devis', '/en/quote'], ['/compte', '/en/account'], ['/equipe/', '/en/team/'], ['/boutique/', '/en/shop/'], ['/lien-equipe', '/en/team-link'], ['/idees-cadeaux', '/en/gift-ideas'], ['/textile-vierge', '/en/blank-garments'], ['/notre-atelier', '/en/our-workshop'], ['/realisations', '/en/our-work'], ['/clubs-associations', '/en/clubs'], ['/recherche', '/en/search'], ['/vetements-de-travail-personnalises', '/en/custom-workwear']];
+const MAP: [string, string][] = [['/vetements/', '/en/clothing/'], ['/produits/', '/en/products/'], ['/metiers/', '/en/industries/'], ['/panier', '/en/cart'], ['/assistant', '/en/assistant'], ['/faq', '/en/faq'], ['/devis', '/en/quote'], ['/compte', '/en/account'], ['/equipe/', '/en/team/'], ['/boutique/', '/en/shop/'], ['/lien-equipe', '/en/team-link'], ['/idees-cadeaux', '/en/gift-ideas'], ['/textile-vierge', '/en/blank-garments'], ['/notre-atelier', '/en/our-workshop'], ['/realisations', '/en/our-work'], ['/clubs-associations', '/en/clubs'], ['/recherche', '/en/search'], ['/vetements-de-travail-personnalises', '/en/custom-workwear'], ...LANDINGS.map((l): [string, string] => [l.path, l.enPath])];
 export function href(lang: Lang, fr: string): string {
   if (lang === 'fr') return fr;
   if (fr === '/') return '/en';

@@ -52,7 +52,9 @@ Volumes = recherches mensuelles moyennes. KD = difficulté organique Semrush (0 
 
 ### Reportés : produit absent du catalogue
 - **Gilet sans manches** (bodywarmer) : gilet sans manche personnalisé 210 (KD 6), gilet sans manche personnalisable 70, gilet de travail sans manche personnalisable 50. À créer avec la catégorie, quand la sélection Roly sera importée (le guide de février est reporté d'autant).
-- **Doudoune** : doudoune personnalisable entreprise 210. **Bonnet** : bonnet personnalisable 320.
+- **Doudoune** : doudoune personnalisable entreprise 210.
+- ~~**Bonnet** : bonnet personnalisable 320~~ : le Bonnet Rosmal est au catalogue ; page `/bonnet-personnalise` en ligne le 29/11/2026 (voir le journal).
+- Page `/flocage-t-shirt` en ligne le 29/11/2026 (flocage tee shirt 4 400 et variantes). Le gérant a validé « flocage » pour notre service réalisé en DTF : le guide de janvier « DTF, flocage ou sérigraphie » est à revoir dans ce sens, sans concurrencer cette page.
 
 ### Écartés
 - Vêtements de travail **génériques** non marqués : vetement pro 8 100, vetement de travail 4 400, vêtements de travail 2 400 (KD 59), vetements pour professionnels 1 900. Ce sont des achats d'EPI et de chaussures.

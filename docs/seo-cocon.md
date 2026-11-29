@@ -11,6 +11,13 @@ chaque page mère renvoie vers ses filles. Les produits renvoient vers leur cat�
 |---|---|---|
 | /vetements-de-travail-personnalises (+ /en/custom-workwear) | vetement de travail personnalisé 480, vêtement personnalisé entreprise 590, personnalisation / personnalisable 210 + 210, tenue de travail personnalisée 110, vêtement logo entreprise 70 | Reçoit : accueil, pied de page, fil d'Ariane des catégories (« Vêtements »), guides, pages villes. Donne : 8 catégories, 4 métiers + clubs, 6 guides |
 
+## Niveau 2 bis : pages d'atterrissage (en ligne depuis le 29/11/2026)
+Filles d'une catégorie (fil d'Ariane : Vêtements › catégorie › page). Registre : `src/lib/landings.ts` ; contenu : `src/lib/landingContent.ts`.
+| Page | Requêtes visées (Semrush, volume/mois) | Liens |
+|---|---|---|
+| /bonnet-personnalise (+ /en/custom-beanie) | bonnet personnalisé 1 900, bonnet personnalisable 320, bonnet personnalisé logo 260, bonnet personnalisé entreprise 170 | Reçoit : Casquettes et bonnets, fiche Bonnet Rosmal, sweats, vestes et polaires, page hub, guide dtf-ou-broderie, pied de page. Donne : fiche produit (configurateur par coloris), BTP, clubs, événementiel, sweats, vestes, guides preparer-logo-impression, dtf-ou-broderie, impression-dtf-avantages |
+| /flocage-t-shirt (+ /en/t-shirt-printing) | flocage tee shirt 4 400, tee shirt flocage 1 600, flocage sur t-shirt 1 300, flocage tee-shirt 1 000, marquage textile 590, flocage textile 480 | Reçoit : T-shirts, fiches des 4 t-shirts, page hub, guides impression-dtf-avantages et t-shirt-personnalise-association-evenement, pied de page. Donne : 4 fiches t-shirts, T-shirts, haute visibilité, polos, sweats, casquettes, bonnet, lien d'équipe, clubs, guides prix et tailles |
+
 ## Niveau 2 : pages mères (en ligne)
 | Page | Requête principale visée | Guides rattachés |
 |---|---|---|

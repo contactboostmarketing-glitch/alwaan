@@ -9,6 +9,7 @@ export type Guide = {
   categories: string[]; // pages mères (slugs de catégories)
   sectors?: string[];
   related: string[]; // guides voisins
+  links?: [string, string][]; // autres pages reliées (pages d'atterrissage) : [libellé, adresse]
   intro: string;
   sections: { h2: string; p: string[] }[];
   faq: [string, string][];
@@ -23,6 +24,7 @@ export const GUIDES: Guide[] = [
     description: 'Le DTF (Direct To Film) imprime votre logo en couleurs sur tous les textiles, dès 1 pièce. Fonctionnement, durabilité, entretien et limites.',
     categories: ['polos-personnalises', 't-shirts-personnalises', 'casquettes-personnalisees'],
     related: ['dtf-ou-broderie', 'preparer-logo-impression', 'prix-vetement-personnalise-quantite'],
+    links: [['Flocage de t-shirt en DTF : prix et délais', '/flocage-t-shirt']],
     intro: 'Le DTF, pour « Direct To Film », est la technique que nous utilisons pour tous nos marquages. Elle permet d\'imprimer un logo en couleurs, avec des dégradés et des détails fins, sur presque tous les textiles, et sans minimum de commande.',
     sections: [
       { h2: 'Comment fonctionne l\'impression DTF', p: [
@@ -52,6 +54,7 @@ export const GUIDES: Guide[] = [
     description: 'Comparatif DTF et broderie : rendu, durabilité, prix, délais et quantité minimum, pour choisir le bon marquage selon votre logo et votre budget.',
     categories: ['polos-personnalises', 'casquettes-personnalisees', 'chemises-personnalisees'],
     related: ['impression-dtf-avantages', 'grammage-polo-travail', 'preparer-logo-impression'],
+    links: [['Bonnet personnalisé imprimé en DTF', '/bonnet-personnalise']],
     intro: 'La broderie et l\'impression DTF sont les deux techniques les plus courantes pour marquer une tenue professionnelle. Elles ne répondent pas aux mêmes besoins.',
     sections: [
       { h2: 'Le rendu', p: [
@@ -172,6 +175,7 @@ export const GUIDES: Guide[] = [
     categories: ['t-shirts-personnalises', 'casquettes-personnalisees'],
     sectors: ['evenementiel-associations'],
     related: ['prix-vetement-personnalise-quantite', 'taille-vetement-equipe', 'preparer-logo-impression'],
+    links: [['Flocage de t-shirt : prix et délais', '/flocage-t-shirt']],
     intro: 'Pour un événement, le t-shirt personnalisé fédère votre groupe et le rend visible. Trois questions guident le choix.',
     sections: [
       { h2: 'Usage unique ou durable ?', p: ['Pour un événement d\'un jour, un 150 g/m² suffit et reste le plus économique. Pour un club qui portera ses t-shirts toute la saison, préférez 180 g/m² ou plus.'] },

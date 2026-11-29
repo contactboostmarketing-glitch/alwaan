@@ -7,6 +7,7 @@ import { Breadcrumbs, Faq, LinkChips, MoreInfo, Perks, ProductCard } from '@/com
 import { guidesFor } from '@/lib/guides';
 import { CATEGORY_SEO } from '@/lib/categorySeo';
 import { PriceExamples } from '@/components/PriceExamples';
+import { landingLinks } from '@/lib/landings';
 import { categoryL, generalFaq, href, sectorL, tr, type Lang } from '@/i18n';
 import { alternates } from '@/i18n/seo';
 
@@ -49,6 +50,7 @@ export function CategoryView({ lang, slug }: { lang: Lang; slug: string }) {
           </Link>
         </div>
         <div className="seo1">
+          <LinkChips title={t('Voir aussi')} links={landingLinks(lang, { category: c.slug }).map(([l, to]): [string, string] => [l, href(lang, to)])} />
           {seo?.sections.map((x) => (
             <section key={x.h2}>
               <h2 className="mt">{x.h2}</h2>

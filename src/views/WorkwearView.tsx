@@ -91,7 +91,7 @@ const T = {
       ['Peut-on recevoir un échantillon avant une grande série ?', `Oui, dès ${SAMPLE_MIN} pièces : une pièce imprimée vous est envoyée pour validation avant la série, offerte. Comptez ${SAMPLE_EXTRA_DAYS} jours ouvrés de plus.`],
     ] as [string, string][],
     guidesH: 'Nos guides pour bien choisir', moreH: 'À voir aussi',
-    more: [['Notre atelier', '/notre-atelier'], ['Réalisations clients', '/realisations'], ['Livraison et délais', '/livraison'], ['Demander un devis', '/devis']] as [string, string][],
+    more: [['Flocage de t-shirt', '/flocage-t-shirt'], ['Bonnet personnalisé', '/bonnet-personnalise'], ['Notre atelier', '/notre-atelier'], ['Réalisations clients', '/realisations'], ['Livraison et délais', '/livraison'], ['Demander un devis', '/devis']] as [string, string][],
     service: 'Personnalisation de vêtements de travail', countries: ['France', 'Belgique'],
   },
   en: {
@@ -133,7 +133,7 @@ const T = {
       ['Can I get a sample before a large run?', `Yes, from ${SAMPLE_MIN} pieces: one printed piece is sent to you for approval before the run, free of charge. Allow ${SAMPLE_EXTRA_DAYS} extra business days.`],
     ] as [string, string][],
     guidesH: 'Our buying guides', moreH: 'See also',
-    more: [['Our workshop', '/notre-atelier'], ['Our work', '/realisations'], ['Delivery and lead times (FR)', '/livraison'], ['Request a quote', '/devis']] as [string, string][],
+    more: [['T-shirt printing', '/flocage-t-shirt'], ['Custom beanies', '/bonnet-personnalise'], ['Our workshop', '/notre-atelier'], ['Our work', '/realisations'], ['Delivery and lead times (FR)', '/livraison'], ['Request a quote', '/devis']] as [string, string][],
     service: 'Custom workwear printing', countries: ['France', 'Belgium'],
   },
 };

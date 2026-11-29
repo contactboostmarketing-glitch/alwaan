@@ -35,6 +35,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <Link href="/vetements-de-travail-personnalises">Vêtements de travail personnalisés</Link>
           {g.categories.map((c) => <Link key={c} href={`/vetements/${c}`}>{customName(getCategory(c)!)}</Link>)}
           {(g.sectors || []).map((s) => <Link key={s} href={`/metiers/${s}`}>{getSector(s)!.h1}</Link>)}
+          {(g.links || []).map(([label, to]) => <Link key={to} href={to}>{label}</Link>)}
           <b>À lire aussi</b>
           {g.related.map((r) => { const x = getGuide(r); return x ? <Link key={r} href={`/guides/${r}`}>{x.title}</Link> : null; })}
         </nav>
