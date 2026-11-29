@@ -1,5 +1,5 @@
 // English catalogue content (same products, prices and slugs as the French site).
-import type { Category, Product, Sector } from '@/lib/catalog';
+import { FREE_SHIPPING_HT, type Category, type Product, type Sector } from '@/lib/catalog';
 
 export const COLOR_EN: Record<string, string> = {
   '#ffffff': 'White', '#f2d33b': 'Yellow', '#e8892b': 'Orange', '#c8302f': 'Red', '#8b1e2d': 'Burgundy',
@@ -116,5 +116,5 @@ export const PRODUCTS_EN: Record<string, Pick<Product, 'name' | 'type' | 'compos
 export const HOME_EN_ABOUT = [
   'alwaan prints your workwear and promotional clothing with your logo: polo shirts, t-shirts, shirts, aprons, caps and EN ISO 20471 hi-vis garments. We equip restaurants, hotels, shops, tradespeople, construction and logistics companies, clubs and associations in France and Belgium.',
   'Printing is done in high-definition DTF: vivid colours, gradients and fine details, on light or dark fabric. Order from 1 piece, with no set-up fee. Printing gets cheaper automatically: 15% off from 5 pieces, 20% from 10 and 40% from 30, adding up all pieces carrying the same logo.',
-  'The mock-up is shown live with your logo, background removed automatically if needed. The approved mock-up is your print proof: the print reproduces it faithfully. Production in 7 working days, free delivery from €150 excl. VAT.',
+  `The mock-up is shown live with your logo, background removed automatically if needed. The approved mock-up is your print proof: the print reproduces it faithfully. Production in 7 working days, free delivery from €${FREE_SHIPPING_HT} excl. VAT.`,
 ];

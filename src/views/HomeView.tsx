@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CATEGORIES, GENERAL_FAQ, PRODUCTS, SECTORS, defaultColor, fromPrice, productsIn, defaultZone } from '@/lib/catalog';
+import { CATEGORIES, FREE_SHIPPING_HT, GENERAL_FAQ, PRODUCTS, SECTORS, defaultColor, fromPrice, productsIn, defaultZone } from '@/lib/catalog';
 import { Garment } from '@/components/Garment';
 import { Price } from '@/components/Price';
 import { Faq, Icon, MoreInfo, Perks, ProductCard } from '@/components/ui';
@@ -13,7 +13,7 @@ import { I } from '@/components/Icons';
 const ABOUT_FR = [
   'alwaan imprime vos vêtements de travail et vos textiles promotionnels à votre logo : polos, t-shirts, chemises, tabliers, casquettes et vêtements haute visibilité EN ISO 20471. Nous équipons les restaurants, hôtels, commerces, artisans, entreprises du BTP et de la logistique, clubs et associations en France et en Belgique.',
   'Le marquage est réalisé en impression DTF haute définition : couleurs vives, dégradés et petits détails, sur textile clair ou foncé. Vous commandez dès 1 pièce, sans frais de préparation. Le prix du marquage baisse automatiquement de 15 % dès 5 pièces, 20 % dès 10 et 40 % dès 30, en cumulant les pièces qui portent le même logo.',
-  'La maquette s\'affiche en direct avec votre logo, détouré automatiquement si besoin. La maquette validée sert de bon à tirer : l\'impression la reproduit fidèlement. Production en 7 jours ouvrés, livraison offerte dès 150 € HT.',
+  `La maquette s'affiche en direct avec votre logo, détouré automatiquement si besoin. La maquette validée sert de bon à tirer : l'impression la reproduit fidèlement. Production en 7 jours ouvrés, livraison offerte dès ${FREE_SHIPPING_HT} € HT.`,
 ];
 
 export function HomeView({ lang }: { lang: Lang }) {
