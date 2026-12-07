@@ -4,6 +4,7 @@
 // - bonnet : bonnet personnalisé 1 900, bonnet personnalisable 320, bonnet personnalisé logo 260, bonnet personnalisé entreprise 170, bonnet logo entreprise 90.
 // - flocage : flocage tee shirt 4 400, tee shirt flocage 1 600, flocage sur t-shirt 1 300, flocage tee-shirt 1 000, flocage tshirt 880,
 //   floquer t shirt 590, marquage textile 590, flocage textile 480, flocage dtf 90. Le gérant a validé « flocage » pour notre service (réalisé en DTF).
+// - pub (textile publicitaire) : textile publicitaire 720, vêtement publicitaire 320, polo publicitaire 210, textile pro 140.
 import {
   EXPRESS_FEES, FREE_SHIPPING_HT, NAME_FEE, NAMES_MIN, RELAY_HT, SAMPLE_EXTRA_DAYS, SAMPLE_MIN, SHIPPING_HT, TIERS, ZONES,
   defaultZone, getProduct, printDims, tiersOf, zonesFor,
@@ -321,4 +322,137 @@ function flocage(lang: Lang, ctx: LandingCtx): LandingText {
   };
 }
 
-export const LANDING_CONTENT: Record<Landing['id'], (lang: Lang, ctx: LandingCtx) => LandingText> = { bonnet, flocage };
+// ---------------------------------------------------------------- Textile publicitaire
+// Requêtes visées (Semrush, 23/11/2026) : textile publicitaire 720, vêtement publicitaire 320, polo publicitaire 210, textile pro 140.
+// Page fille de la page hub (plusieurs familles) : t-shirts, polos, sweats, casquettes et bonnet.
+const PEGASO = 'polo-pegaso', CLASICA = 'sweat-clasica', MERCURY = 'casquette-mercury';
+
+function pub(lang: Lang, ctx: LandingCtx): LandingText {
+  const n = (s: string) => pName(s, lang), xmas = ctx.until && ctx.target, en = lang === 'en';
+  const [heart, chest, back, shoulder, neck] = ['heart', 'chest', 'back', 'shoulder-right', 'neck'].map(zoneOf);
+  const p = (s: string, zs: string[], q: number) => ht(u(s, zs, q), lang);
+  const capZone = zonesFor(getProduct(MERCURY)!)[0];
+  // Casquette : prix logo compris, par palier (le dernier palier est le plus bas).
+  const capLast = tiersOf(getProduct(MERCURY)!).slice(-1)[0][0];
+  const cap = (q: number) => p(MERCURY, [capZone.id], q);
+  const rows: PriceRow[] = [
+    { slug: ATOMIC, zones: ['heart'], label: `${n(ATOMIC)}, ${en ? 'left-chest logo' : 'logo au cœur'}` },
+    { slug: ATOMIC, zones: ['heart', 'back'], label: `${n(ATOMIC)}, ${en ? 'chest and back' : 'cœur et dos'}` },
+    { slug: DOGO, zones: ['heart'], label: `${n(DOGO)}, ${en ? 'left-chest logo' : 'logo au cœur'}` },
+    { slug: PEGASO, zones: ['heart'], label: `${n(PEGASO)}, ${en ? 'left-chest logo' : 'logo au cœur'}` },
+    { slug: CLASICA, zones: ['heart'], label: `${n(CLASICA)}, ${en ? 'left-chest logo' : 'logo au cœur'}` },
+    { slug: MERCURY, zones: [capZone.id], label: `${n(MERCURY)}, ${en ? 'front logo (logo included)' : 'logo de face (logo compris)'}` },
+  ];
+  if (en) return {
+    title: 'Custom promotional clothing from 1 piece',
+    description: `Promotional t-shirts, polo shirts, sweatshirts and caps with your logo, from 1 piece with no setup fee. T-shirt with a left-chest logo ${p(ATOMIC, ['heart'], 1)}, cap ${cap(1)}. Printed near Lille.`,
+    crumb: 'Promotional clothing', kicker: ['party', 'Trade shows, launches, events, teams'],
+    h1: 'Promotional clothing with your logo',
+    lead: `alwaan prints your promotional clothing in ${ATELIER.en}: t-shirts, polo shirts, sweatshirts, caps and beanies with your logo, from 1 piece and with no setup fee. The ${n(ATOMIC)}, our most affordable t-shirt, costs ${p(ATOMIC, ['heart'], 1)} with a left-chest logo and ${p(ATOMIC, ['heart'], 30)} from 30 pieces with the same logo. Produced in ${PRODUCTION_DAYS} business days, delivered to France and Belgium.`,
+    perks: [['one', 'From 1 piece'], ['tag', `Logo t-shirt from ${p(ATOMIC, ['heart'], 30)}`], ['eye', 'Live mock-up'], ['truck', 'Order today, receive it around {d}']],
+    ctas: [['Create my outfit in 1 minute', '/assistant'], ['Custom t-shirts', '/vetements/t-shirts-personnalises'], ['Request a quote', '/devis']],
+    deadline: 'For Christmas: order by {d} to receive it by {t}.',
+    sections: [
+      { h2: 'Which promotional garment should I choose?', p: [
+        `T-shirt: the most affordable way to put your logo on a whole team. The ${n(ATOMIC)} (${fiber(ATOMIC, lang)}, ${weight(ATOMIC)}) suits a one-day event; the ${n(DOGO)} (${weight(DOGO)}) or the ${n(KUTTA)} (${weight(KUTTA)}) last longer if the t-shirt is worn often.`,
+        `Polo shirt: a smarter look for a stand, a reception desk or a product launch. The ${n(PEGASO)} with a left-chest logo costs ${p(PEGASO, ['heart'], 1)} per piece.`,
+        `Sweatshirt: for winter events and outdoor teams. The ${n(CLASICA)} with a left-chest logo costs ${p(CLASICA, ['heart'], 1)}.`,
+        `Cap: the price includes your logo and drops by tier, from ${cap(1)} for one piece to ${cap(capLast)} from ${capLast} pieces. In winter, the cuffed beanie takes the same logo.`,
+      ], products: [ATOMIC, PEGASO, CLASICA, MERCURY], links: [['Custom t-shirts', '/vetements/t-shirts-personnalises'], ['Custom polo shirts', '/vetements/polos-personnalises'], ['Custom sweatshirts', '/vetements/sweats-personnalises'], ['Custom caps and beanies', '/vetements/casquettes-personnalisees']] },
+      { h2: 'How much does promotional clothing cost?', p: [
+        `The price includes the garment and the print, with no setup fee. Printing gets cheaper automatically: ${tiersTxt('en')}, counting every piece with the same logo, even across different garments. T-shirts, polo shirts and caps with the same logo therefore count together. The large front keeps its fixed price, and the garment keeps its price.`,
+        shipTxt('en'),
+      ], prices: rows },
+      { h2: 'Trade shows, launches, events: who wears what?', p: [
+        'Trade show or stand: a polo shirt or t-shirt for the team, with the logo on the chest and a large print on the back to be seen across the aisle.',
+        'Product launch or field operation: t-shirts and caps in the brand colours for the whole team.',
+        'Race, festival or local event: t-shirts for volunteers and participants, and hi-vis vests for the organisers.',
+        'End-of-year gifts for staff or clients: a sweatshirt, a fleece or a beanie with your logo.',
+      ], links: [['Event outfits', '/metiers/evenementiel-associations'], ['Clubs and associations', '/clubs-associations'], ['Hi-vis vests', '/vetements/haute-visibilite-personnalisee'], ['Custom beanie', '/bonnet-personnalise']] },
+      { h2: 'Where should the logo go?', p: [
+        `Left or right chest: up to ${heart.size}, ${htR(heart.price, lang)}. Back: up to ${back.size}, ${htR(back.price, lang)}. Large front: up to ${chest.size}, ${htR(chest.price, lang)} at a fixed price. Shoulder: ${shoulder.size}, ${htR(shoulder.price, lang)}. Neck: ${neck.size}, ${htR(neck.price, lang)}. Prices before the quantity discount. On caps, the logo goes on the front, up to ${capZone.size}.`,
+        'A logo on the chest identifies the brand up close; a large print on the back can be read from a distance. Each position can take your logo or a text instead, for example your website address on the back.',
+      ] },
+      { h2: 'Lead times and team orders', p: [
+        `Production takes ${PRODUCTION_DAYS} business days after your order, plus delivery. An order placed after 2 pm starts the next business day. The estimated date is shown on each product page and in the cart.`,
+        `Express production (${EXPRESS_DAYS} business days) is offered when your whole cart is in stock at the workshop: ${expressTxt('en')}. If an item has to be ordered from the supplier, allow ${ON_ORDER_PRINT_DAYS} more business day.`,
+        ...(xmas ? [`For Christmas: order by ${ctx.until} to receive it by ${ctx.target}.`] : []),
+        `For a team, the team link replaces the size chart: everyone enters their name and size, and your cart fills itself. From ${SAMPLE_MIN} pieces, one printed piece is sent to you for approval before the run, free of charge (${SAMPLE_EXTRA_DAYS} extra business days).`,
+      ], links: [['Team link', '/lien-equipe']] },
+      { h2: 'Printed with DTF: no embroidery, no screen printing', p: [
+        'All our prints are made with DTF: your logo is printed on a film, then heat-transferred onto the garment. It keeps every colour, gradient and fine detail, on cotton or polyester.',
+        'There is no screen and no embroidery programme to prepare: that is why you can order a single piece, at the same prices. We do not offer embroidery or screen printing.',
+      ], links: [['T-shirt printing', '/flocage-t-shirt']] },
+    ],
+    faqH: 'Frequently asked questions',
+    faq: [
+      ['How much does a promotional t-shirt cost?', `The ${n(ATOMIC)} with a left-chest logo costs ${p(ATOMIC, ['heart'], 1)} per piece, ${p(ATOMIC, ['heart'], 10)} from 10 and ${p(ATOMIC, ['heart'], 30)} from 30. With a large print on the back as well: ${p(ATOMIC, ['heart', 'back'], 1)} per piece, ${p(ATOMIC, ['heart', 'back'], 30)} from 30. No setup fee.`],
+      ['How much does a promotional polo shirt cost?', `The ${n(PEGASO)} with a left-chest logo costs ${p(PEGASO, ['heart'], 1)} per piece, ${p(PEGASO, ['heart'], 10)} from 10 and ${p(PEGASO, ['heart'], 30)} from 30.`],
+      ['Is there a minimum order?', 'No. You can order from 1 piece, with no setup fee. The price then drops with the number of pieces with the same logo.'],
+      ['Can I mix t-shirts, polo shirts and caps to reach a price tier?', 'Yes. Every piece with the same logo in the cart counts towards the tier, whatever the garment, colour or size.'],
+      ['How long does it take?', `${PRODUCTION_DAYS} business days of production, plus delivery. Express (${EXPRESS_DAYS} business days) is offered when the whole cart is in stock at the workshop.${xmas ? ` For Christmas: order by ${ctx.until} to receive it by ${ctx.target}.` : ''}`],
+      ['Do you offer embroidery or screen printing?', 'No. All our prints are made with DTF, from 1 piece. We do not offer embroidery or screen printing.'],
+      ['Can I pay by bank transfer and get a quote?', 'Yes. Business customers signed in to their account can pay by bank transfer: production starts when the funds arrive. A PDF quote downloads in one click from the cart. For more than 50 pieces or several models, the quote form gets you an answer within 24 business hours.'],
+    ],
+    moreH: 'See also',
+    more: [['Custom workwear', '/vetements-de-travail-personnalises'], ['T-shirt printing', '/flocage-t-shirt'], ['Our workshop', '/notre-atelier'], ['Request a quote', '/devis']],
+    service: 'Custom promotional clothing', countries: ['France', 'Belgium'],
+  };
+  return {
+    title: 'Textile publicitaire personnalisé dès 1 pièce',
+    description: `T-shirts, polos, sweats et casquettes publicitaires à votre logo, dès 1 pièce et sans frais de mise en route. T-shirt logo au cœur ${p(ATOMIC, ['heart'], 1)}, casquette ${cap(1)}. Imprimé près de Lille.`,
+    crumb: 'Textile publicitaire', kicker: ['party', 'Salons, lancements, événements, équipes'],
+    h1: 'Textile publicitaire à votre logo',
+    lead: `alwaan imprime votre textile publicitaire dans ${ATELIER.fr} : t-shirts, polos, sweats, casquettes et bonnets à votre logo, dès 1 pièce et sans frais de mise en route. Le ${n(ATOMIC)}, notre t-shirt le plus économique, coûte ${p(ATOMIC, ['heart'], 1)} avec un logo au cœur, et ${p(ATOMIC, ['heart'], 30)} dès 30 pièces au même logo. Production en ${PRODUCTION_DAYS} jours ouvrés, livraison en France et en Belgique.`,
+    perks: [['one', 'Dès 1 pièce'], ['tag', `T-shirt à votre logo dès ${p(ATOMIC, ['heart'], 30)}`], ['eye', 'Maquette en direct'], ['truck', 'Commandé aujourd\'hui, reçu vers le {d}']],
+    ctas: [['Créer ma tenue en 1 minute', '/assistant'], ['Voir les t-shirts', '/vetements/t-shirts-personnalises'], ['Demander un devis', '/devis']],
+    deadline: 'Pour Noël : commandez avant le {d} pour être livré au plus tard le {t}.',
+    sections: [
+      { h2: 'Quel vêtement publicitaire choisir ?', p: [
+        `Le t-shirt : le moyen le plus économique d'habiller toute une équipe à votre logo. Le ${n(ATOMIC)} (${fiber(ATOMIC, lang)}, ${weight(ATOMIC)}) convient à un événement d'un jour ; le ${n(DOGO)} (${weight(DOGO)}) ou le ${n(KUTTA)} (${weight(KUTTA)}) durent plus longtemps si le t-shirt est porté souvent.`,
+        `Le polo publicitaire : une image plus habillée pour un stand, un accueil ou un lancement. Le ${n(PEGASO)} avec un logo au cœur coûte ${p(PEGASO, ['heart'], 1)} à l'unité.`,
+        `Le sweat : pour les événements d'hiver et les équipes en extérieur. Le ${n(CLASICA)} avec un logo au cœur coûte ${p(CLASICA, ['heart'], 1)}.`,
+        `La casquette : le prix comprend votre logo et baisse par palier, de ${cap(1)} pour une pièce à ${cap(capLast)} dès ${capLast} pièces. L'hiver, le bonnet à revers reçoit le même logo.`,
+      ], products: [ATOMIC, PEGASO, CLASICA, MERCURY], links: [['T-shirts personnalisés', '/vetements/t-shirts-personnalises'], ['Polos personnalisés', '/vetements/polos-personnalises'], ['Sweats personnalisés', '/vetements/sweats-personnalises'], ['Casquettes et bonnets personnalisés', '/vetements/casquettes-personnalisees'], ['Quel grammage pour un t-shirt ?', '/guides/grammage-t-shirt']] },
+      { h2: 'Combien coûte un textile publicitaire ?', p: [
+        `Le prix comprend le vêtement et le marquage, sans frais de mise en route. Le marquage baisse automatiquement : ${tiersTxt('fr')}, en cumulant toutes les pièces au même logo, même sur des vêtements différents. Vos t-shirts, polos et casquettes au même logo comptent donc ensemble. Le grand devant garde son prix fixe, et le vêtement garde son prix.`,
+        shipTxt('fr'),
+      ], prices: rows, links: [['Prix d\'un vêtement personnalisé : ce qui le fait varier', '/guides/prix-vetement-personnalise-quantite'], ['Polo personnalisé pas cher : payer le juste prix', '/guides/polo-personnalise-pas-cher']] },
+      { h2: 'Salon, lancement, événement : qui porte quoi ?', p: [
+        'Salon professionnel ou stand : un polo ou un t-shirt pour l\'équipe, avec le logo au cœur et un grand visuel au dos pour être vu depuis l\'allée.',
+        'Lancement de produit ou opération terrain : des t-shirts et des casquettes aux couleurs de la marque pour toute l\'équipe.',
+        'Course, festival ou fête locale : des t-shirts pour les bénévoles et les participants, et des gilets jaunes pour l\'organisation.',
+        'Cadeaux de fin d\'année pour les salariés ou les clients : un sweat, une polaire ou un bonnet à votre logo.',
+      ], links: [['Tenues pour vos événements', '/metiers/evenementiel-associations'], ['Clubs et associations', '/clubs-associations'], ['Gilets jaunes personnalisés', '/vetements/haute-visibilite-personnalisee'], ['Bonnet personnalisé', '/bonnet-personnalise'], ['T-shirts pour une association ou un événement', '/guides/t-shirt-personnalise-association-evenement']] },
+      { h2: 'Où placer le logo ?', p: [
+        `Cœur ou anti-cœur : jusqu'à ${heart.size}, ${htR(heart.price, lang)}. Dos : jusqu'à ${back.size}, ${htR(back.price, lang)}. Grand devant : jusqu'à ${chest.size}, ${htR(chest.price, lang)} à prix fixe. Épaule : ${shoulder.size}, ${htR(shoulder.price, lang)}. Nuque : ${neck.size}, ${htR(neck.price, lang)}. Prix avant la remise de quantité. Sur une casquette, le logo se place de face, jusqu'à ${capZone.size}.`,
+        'Le logo au cœur identifie la marque de près ; un grand visuel au dos se lit de loin. Chaque emplacement peut recevoir votre logo ou un texte à la place : par exemple l\'adresse de votre site au dos.',
+      ], links: [['Préparer son logo pour l\'impression', '/guides/preparer-logo-impression']] },
+      { h2: 'Délais et commandes d\'équipe', p: [
+        `Production en ${PRODUCTION_DAYS} jours ouvrés après la commande, puis la livraison. Une commande passée après 14 h démarre le jour ouvré suivant. La date estimée s'affiche sur chaque fiche produit et dans le panier.`,
+        `L'express (production en ${EXPRESS_DAYS} jours ouvrés) est proposé quand tout le panier est en stock à l'atelier : ${expressTxt('fr')}. Si un article doit être commandé chez le fournisseur, comptez ${ON_ORDER_PRINT_DAYS} jour ouvré de plus.`,
+        ...(xmas ? [`Pour Noël : commandez avant le ${ctx.until} pour être livré au plus tard le ${ctx.target}.`] : []),
+        `Pour une équipe, le lien d'équipe remplace le tableau des tailles : chacun indique son nom et sa taille, et votre panier se remplit seul. Dès ${SAMPLE_MIN} pièces, une pièce imprimée vous est envoyée pour validation avant la série, offerte (${SAMPLE_EXTRA_DAYS} jours ouvrés de plus).`,
+      ], links: [['Lien d\'équipe', '/lien-equipe'], ['Commander les bonnes tailles', '/guides/taille-vetement-equipe']] },
+      { h2: 'Imprimé en DTF : ni broderie, ni sérigraphie', p: [
+        'Tous nos marquages sont réalisés en DTF : votre logo est imprimé sur un film, puis transféré à chaud sur le vêtement. Il garde toutes ses couleurs, ses dégradés et ses petits détails, sur coton comme sur polyester.',
+        'Il n\'y a ni écran ni programme de broderie à préparer : c\'est ce qui permet de commander une seule pièce, aux mêmes prix. Nous ne faisons ni broderie ni sérigraphie.',
+      ], links: [['Flocage de t-shirt', '/flocage-t-shirt'], ['Impression DTF : comment ça marche', '/guides/impression-dtf-avantages']] },
+    ],
+    faqH: 'Questions fréquentes',
+    faq: [
+      ['Combien coûte un t-shirt publicitaire ?', `Le ${n(ATOMIC)} avec un logo au cœur coûte ${p(ATOMIC, ['heart'], 1)} à l'unité, ${p(ATOMIC, ['heart'], 10)} dès 10 pièces et ${p(ATOMIC, ['heart'], 30)} dès 30. Avec un grand visuel au dos en plus : ${p(ATOMIC, ['heart', 'back'], 1)} à l'unité, ${p(ATOMIC, ['heart', 'back'], 30)} dès 30. Sans frais de mise en route.`],
+      ['Combien coûte un polo publicitaire ?', `Le ${n(PEGASO)} avec un logo au cœur coûte ${p(PEGASO, ['heart'], 1)} à l'unité, ${p(PEGASO, ['heart'], 10)} dès 10 pièces et ${p(PEGASO, ['heart'], 30)} dès 30.`],
+      ['Y a-t-il un minimum de commande ?', 'Non. Vous commandez dès 1 pièce, sans frais de mise en route. Le prix baisse ensuite avec le nombre de pièces au même logo.'],
+      ['Peut-on mélanger t-shirts, polos et casquettes pour atteindre un palier ?', 'Oui. Toutes les pièces au même logo dans le panier comptent pour le palier, quels que soient le vêtement, le coloris et la taille.'],
+      ['Quel délai pour recevoir du textile publicitaire ?', `${PRODUCTION_DAYS} jours ouvrés de production, puis la livraison. L'express (${EXPRESS_DAYS} jours ouvrés) est proposé quand tout le panier est en stock à l'atelier.${xmas ? ` Pour Noël : commandez avant le ${ctx.until} pour être livré au plus tard le ${ctx.target}.` : ''}`],
+      ['Faites-vous la broderie ou la sérigraphie ?', 'Non. Tous nos marquages sont réalisés en DTF, dès 1 pièce. Nous ne faisons ni broderie ni sérigraphie.'],
+      ['Peut-on payer par virement et obtenir un devis ?', 'Oui. Les pros connectés à leur compte client peuvent payer par virement : la production démarre à réception des fonds. Le devis PDF se télécharge en un clic depuis le panier. Pour plus de 50 pièces ou plusieurs modèles, le formulaire de devis vous apporte une réponse sous 24 h ouvrées.'],
+    ],
+    moreH: 'À voir aussi',
+    more: [['Vêtements de travail personnalisés', '/vetements-de-travail-personnalises'], ['Flocage de t-shirt', '/flocage-t-shirt'], ['Notre atelier', '/notre-atelier'], ['Livraison et délais', '/livraison'], ['Demander un devis', '/devis']],
+    service: 'Textile publicitaire personnalisé', countries: ['France', 'Belgique'],
+  };
+}
+
+export const LANDING_CONTENT: Record<Landing['id'], (lang: Lang, ctx: LandingCtx) => LandingText> = { bonnet, flocage, pub };

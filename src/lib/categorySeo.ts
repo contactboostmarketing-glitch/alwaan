@@ -2,7 +2,7 @@
 // balise title, H1, chapeau, sections visibles, exemples de prix et questions fréquentes.
 // Les mots-clés visés viennent de l'analyse Semrush (docs/seo-calendrier.md).
 // Aucun prix saisi à la main : tout est calculé depuis le catalogue, comme au panier.
-import { COLOR_NAMES, FREE_SHIPPING_HT, RELAY_HT, SHIPPING_HT, TIERS, getProduct } from './catalog';
+import { COLOR_NAMES, FREE_SHIPPING_HT, PREMIUM_MARK, PREMIUM_PRICE, RELAY_HT, SHIPPING_HT, TIERS, getProduct } from './catalog';
 import { EXPRESS_DAYS, PRODUCTION_DAYS } from './delivery';
 import { eur, unitAt } from './pricing';
 
@@ -20,6 +20,11 @@ const colors = (slug: string) => getProduct(slug)!.colors.map((c) => COLOR_NAMES
 export const tiersFr = TIERS.filter(([, d]) => d > 0).map(([m, d]) => `-${Math.round(d * 100)} % dès ${m} pièces`).join(', ');
 
 const BETA = 'gilet-hv-beta', PERSEI = 'veste-hv-persei', EPSILON = 'parka-hv-epsilon';
+const PEGASO = 'polo-pegaso', MONTREAL = 'polo-montreal', ESTRELLA = 'polo-estrella';
+const HIMALAYA = 'polaire-himalaya', LUCIANE = 'polaire-luciane', NEBRASKA = 'softshell-nebraska', ANTARTIDA = 'softshell-antartida', RUDOLPH = 'softshell-rudolph';
+const FINLAND = 'doudoune-finland', NORWAY = 'doudoune-norway', MAKALU = 'veste-makalu', OSLO = 'veste-oslo', OSLO_F = 'gilet-oslo-femme', NEVADA = 'gilet-nevada', QUEBEC = 'gilet-quebec';
+const CLASICA = 'sweat-clasica', URBAN = 'sweat-capuche-urban', MONTBLANC = 'sweat-zippe-montblanc';
+const MOSCU = 'chemise-moscu-homme', MOSCU_F = 'chemise-moscu-femme';
 
 export const CATEGORY_SEO: Record<string, CategorySeo> = {
   // Cible : gilet de sécurité personnalisé (720), gilet jaune personnalisé (590), personnaliser gilet jaune (390),
@@ -41,7 +46,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       ], links: [['Norme EN ISO 20471 : le guide', '/guides/norme-en-iso-20471-haute-visibilite'], ['Préparer son logo pour l\'impression', '/guides/preparer-logo-impression']] },
       { h2: 'Combien coûte un gilet de sécurité personnalisé ?', p: [
         `Prix par pièce, logo compris, sans frais de préparation. Le marquage baisse avec la quantité (hors grand devant) : ${tiersFr}, en cumulant toutes les pièces au même logo.`,
-        `Production en ${PRODUCTION_DAYS} jours ouvrés après la commande, ${EXPRESS_DAYS} en express. Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles, sinon ${eur(SHIPPING_HT)} HT à domicile ou ${eur(RELAY_HT)} HT en point relais, en France et en Belgique.`,
+        `Production en ${PRODUCTION_DAYS} jours ouvrés après la commande, ${EXPRESS_DAYS} en express quand tout le panier est en stock à l'atelier. Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles, sinon ${eur(SHIPPING_HT)} HT à domicile ou ${eur(RELAY_HT)} HT en point relais, en France et en Belgique.`,
       ], prices: [
         { slug: BETA, zones: ['heart'], label: `${name(BETA)}, logo au cœur` },
         { slug: BETA, zones: ['heart', 'back'], label: `${name(BETA)}, cœur et dos` },
@@ -62,5 +67,114 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       ['Gilet jaune ou orange fluo : lequel choisir ?', 'Le jaune fluo est le plus courant. L\'orange fluo aide à se distinguer d\'un décor jaune ou d\'une autre équipe. Si votre client ou votre site impose une couleur, suivez sa consigne.'],
       ['Peut-on imprimer « Bénévole » ou le nom de l\'association sans logo ?', 'Oui. Sans logo, vous pouvez imprimer un texte d\'une ou deux lignes : le nom de l\'association, « Bénévole », « Organisation » ou « Staff ».'],
     ],
+  },
+
+  // Décembre 2026 (rang 3) : polo entreprise 390, polo personnalisé entreprise 390, polos personnalisés entreprise 260,
+  // polo avec logo entreprise 210, polo(s) publicitaire(s) 210, polo de travail personnalisé 70.
+  // Compositions et grammages : données du fabricant (rolyInfo.ts), lues via le catalogue.
+  'polos-personnalises': {
+    title: 'Polos d\'entreprise personnalisés à votre logo',
+    h1: 'Polos personnalisés pour entreprise',
+    description: `Polo d'entreprise à votre logo dès 1 pièce : ${name(PEGASO)} logo au cœur ${unitEur(PEGASO, ['heart'], 1)} HT, ${unitEur(PEGASO, ['heart'], 30)} HT dès 30. Polo de travail ou polo publicitaire, imprimé près de Lille.`,
+    lead: `Polos d'entreprise imprimés à votre logo, dès 1 pièce et sans frais de mise en route, pour la restauration, l'accueil, le commerce, les artisans, les salons et les équipes terrain. Le ${name(PEGASO)} avec un logo au cœur coûte ${unitEur(PEGASO, ['heart'], 1)} HT à l'unité et ${unitEur(PEGASO, ['heart'], 30)} HT dès 30 pièces au même logo.`,
+    sections: [
+      { h2: 'Polo de travail ou polo publicitaire ?', p: [
+        `Le polo de travail est porté tous les jours et lavé souvent. Le ${name(PEGASO)} est fait pour cela : piqué 60 % coton et 40 % polyester, 190 g/m² en couleur et 220 g/m² en blanc, avec un traitement anti-boulochage, du ${sizes(PEGASO)[0]} au ${sizes(PEGASO)[1]}.`,
+        'Le polo publicitaire habille une équipe le temps d\'un salon, d\'un lancement ou d\'un événement : votre logo doit se voir. Ajoutez un grand logo au dos pour être lu de loin. Pour un usage ponctuel à petit budget, un t-shirt suffit souvent.',
+        `Pour une image plus habillée, le ${name(MONTREAL)} (${getProduct(MONTREAL)!.composition}) a un col et des manches contrastés. Le ${name(ESTRELLA)}, à manches longues, convient à l'hiver et à l'accueil.`,
+      ], links: [['Textile publicitaire à votre logo', '/textile-publicitaire'], ['Polo personnalisé pas cher : payer le juste prix', '/guides/polo-personnalise-pas-cher'], ['Quel grammage pour un polo de travail ?', '/guides/grammage-polo-travail']] },
+      { h2: 'Combien coûte un polo avec le logo de votre entreprise ?', p: [
+        `Prix par pièce, logo compris, sans frais de préparation. Le marquage baisse avec la quantité (hors grand devant) : ${tiersFr}, en cumulant toutes les pièces au même logo, polos, t-shirts, tabliers et casquettes compris.`,
+        `Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles, sinon ${eur(SHIPPING_HT)} HT à domicile ou ${eur(RELAY_HT)} HT en point relais, en France et en Belgique.`,
+      ], prices: [
+        { slug: PEGASO, zones: ['heart'], label: `${name(PEGASO)}, logo au cœur` },
+        { slug: PEGASO, zones: ['heart', 'back'], label: `${name(PEGASO)}, cœur et dos` },
+        { slug: MONTREAL, zones: ['heart'], label: `${name(MONTREAL)}, logo au cœur` },
+        { slug: ESTRELLA, zones: ['heart'], label: `${name(ESTRELLA)}, logo au cœur` },
+      ] },
+      { h2: 'Polos pour la restauration, l\'hôtellerie et le commerce', p: [
+        'En salle, au comptoir ou à la réception, le polo donne une image soignée et reste plus pratique qu\'une chemise. Un logo au cœur suffit souvent ; complétez avec un tablier ou une casquette au même logo pour profiter du même palier de prix.',
+        'Pour toute une équipe, le lien d\'équipe remplace le tableau des tailles : chacun indique son nom et sa taille, et votre panier se remplit seul.',
+      ], links: [['Tenues de restaurant', '/metiers/restauration'], ['Tenues d\'hôtellerie', '/metiers/hotellerie'], ['Lien d\'équipe', '/lien-equipe'], ['Tous nos vêtements de travail', '/vetements-de-travail-personnalises']] },
+    ],
+    faq: [
+      ['Combien coûte un polo avec le logo de mon entreprise ?', `Le ${name(PEGASO)} avec votre logo au cœur coûte ${unitEur(PEGASO, ['heart'], 1)} HT à l'unité, ${unitEur(PEGASO, ['heart'], 10)} HT dès 10 pièces et ${unitEur(PEGASO, ['heart'], 30)} HT dès 30 pièces, sans frais de préparation. Avec un grand logo au dos en plus : ${unitEur(PEGASO, ['heart', 'back'], 1)} HT à l'unité, ${unitEur(PEGASO, ['heart', 'back'], 30)} HT dès 30 pièces.`],
+      ['Polo brodé ou imprimé : que proposez-vous ?', 'Uniquement l\'impression. Nous ne faisons pas de broderie : votre logo est imprimé en DTF, avec toutes ses couleurs et ses détails, dès 1 pièce et sans frais de programme.'],
+    ],
+  },
+
+  // Décembre 2026 (rang 7) : polaire personnalisée 720, softshell personnalisée 140, veste softshell personnalisée 70,
+  // gilet sans manche personnalisé 210 et doudoune personnalisable entreprise 210 (désormais au catalogue).
+  'vestes-personnalisees': {
+    title: 'Polaire personnalisée, softshell et veste à logo',
+    h1: 'Polaires, softshells et vestes personnalisées',
+    description: `Polaire, softshell, doudoune ou gilet sans manches à votre logo, dès 1 pièce : ${name(HIMALAYA)} logo au cœur ${unitEur(HIMALAYA, ['heart'], 1)} HT. Imprimé en DTF près de Lille.`,
+    lead: `Polaires, softshells, doudounes et gilets sans manches à votre logo, dès 1 pièce, en coupe homme et femme pour plusieurs modèles. La ${name(HIMALAYA)} avec un logo au cœur coûte ${unitEur(HIMALAYA, ['heart'], 1)} HT à l'unité, la ${name(NEBRASKA)} ${unitEur(NEBRASKA, ['heart'], 1)} HT. Pour les équipes en extérieur : chantier, livraison, événements, clubs.`,
+    sections: [
+      { h2: 'Polaire, softshell ou veste : que choisir ?', p: [
+        `La polaire, pour les journées fraîches : la ${name(HIMALAYA)} est une micropolaire légère à col montant et demi-zip (${getProduct(HIMALAYA)!.composition.match(/\d+ g\/m²/)?.[0] ?? ''}) ; la ${name(LUCIANE)}, une veste micropolaire zippée, est plus épaisse (${getProduct(LUCIANE)!.composition.match(/\d+ g\/m²/)?.[0] ?? ''}).`,
+        `La softshell, contre le vent et la bruine : déperlante, coupe-vent et doublée de micropolaire. ${name(NEBRASKA)} et ${name(ANTARTIDA)} (2 couches, avec une version femme chacune), ${name(RUDOLPH)} (3 couches, la plus chaude).`,
+        `La doudoune, pour le froid : vestes matelassées imperméables ${name(FINLAND)} et ${name(NORWAY)} (à capuche), avec une version femme chacune. La ${name(MAKALU)} est une veste légère à capuche amovible.`,
+        `Le gilet sans manches, pour garder les bras libres : ${name(OSLO)} (matelassé, imperméable, avec une version femme), ${name(NEVADA)} et ${name(QUEBEC)} (softshell doublée de micropolaire).`,
+      ], links: [['Vêtements de chantier personnalisés', '/metiers/btp-logistique'], ['Vêtements haute visibilité', '/vetements/haute-visibilite-personnalisee'], ['Sweats personnalisés', '/vetements/sweats-personnalises'], ['Bonnet personnalisé', '/bonnet-personnalise']] },
+      { h2: 'Combien coûte une polaire ou une softshell personnalisée ?', p: [
+        `Prix par pièce, logo compris, sans frais de préparation. Le marquage baisse avec la quantité : ${tiersFr}, en cumulant toutes les pièces au même logo. Sur les vêtements vendus plus de ${PREMIUM_PRICE} € HT, le logo au cœur et le dos sont à ${PREMIUM_MARK} € HT avant remise.`,
+        `Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles, sinon ${eur(SHIPPING_HT)} HT à domicile ou ${eur(RELAY_HT)} HT en point relais, en France et en Belgique.`,
+      ], prices: [
+        { slug: HIMALAYA, zones: ['heart'], label: `${name(HIMALAYA)}, logo au cœur` },
+        { slug: LUCIANE, zones: ['heart'], label: `${name(LUCIANE)}, logo au cœur` },
+        { slug: NEBRASKA, zones: ['heart'], label: `${name(NEBRASKA)}, logo au cœur` },
+        { slug: NEBRASKA, zones: ['heart', 'back'], label: `${name(NEBRASKA)}, cœur et dos` },
+        { slug: NEVADA, zones: ['heart'], label: `${name(NEVADA)}, logo au cœur` },
+        { slug: FINLAND, zones: ['heart'], label: `${name(FINLAND)}, logo au cœur` },
+      ] },
+      { h2: 'Où placer le logo sur une veste ?', p: [
+        'Au cœur pour un marquage discret, et en grand au dos pour être vu de loin. Le zip empêche le grand devant ; le col et la capuche empêchent la nuque. Sur un gilet sans manches, il n\'y a pas d\'épaule à marquer.',
+      ] },
+    ],
+    faq: [
+      ['Combien coûte une polaire personnalisée ?', `La ${name(HIMALAYA)} avec votre logo au cœur coûte ${unitEur(HIMALAYA, ['heart'], 1)} HT à l'unité, ${unitEur(HIMALAYA, ['heart'], 10)} HT dès 10 pièces et ${unitEur(HIMALAYA, ['heart'], 30)} HT dès 30 pièces. La ${name(LUCIANE)}, plus épaisse : ${unitEur(LUCIANE, ['heart'], 1)} HT à l'unité.`],
+      ['Peut-on personnaliser un gilet sans manches ?', `Oui : ${name(OSLO)}, ${name(OSLO_F)}, ${name(NEVADA)} et ${name(QUEBEC)}, avec un logo au cœur et au dos. Le ${name(NEVADA)} avec un logo au cœur coûte ${unitEur(NEVADA, ['heart'], 1)} HT à l'unité.`],
+    ],
+  },
+
+  // Décembre 2026 (rang 9) : sweat personnalisé entreprise 480, sweat logo entreprise 30.
+  'sweats-personnalises': {
+    title: 'Sweat personnalisé entreprise à votre logo',
+    h1: 'Sweats personnalisés pour entreprise',
+    description: `Sweat col rond, à capuche ou zippé à votre logo d'entreprise, dès 1 pièce : ${name(CLASICA)} logo au cœur ${unitEur(CLASICA, ['heart'], 1)} HT, ${unitEur(CLASICA, ['heart'], 30)} HT dès 30. Imprimé près de Lille.`,
+    lead: `Sweats d'entreprise à votre logo, dès 1 pièce : col rond, à capuche ou zippé, en molleton coton et polyester de 280 g/m². Le ${name(CLASICA)} avec un logo au cœur coûte ${unitEur(CLASICA, ['heart'], 1)} HT à l'unité et ${unitEur(CLASICA, ['heart'], 30)} HT dès 30 pièces au même logo. Pour vos équipes l'hiver, au club ou en cadeau de fin d'année.`,
+    sections: [
+      { h2: 'Combien coûte un sweat personnalisé ?', p: [
+        `Prix par pièce, logo compris, sans frais de préparation. Le marquage baisse avec la quantité (hors grand devant) : ${tiersFr}, en cumulant toutes les pièces au même logo.`,
+      ], prices: [
+        { slug: CLASICA, zones: ['heart'], label: `${name(CLASICA)}, logo au cœur` },
+        { slug: CLASICA, zones: ['heart', 'back'], label: `${name(CLASICA)}, cœur et dos` },
+        { slug: URBAN, zones: ['heart'], label: `${name(URBAN)}, logo au cœur` },
+        { slug: MONTBLANC, zones: ['heart'], label: `${name(MONTBLANC)}, logo au cœur` },
+      ], links: [['Polaires et softshells personnalisées', '/vetements/vestes-personnalisees'], ['Bonnet personnalisé', '/bonnet-personnalise'], ['Tous nos vêtements de travail', '/vetements-de-travail-personnalises']] },
+    ],
+    faq: [
+      ['Combien coûte un sweat personnalisé avec le logo de l\'entreprise ?', `Le ${name(CLASICA)} avec votre logo au cœur coûte ${unitEur(CLASICA, ['heart'], 1)} HT à l'unité, ${unitEur(CLASICA, ['heart'], 10)} HT dès 10 pièces et ${unitEur(CLASICA, ['heart'], 30)} HT dès 30 pièces. Le ${name(URBAN)} : ${unitEur(URBAN, ['heart'], 1)} HT à l'unité.`],
+      ['Sweat col rond, à capuche ou zippé : lequel choisir pour une équipe ?', 'Le col rond donne une tenue nette, la capuche apporte du confort en extérieur, le zippé s\'ouvre et se ferme selon la température. Sur le sweat zippé, le grand devant n\'est pas possible à cause du zip : le logo se place au cœur, à l\'anti-cœur, aux épaules ou au dos.'],
+    ],
+  },
+
+  // Décembre 2026 (rang 13) : chemise personnalisée entreprise 210.
+  'chemises-personnalisees': {
+    title: 'Chemises d\'entreprise personnalisées à votre logo',
+    h1: 'Chemises personnalisées pour entreprise',
+    description: `Chemise d'entreprise à votre logo, coupes homme et femme, dès 1 pièce : logo au cœur ${unitEur(MOSCU, ['heart'], 1)} HT. Popeline de coton extensible, imprimée près de Lille.`,
+    lead: `Chemises d'entreprise à votre logo pour l'accueil, l'hôtellerie, la réception et le conseil, dès 1 pièce. Les chemises Moscu homme et femme, en popeline 97 % coton et 3 % élasthanne, existent en ${colors(MOSCU)}, du ${sizes(MOSCU)[0]} au ${sizes(MOSCU)[1]}. Avec un logo au cœur : ${unitEur(MOSCU, ['heart'], 1)} HT à l'unité, ${unitEur(MOSCU, ['heart'], 30)} HT dès 30 pièces au même logo.`,
+    sections: [
+      { h2: 'Combien coûte une chemise personnalisée ?', p: [
+        `Prix par pièce, logo compris, sans frais de préparation. Le marquage baisse avec la quantité : ${tiersFr}, en cumulant toutes les pièces au même logo, chemises et polos compris.`,
+      ], prices: [
+        { slug: MOSCU, zones: ['heart'], label: `${name(MOSCU)}, logo au cœur` },
+        { slug: MOSCU_F, zones: ['heart'], label: `${name(MOSCU_F)}, logo au cœur` },
+        { slug: MOSCU, zones: ['heart', 'back'], label: `${name(MOSCU)}, cœur et dos` },
+      ], links: [['Tenues d\'hôtellerie', '/metiers/hotellerie'], ['Polos personnalisés pour entreprise', '/vetements/polos-personnalises'], ['Tous nos vêtements de travail', '/vetements-de-travail-personnalises']] },
+    ],
+    faq: [],
   },
 };

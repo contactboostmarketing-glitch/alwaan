@@ -25,12 +25,12 @@ type CatEn = Pick<Category, 'name' | 'singular' | 'title' | 'intro' | 'faq'> & {
 export const CATEGORIES_EN: Record<string, CatEn> = {
   'polos-personnalises': { name: 'Polo shirts', singular: 'polo shirt', title: 'Custom polo shirts printed with your logo',
     intro: 'Polo shirts printed with your logo for restaurants, front desks and field teams. Piqué cotton, short or long sleeves, S to 5XL.',
-    faq: [['Which fabric weight for a work polo?', '180 to 220 g/m² for daily wear in a restaurant or shop. Heavier polos are thicker and handle frequent washing better.'],
+    faq: [['Which fabric weight for a work polo?', '190 to 230 g/m² for daily wear in a restaurant or shop, the range of our polo shirts. Heavier polos are thicker and handle frequent washing better.'],
       ['What is DTF printing?', 'DTF (Direct To Film) prints your logo on a film, then heat-transfers it onto the fabric. It reproduces every colour, gradient and fine detail, on cotton or polyester, from 1 piece, and is wash-resistant.']],
     details: [
       'The polo shirt is the most versatile workwear: smarter than a t-shirt, more practical than a shirt. It suits restaurants, front desks, retail, tradespeople and field teams.',
-      'For daily wear, choose a 200 to 220 g/m² piqué: it keeps its shape and withstands frequent washing. Polyester-cotton blends dry faster and pill less than 100% cotton.',
-      'The logo usually goes on the left chest, often with a large print on the back to be seen from afar. Women’s cuts, more fitted, let you dress the whole team in the same model.'] },
+      'For daily wear, choose a 190 to 230 g/m² piqué: it keeps its shape and withstands frequent washing. Cotton-polyester blends dry faster and pill less than 100% cotton.',
+      'The logo usually goes on the left chest, often with a large print on the back to be seen from afar. Our polo shirts come in a single cut, in a wide size range (up to 5XL for the Pegaso).'] },
   't-shirts-personnalises': { name: 'T-shirts', singular: 't-shirt', title: 'Custom t-shirts from 1 piece',
     intro: 'Custom t-shirts for events, associations, clubs and teams. Organic or classic cotton, 12+ colours, from 1 piece.',
     faq: [['Which t-shirt for a one-day event?', 'A 150 g/m² such as the Atomic 150 is enough and is the most affordable in large quantities.'],

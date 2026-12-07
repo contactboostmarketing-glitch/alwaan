@@ -2,6 +2,46 @@
 
 Entrée la plus récente en haut.
 
+## 07/12/2026 : routine de décembre (rattrapage de la routine du 01/12)
+- **Contexte** : la routine planifiée du 01/12 avait fait le travail mais n'a pas pu le publier (envoi vers GitHub refusé, erreur 403 : dépôt non autorisé dans sa session). Son commit est perdu. Tout a été refait, et chaque fait revérifié dans le code. Le lancement commercial et publicitaire est repoussé au 04/01/2027 ; le site reste ouvert aux commandes.
+- **Voix du client** : `/api/insights?jours=90` répond (200, saison « noel »), mais tout est vide : aucun avis, aucune question, aucun devis, aucun retour, aucune commande, aucune rupture. Le calendrier reste la seule base du mois.
+- **Créé : page « Textile publicitaire »** (rang 4 du classement Semrush)
+  - Adresses : `/textile-publicitaire` et `/en/promotional-clothing`.
+  - Requêtes visées : textile publicitaire 720, vêtement publicitaire 320, polo publicitaire 210, textile pro 140.
+  - Title : « Textile publicitaire personnalisé dès 1 pièce ». H1 : « Textile publicitaire à votre logo ».
+  - Contenu : 6 sections (quel vêtement choisir, prix, salon et événement, emplacements, délais et commandes d'équipe, DTF sans broderie ni sérigraphie), 7 questions de FAQ, cartes produits (T-shirt Atomic 150, Polo Pegaso, Sweat Clasica, Casquette Mercury).
+  - Prix calculés avec `unitAt` (1, 10 et 30 pièces) : Atomic 150 au cœur 7,00 / 6,20 / 5,40 € HT ; cœur et dos 13,00 / 11,00 / 9,00 ; Dogo 8,78 / 7,98 / 7,18 ; Pegaso 13,60 / 12,80 / 12,00 ; Clasica 16,50 / 15,70 / 14,90 ; Mercury, logo compris, 6,00 / 5,20 / 4,50 (3,50 dès 100).
+  - Délais lus dans `delivery.ts` ; l'express n'est annoncé que « quand tout le panier est en stock à l'atelier ». Date limite de Noël lue dans `seasons.ts`, affichée jusqu'au 25/12 (au 07/12 : commander avant le jeudi 10 décembre).
+  - Page fille de la page hub, car elle couvre plusieurs familles : le registre `landings.ts` accepte maintenant une page sans catégorie mère (fil d'Ariane « Vêtements › Textile publicitaire », catalogue de la page hub dans les données structurées).
+  - Liens entrants : page hub (FR et EN), catégories t-shirts, polos, sweats et casquettes (« Voir aussi »), métier événementiel (nouveau bloc « Voir aussi » des pages métier, alimenté par `landings.ts`), pied de page, section polos, guides `grammage-t-shirt`, `polo-personnalise-pas-cher` et `t-shirt-personnalise-association-evenement`, `llms.txt`. Plan du site et hreflang automatiques.
+- **Créé : guide `grammage-t-shirt`** (rang 15) : « Quel grammage choisir pour un t-shirt personnalisé ? »
+  - Environ 1 160 mots, 6 sections, 5 questions de FAQ.
+  - Grammages lus dans le catalogue (données Roly) : Atomic 150 et Fox 150 g/m², Dogo 165, Kutta 170, HV Delta 130. Prix calculés, dont 50 t-shirts au cœur : 270,00 € HT en Atomic 150, 359,00 € HT en Dogo.
+  - Catégorie : t-shirts. Métiers : événementiel, BTP. Voisins : `grammage-polo-travail`, `t-shirt-personnalise-association-evenement`, `prix-vetement-personnalise-quantite`.
+- **Créé : guide `polo-personnalise-pas-cher`** (rang 11) : « Polo personnalisé pas cher : comment payer le juste prix »
+  - Environ 1 150 mots, 6 sections, 5 questions de FAQ. Aucun prix plancher promis.
+  - Leviers réels : modèle, emplacements, paliers, cumul au même logo. Exemples calculés : 28 polos 358,40 € HT contre 30 polos 360,00 € HT ; 24 polos et 6 tabliers au même logo 346,56 € HT. Frais à anticiper : livraison, express (seulement si tout le panier est en stock), tailles non reprises, TVA.
+  - Catégories : polos, t-shirts. Métiers : restauration, hôtellerie. Voisins : `prix-vetement-personnalise-quantite`, `grammage-polo-travail`, `taille-vetement-equipe`.
+- **Maillage des guides** : `grammage-t-shirt` est relié depuis `grammage-polo-travail` et `t-shirt-personnalise-association-evenement` ; `polo-personnalise-pas-cher` depuis `grammage-polo-travail` et `prix-vetement-personnalise-quantite`. Les deux sont dans le plan du site (ajout automatique, contrôlé dans le build) et dans `llms.txt`.
+- **Rafraîchi** (pages catégories, via `CATEGORY_SEO`, version française)
+  - Polos : title « Polos d'entreprise personnalisés à votre logo », H1 « Polos personnalisés pour entreprise ». Section « Polo de travail ou polo publicitaire ? », tableau de prix (Pegaso au cœur 13,60 € HT, 12,00 € HT dès 30 ; cœur et dos ; Montreal ; Estrella), section restauration et hôtellerie, 2 questions (« polo avec le logo de mon entreprise », « brodé ou imprimé ? » : impression DTF uniquement).
+  - Vestes et polaires : title « Polaire personnalisée, softshell et veste à logo », H1 « Polaires, softshells et vestes personnalisées ». Section « polaire, softshell ou veste » qui couvre aussi les doudounes et les gilets sans manches, tableau de prix (Himalaya 13,14 € HT au cœur, Luciane, Nebraska, Nevada, Finland), emplacements, 2 questions (prix d'une polaire, gilet sans manches).
+  - Sweats : title « Sweat personnalisé entreprise à votre logo », H1, chapeau, tableau de prix, 2 questions.
+  - Chemises : title « Chemises d'entreprise personnalisées à votre logo », H1, chapeau, tableau de prix.
+- **Corrigé (erreurs factuelles dans des contenus SEO existants)**
+  - Guide `grammage-polo-travail` : le Polo Pegaso y était présenté comme un piqué polyester-coton de 200 à 220 g/m² (« Polo Pegaso Premium »). Composition réelle (Roly) : 60 % coton, 40 % polyester, 190 g/m² en couleur et 220 g/m² en blanc, traitement anti-boulochage. Le repère « usage quotidien » passe à 190 à 230 g/m², la fourchette réelle de nos polos (Pegaso, Estrella 220, Montreal 230).
+  - Page polos (texte et FAQ de `catalog.ts`, FR et EN) : même repère de grammage ; phrase « Les coupes femme… » retirée, car aucun polo femme n'est au catalogue.
+  - Page haute visibilité et FAQ délais de la page hub (FR et EN) : l'express est précisé « quand tout le panier est en stock à l'atelier ».
+- **Vérifié : « gilet sans manches »** : aucun guide de ce nom n'existe. Mais le calendrier et le cocon disaient gilets sans manches et doudounes « absents du catalogue », alors que les Gilets Oslo, Oslo Femme, Nevada et Quebec et les Doudounes Finland et Norway (et leurs versions femme) sont en ligne dans Vestes et polaires. Docs corrigés ; le guide « Gilet sans manches » est débloqué et proposé en février.
+- **Reporté** : bilan annuel Search Console (pas d'accès).
+- **À signaler au gérant**
+  - `seasons.ts` cite une famille `vestes-sans-manches-personnalisees` qui n'existe pas (printemps, rentrée, Halloween). Sans effet visible, mais les gilets sans manches sont dans `vestes-personnalisees`.
+  - FAQ générale (`GENERAL_FAQ`) et page « Livraison et délais » (`site.ts`) : l'express est dit « pour les articles en stock à l'atelier ». Plus exact : « quand tout le panier est en stock ». Non modifié (FAQ générale et page de conditions, hors périmètre).
+  - Composition de repli du Polo Pegaso dans `catalog.ts` et `catalog-en.ts` (65/35, 210 g/m²) : remplacée à l'affichage par la donnée Roly, donc invisible sur le site. À aligner un jour (ligne produit avec les prix, non touchée).
+  - Versions anglaises sur mobile : le tableau de prix défile dans son cadre (comme sur `/en/t-shirt-printing`), sans débordement de la page.
+- **Vérifié** : `npx tsc --noEmit -p .` et `npm run build` passent. 12 adresses répondent en 200 sur `next start`. Playwright, mobile (390 px) et ordinateur (1280 px) : aucun débordement horizontal. Plan du site (2 pages et 2 guides), canonical et hreflang contrôlés.
+- **À faire** : demander l'indexation des 4 nouvelles adresses dans la Search Console après le déploiement. Ads (après le 04/01/2027) : « textile publicitaire » et « polo publicitaire » peuvent pointer vers `/textile-publicitaire`.
+
 ## 29/11/2026 : deux pages d'atterrissage Semrush (mission ponctuelle validée par le gérant)
 - **Sources** : `docs/semrush-synthese-seo.md` (opportunités 1 et 2), `docs/semrush/fr-volumes-gamme-locale-metiers-2026-11.csv`, `fr-organique-teamshirts-2026-11.csv`, `fr-pages-concurrents-2026-11.csv`, `fr-annonces-maboutiquepro-graphywest-resume-2026-11.csv`, `fr-organique-maboutiquepro-2026-11.csv`, `fr-volumes-candidats-b2b-2026-11.csv`.
 - **Voix du client** : `/api/insights?jours=90` répond (200), mais tout est vide (avis, questions, devis, retours, commandes, ruptures). Aucune rupture sur le bonnet ni sur les t-shirts.

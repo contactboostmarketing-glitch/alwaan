@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getSector, productsIn } from '@/lib/catalog';
 import { Breadcrumbs, LinkChips, Perks, ProductCard } from '@/components/ui';
 import { guidesForSector } from '@/lib/guides';
+import { landingLinks } from '@/lib/landings';
 import { categoryBySlug, href, sectorL, tr, type Lang } from '@/i18n';
 import { alternates } from '@/i18n/seo';
 
@@ -36,6 +37,7 @@ export function SectorView({ lang, slug }: { lang: Lang; slug: string }) {
             </div>
           );
         })}
+        <LinkChips title={t('Voir aussi')} links={landingLinks(lang, { sector: s.slug }).map(([l, to]): [string, string] => [l, href(lang, to)])} />
         {lang === 'fr' && guidesForSector(s.slug).length > 0 && (
           <LinkChips title="Nos conseils" links={guidesForSector(s.slug).map((g) => [g.title, `/guides/${g.slug}`])} />
         )}

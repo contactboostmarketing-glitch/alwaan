@@ -58,7 +58,7 @@ export const GENERAL_FAQ: [string, string][] = [
 export const CATEGORIES: Category[] = [
   { slug: 'polos-personnalises', name: 'Polos', singular: 'polo', shape: 'polo', title: 'Polos personnalisés imprimés à votre logo',
     intro: 'Polos imprimés à votre logo pour la restauration, l\'accueil et les équipes terrain. Coton piqué, manches courtes ou longues, du S au 5XL.',
-    faq: [['Quel grammage choisir pour un polo de travail ?', '180 à 220 g/m² pour un usage quotidien en salle ou en boutique. Au-delà, le polo est plus épais et tient mieux les lavages fréquents.'],
+    faq: [['Quel grammage choisir pour un polo de travail ?', '190 à 230 g/m² pour un usage quotidien en salle ou en boutique, la fourchette de nos polos. Au-delà, le polo est plus épais et tient mieux les lavages fréquents.'],
       ['Qu\'est-ce que l\'impression DTF ?', 'Le DTF (Direct To Film) imprime votre logo sur un film puis le transfère à chaud sur le textile. Il reproduit toutes les couleurs, les dégradés et les petits détails, sur coton comme sur polyester, dès 1 pièce, et résiste aux lavages.']] },
   { slug: 't-shirts-personnalises', name: 'T-shirts', singular: 't-shirt', shape: 'tee', title: 'T-shirts personnalisés dès 1 pièce',
     intro: 'T-shirts personnalisés pour événements, associations, clubs et équipes. Coton bio ou classique, plus de 12 coloris, dès 1 pièce.',
@@ -247,8 +247,8 @@ const DETAILS: Record<string, string[]> = {
  ],
  "polos-personnalises": [
   "Le polo est la tenue professionnelle la plus polyvalente : plus habillé qu'un t-shirt, plus pratique qu'une chemise. Il convient à la restauration, à l'accueil, au commerce, aux artisans et aux équipes terrain.",
-  "Pour un usage quotidien, visez un piqué de 200 à 220 g/m² : il garde sa forme et résiste aux lavages fréquents. Les mélanges polyester-coton sèchent plus vite et boulochent moins que le 100 % coton.",
-  "Le logo se place le plus souvent au cœur, complété d'un grand marquage au dos pour être visible de loin. Les coupes femme, plus ajustées, permettent d'habiller toute l'équipe avec le même modèle."
+  "Pour un usage quotidien, visez un piqué de 190 à 230 g/m² : il garde sa forme et résiste aux lavages fréquents. Les mélanges coton et polyester sèchent plus vite et boulochent moins que le 100 % coton.",
+  "Le logo se place le plus souvent au cœur, complété d'un grand marquage au dos pour être visible de loin. Nos polos existent en une seule coupe, dans une large gamme de tailles (jusqu'au 5XL pour le Polo Pegaso)."
  ],
  "t-shirts-personnalises": [
   "Le t-shirt personnalisé est la solution la plus économique pour habiller une équipe, un club ou les participants d'un événement. Il se décline en coton classique, en coton bio ou en tissu technique respirant pour le sport.",

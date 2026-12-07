@@ -16,7 +16,7 @@ import { I } from '@/components/Icons';
 import { categoryL, colorName, href, productL, tr, type Lang } from '@/i18n';
 import { alternates } from '@/i18n/seo';
 
-// Pages d'atterrissage SEO (bonnet personnalisé, flocage de t-shirt) : même mise en page que la page hub
+// Pages d'atterrissage SEO (bonnet personnalisé, flocage de t-shirt, textile publicitaire) : même mise en page que la page hub
 // « Vêtements de travail personnalisés ». Dates de livraison et date limite de Noël recalculées chaque jour (revalidate).
 
 const locOf = (lang: Lang) => (lang === 'en' ? 'en-GB' : 'fr-FR');
@@ -80,14 +80,16 @@ function Colors({ slug, lang }: { slug: string; lang: Lang }) {
 
 export function LandingView({ id, lang }: { id: Landing['id']; lang: Lang }) {
   const l = getLanding(id), ctx = seasonCtx(lang), t = LANDING_CONTENT[id](lang, ctx);
-  const parent = categoryL(lang, getCategory(l.parent)!);
+  // Sans catégorie mère (textile publicitaire) : fil d'Ariane Vêtements › page, catalogue = page hub.
+  const parent = l.parent ? categoryL(lang, getCategory(l.parent)!) : undefined;
   const to = (path: string) => href(lang, path);
+  const hub = to('/vetements-de-travail-personnalises');
   const links = (xs: [string, string][]) => xs.map(([label, path]): [string, string] => [label, to(path)]);
   const perks = t.perks.map(([ic, p]): [string, string] => [ic, p.replace('{d}', fmtDay(deliveryDate(), lang))]);
   const url = SITE_URL + to(l.path);
   return (
     <>
-      <Breadcrumbs lang={lang} items={[[tr(lang, 'Vêtements'), to('/vetements-de-travail-personnalises')], [parent.name, to(`/vetements/${parent.slug}`)], [t.crumb]]} />
+      <Breadcrumbs lang={lang} items={[[tr(lang, 'Vêtements'), hub], ...(parent ? [[parent.name, to(`/vetements/${parent.slug}`)] as [string, string]] : []), [t.crumb]]} />
       <section className="wrap workwear landing">
         <span className="season-kicker"><I name={t.kicker[0]} size={16} /> {t.kicker[1]}</span>
         <h1>{t.h1}</h1>
@@ -120,7 +122,9 @@ export function LandingView({ id, lang }: { id: Landing['id']; lang: Lang }) {
         '@context': 'https://schema.org', '@type': 'Service', name: t.h1, serviceType: t.service, description: t.lead, url, inLanguage: lang,
         provider: { '@type': 'LocalBusiness', name: 'alwaan', url: SITE_URL, address: { '@type': 'PostalAddress', streetAddress: '121 rue Léon Gambetta', postalCode: '59320', addressLocality: 'Haubourdin', addressCountry: 'FR' } },
         areaServed: t.countries.map((name) => ({ '@type': 'Country', name })),
-        hasOfferCatalog: { '@type': 'OfferCatalog', name: parent.name, url: SITE_URL + to(`/vetements/${parent.slug}`) },
+        hasOfferCatalog: parent
+          ? { '@type': 'OfferCatalog', name: parent.name, url: SITE_URL + to(`/vetements/${parent.slug}`) }
+          : { '@type': 'OfferCatalog', name: tr(lang, 'Vêtements de travail personnalisés'), url: SITE_URL + hub },
       }} />
     </>
   );
