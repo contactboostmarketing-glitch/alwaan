@@ -3,6 +3,13 @@
 Premier passage du 23/11/2026. Rien n'est activé, rien n'est dépensé.
 
 > **Mise à jour 23/11 : budgets validés par le gérant**, décembre relevé à 30 €/j sur le Search pro (≈ 980 € en décembre, ≈ 3 255 € sur 12 semaines). Coût réel du marquage : ≈ 4 € HT pour cœur + dos. Détail dans `docs/ads-journal.md`.
+
+> **Mise à jour 14/12 : lancement repoussé au lundi 04/01/2027** (décision du gérant du 29/11).
+> - **Calendrier** : décembre = 0 € dépensé ; S1 = semaine du 04/01. Le calendrier de décembre et de Noël (sections 3.1, 4 et 7.1, semaines S1 à S5) est caduc.
+> - **Structure des groupes** : `docs/ads-recalage-semrush.md`.
+> - **Préparation du lancement** : `docs/ads-lancement-janvier.md`. On y trouve les corrections d'annonces (livraison offerte dès 120 € HT, aucune mention de l'express, plus de Noël), les nouvelles pages (hub, textile publicitaire, bonnets, flocage pour les pros), la prévision de janvier (≈ 630 € attendus, maximum ≈ 1 040 €) et la check-list C23 à C38.
+> - **Meta** : décalé à mars (ni compte ni pixel).
+
 Journal des décisions : `docs/ads-journal.md`.
 
 ## 0. En une minute

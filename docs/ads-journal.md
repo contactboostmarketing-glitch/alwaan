@@ -3,34 +3,131 @@
 Entrée la plus récente en haut. Pas de donnée personnelle ici. Stratégie de référence : `docs/ads-strategie.md`.
 
 ## Tests en cours
-Aucun.
+Aucun. Pas de test A/B avant d'avoir au moins 30 conversions par mois : janvier sert à apprendre des termes de recherche.
 
 ## Demandes en attente
+État au 14/12/2026.
+
 | Date | Pour | Demande | Priorité | État |
 |---|---|---|---|---|
-| 23/11/2026 | Informaticien | Conversion « Achat (serveur) » vers Google Ads depuis le webhook (gclid, valeur HT, n° de commande, virements compris, rétractations) ; pixel Shopify en secondaire | P0 | Fait le 23/11 (import planifié). Restent les rétractations (I8) et gbraid/wbraid (I3) |
-| 23/11/2026 | Informaticien | GA4 : identifiants + API secret, vérification des événements | P0 | Ouvert |
-| 23/11/2026 | Informaticien / gérant | Bannière de confidentialité Shopify active sur le checkout (FR, BE) ; pixel « Google Ads alwaan » connecté | P0 | Ouvert |
-| 23/11/2026 | Informaticien | Conversion Stripe de secours : ajouter la valeur HT | P0 | Ouvert |
-| 23/11/2026 | Informaticien + gérant | Achat test réel visible dans Google Ads, puis remboursement et rétractation | P0 | Ouvert |
-| 23/11/2026 | Informaticien | Flux : custom_label 2/3/4 (marge, saison, cible), taille valide, images sur alwaan.fr, Offer au prix du flux (lowPrice 14,40 contre 16,32), diffusion BE | P1 | Labels et Offer faits le 23/11 ; restent taille (I9) et images (I6) |
-| 23/11/2026 | Informaticien | Micro-conversions : devis /devis, lien d'équipe, boutique club, clic WhatsApp | P1 | Ouvert |
-| 23/11/2026 | Informaticien | Pages : « Nouvelles tenues 2027 » (04/01), « Restauration printemps » (09/02) | P1 | Ouvert |
-| 23/11/2026 | Gérant | Coût réel du marquage DTF et de la main-d'œuvre (hypothèses : 0,40 € / 1,50 € par zone, 1,00 € + 0,40 € par zone) ; port réel ; coûts Wizer et Barny ; tarifs Roly définitifs | — | Marquage reçu (≈ 2 € par zone) ; restent port réel, Wizer, Barny, tarifs Roly |
+| 23/11/2026 | Informaticien | Conversion « Achat (serveur) » vers Google Ads depuis le webhook (gclid, valeur HT, n° de commande, virements compris, rétractations) ; pixel Shopify en secondaire | P0 | Fait le 23/11 (import planifié). Restent les rétractations (I8) et gbraid/wbraid (I3) : au 14/12, l'export ne contient toujours que le gclid |
+| 23/11/2026 | Informaticien | GA4 : identifiants + API secret, vérification des événements | P1 | Ouvert. Au 14/12, aucune balise GA4 sur le site |
+| 23/11/2026 | Informaticien / gérant | Bannière de confidentialité Shopify active sur le checkout (FR, BE) ; pixel « Google Ads alwaan » connecté | P0 | Ouvert. Non vérifiable sans accès (C35) |
+| 23/11/2026 | Informaticien | Conversion Stripe de secours : ajouter la valeur HT | P2 | Ouvert. Au 14/12, toujours sans valeur ; passée en P2, car c'est une action secondaire |
+| 23/11/2026 | Informaticien + gérant | Achat test réel visible dans Google Ads, puis remboursement et rétractation | P0 | Reporté au 04/01 (C38 ; rappel programmé à 8 h 10) |
+| 23/11/2026 | Informaticien | Flux : custom_label 2/3/4 (marge, saison, cible), taille valide, images sur alwaan.fr, Offer au prix du flux (lowPrice 14,40 contre 16,32), diffusion BE | P1 | Labels et Offer faits le 23/11. Au 14/12 : tailles encore en plages (150 articles) et images chez le fournisseur (176) ; I9 et I6 ouverts |
+| 23/11/2026 | Informaticien | Micro-conversions : devis /devis, lien d'équipe, boutique club, clic WhatsApp | P1 | Ouvert. Au 14/12, aucun événement sur /devis |
+| 23/11/2026 | Informaticien | Pages : « Nouvelles tenues 2027 » (04/01), « Restauration printemps » (09/02) | P1 | « Nouvelles tenues » : remplacée par le bloc saison janvier de l'accueil (automatique dès le 26/12) et par la page hub. « Restauration printemps » : ouvert, brief au plus tard le 11/01 |
+| 23/11/2026 | Gérant | Coût réel du marquage DTF et de la main-d'œuvre (hypothèses : 0,40 € / 1,50 € par zone, 1,00 € + 0,40 € par zone) ; port réel ; coûts Wizer et Barny ; tarifs Roly définitifs | — | Marquage reçu (≈ 2 € par zone). Restent le port réel, Wizer, Barny, les tarifs Roly et, depuis le 14/12, le coût du marquage du bonnet Rosmal |
 | 23/11/2026 | Gérant | Part acceptable de la marge pour la pub (35 % proposé ; équilibre accepté pendant l'apprentissage déc.–janv.) | — | Validé le 23/11 |
-| 23/11/2026 | Gérant | Validation écrite du budget de décembre : 630 € (30/11 → 03/01) | — | Validé le 23/11, relevé à 30 €/j sur Search pro ; total 800 ou 980 € à confirmer (audit B3) |
-| 23/11/2026 | Gérant | Accord de principe pour créer le compte Meta Business (reciblage en janvier, 70 €) | — | Ouvert |
-| 23/11/2026 | Informaticien | I1 : ventes par utm_campaign / utm_content / utm_term, avec ou sans gclid (ROAS réel malgré le refus de consentement) | P0 | Ouvert |
-| 23/11/2026 | Informaticien | I2 : fiche produit, « dès … la pièce » avec la quantité + prix à 1 pièce et paliers visibles sans interaction | P0 | Ouvert |
-| 23/11/2026 | Informaticien | I3 bis : bandeau date limite de Noël sur les pages catégorie, métiers et villes jusqu'au 10/12 | P0 | Ouvert |
+| 23/11/2026 | Gérant | Validation écrite du budget de décembre : 630 € (30/11 → 03/01) | — | Validé le 23/11 (980 €), puis annulé le 29/11 : 0 € dépensé |
+| 23/11/2026 | Gérant | Accord de principe pour créer le compte Meta Business (reciblage en janvier, 70 €) | — | Ouvert. Reformulé le 14/12 : compte, pixel et CAPI en février (0 € de média), reciblage proposé pour mars ; les 70 € de janvier ne seront pas dépensés |
+| 23/11/2026 | Informaticien | I1 : ventes par utm_campaign / utm_content / utm_term, avec ou sans gclid (ROAS réel malgré le refus de consentement) | P0 | Fait (`parCampagne` dans les insights, vérifié le 14/12) |
+| 23/11/2026 | Informaticien | I2 : fiche produit, « dès … la pièce » avec la quantité + prix à 1 pièce et paliers visibles sans interaction | P0 | Fait. Vérifié le 14/12 : « dès 3,50 € HT la pièce à partir de 100 pièces, logo compris · 6,00 € HT à l'unité » |
+| 23/11/2026 | Informaticien | I3 bis : bandeau date limite de Noël sur les pages catégorie, métiers et villes jusqu'au 10/12 | P0 | Fait le 23/11 ; sans objet depuis le 10/12 |
 | 23/11/2026 | Informaticien | I3 : colonnes GBRAID / WBRAID dans l'export des conversions (ou API) | P1 | Ouvert |
-| 23/11/2026 | Informaticien | I4 : conversion secondaire « Demande de devis » + attribution jointe aux demandes de devis | P1 | Ouvert |
-| 23/11/2026 | Informaticien | I6 à I11 : images via le CDN, page hub travail, rétractations, tailles, TVA B2B Belgique, réassurance (voir `docs/ads-audit-prelancement.md`) | P2 | Ouvert |
-| 23/11/2026 | Agent navigateur | Check-list C1 à C12 de `docs/ads-audit-prelancement.md` avant le 30/11 (campagnes en pause) | — | Ouvert |
-| 23/11/2026 | Gérant | Décisions audit : budget décembre 800 ou 980 € ; seuils par groupe à 1,5 × CPA d'équilibre ; CPC Clubs 1,20 € ; « Maximiser la valeur » au lieu de « Maximiser les conversions » ; pixel Shopify déconnecté si la bannière n'est pas prête | — | Ouvert |
-| 23/11/2026 | Agent navigateur | Check-list C13 à C22 de `docs/ads-recalage-semrush.md` (restructuration en 7 groupes, campagne Génériques à 3 €/j, nouveaux mots-clés, négatifs, annonces, règles), après C1 à C12 | — | Ouvert |
-| 23/11/2026 | Gérant | Décisions recalage : 7 groupes + suppression de Local, Noël et Janvier ; option Noël par annonces ; Génériques 3 €/j (Search pro 27 €/j, total inchangé) ; CPC T-shirts 1,50 € ; polos 1,30 puis 1,50 € | — | Ouvert |
-| 23/11/2026 | Agent SEO | 13 opportunités SEO (section 8 de `docs/ads-recalage-semrush.md`), en priorité la page hub vêtements de travail, la page HV « gilet de sécurité / gilet jaune » et la page polos « entreprise » | — | Ouvert |
+| 23/11/2026 | Informaticien | I4 : conversion secondaire « Demande de devis » + attribution jointe aux demandes de devis | P1 | Ouvert. À faire avant le 04/01 si possible |
+| 23/11/2026 | Informaticien | I6 à I11 : images via le CDN, page hub travail, rétractations, tailles, TVA B2B Belgique, réassurance (voir `docs/ads-audit-prelancement.md`) | P2 | I7 fait (page hub en ligne). I6, I8, I9, I10 et I11 ouverts |
+| 23/11/2026 | Agent navigateur | Check-list C1 à C12 de `docs/ads-audit-prelancement.md` avant le 30/11 (campagnes en pause) | — | État inconnu, aucun retour : à confirmer par C23 |
+| 23/11/2026 | Gérant | Décisions audit : budget décembre 800 ou 980 € ; seuils par groupe à 1,5 × CPA d'équilibre ; CPC Clubs 1,20 € ; « Maximiser la valeur » au lieu de « Maximiser les conversions » ; pixel Shopify déconnecté si la bannière n'est pas prête | — | Budget de décembre et CPC Clubs sans objet (le groupe Clubs est fusionné). Restent les seuils, « Maximiser la valeur », +15 % géographique et le pixel Shopify |
+| 23/11/2026 | Agent navigateur | Check-list C13 à C22 de `docs/ads-recalage-semrush.md` (restructuration en 7 groupes, campagne Génériques à 3 €/j, nouveaux mots-clés, négatifs, annonces, règles), après C1 à C12 | — | État inconnu : à confirmer par C23 |
+| 23/11/2026 | Gérant | Décisions recalage : 7 groupes + suppression de Local, Noël et Janvier ; option Noël par annonces ; Génériques 3 €/j (Search pro 27 €/j, total inchangé) ; CPC T-shirts 1,50 € ; polos 1,30 puis 1,50 € | — | Ouvert. L'option Noël est sans objet |
+| 23/11/2026 | Agent SEO | 13 opportunités SEO (section 8 de `docs/ads-recalage-semrush.md`), en priorité la page hub vêtements de travail, la page HV « gilet de sécurité / gilet jaune » et la page polos « entreprise » | — | En cours : opportunités 1, 2, 3, 4, 5, 7 et 9 faites (journal SEO des 23/11, 29/11 et 07/12), plus les pages bonnet et flocage |
+| 14/12/2026 | Agent navigateur / gérant | Check-list C23 à C38 de `docs/ads-lancement-janvier.md` : C23 à C34 avant le 23/12, C35 à C37 avant le 31/12, C38 le 04/01 | — | Ouvert |
+| 14/12/2026 | Gérant | Trois rapports Google Ads planifiés chaque lundi à 6 h (CSV, envoi à la boîte Gmail connectée) + notifications Merchant Center (C36) | — | Ouvert |
+| 14/12/2026 | Gérant | Budget de janvier : plafond 40 €/j, dépense attendue ≈ 630 €, maximum ≈ 1 040 € (règles C32) ; 2 nouveaux groupes sans budget supplémentaire | — | Ouvert |
+| 14/12/2026 | Gérant | Dates de réouverture de Roly et de l'atelier ; stock de départ (produits A, 841 €) commandé ? | — | Ouvert |
+| 14/12/2026 | Informaticien | Fermetures exceptionnelles de l'atelier et de Roly dans `delivery.ts` (seuls les jours fériés sont comptés) | P2 | Ouvert |
+| 14/12/2026 | Gérant | Fuseau horaire de la boutique Shopify : America/New_York → Europe/Paris (les rapports Shopify sont décalés de 6 h) | P2 | Ouvert |
+| 14/12/2026 | Gérant | Fiche `.claude/agents/ads-senior.md` à mettre à jour : livraison offerte dès 120 € HT (et non 150), Merchant 144 € TTC (et non 180), lancement au 04/01 | — | Ouvert |
+
+---
+
+## 14/12/2026 : bilans des semaines du 30/11 et du 07/12, préparation du lancement du 04/01
+
+**Contexte**
+- Routine hebdomadaire.
+- Le bilan du lundi 07/12 n'a pas pu être enregistré : la routine d'alors n'avait pas accès au dépôt. Les deux semaines sont couvertes ici.
+- Lancement publicitaire repoussé au lundi 04/01/2027 (décision du 29/11). Le site reste ouvert aux commandes.
+
+**Données lues**
+- Insights sur 7, 14 et 90 jours (réponse 200, saison « noel ») : tout est vide (commandes, sources, `parCampagne`, avis, questions, devis, retours, ruptures).
+- Shopify (connecteur en lecture seule, rapports ShopifyQL) : commandes et sessions par semaine depuis le 15/09.
+- Netlify : journaux des 7 derniers jours (pays, référents, types de clients).
+- Flux Merchant (176 articles) et 24 URL du site (titres, prix, promesses).
+- Code : `delivery.ts`, `stockTypes.ts`, `adsConversions.ts`, `track.ts`, `merci/Conversion.tsx`, `seasons.ts`.
+- Gmail connecté : recherche des notifications Google Ads et Merchant Center.
+- Tâches programmées : les rappels du 04/01 (8 h 10) et du 14/01 (8 h 40) sont actifs.
+- **Pas d'accès** à Google Ads, Merchant Center, GA4 ni Search Console : aucun connecteur dans la session. Zapier propose une application Google Ads, mais elle n'est pas connectée.
+
+**Chiffres**
+
+| Semaine | Dépense Google Ads | Commandes payées | CA HT | CPA | ROAS | Marge estimée | Devis | Sessions Shopify |
+|---|---|---|---|---|---|---|---|---|
+| 30/11 → 06/12 (bilan du 07/12) | 0 € attendu (campagnes non lancées, non vérifié) | 0 | 0 € | — | — | 0 € | 0 | 2 |
+| 07/12 → 13/12 | 0 € attendu (non vérifié) | 0 | 0 € | — | — | 0 € | 0 | 1 |
+| Cumul depuis le 23/11 | 0 € (980 € prévus avant le report) | 0 (commande test #1001 annulée, exclue) | 0 € | — | — | 0 € | 0 | — |
+
+Trafic du 07 au 14/12 (Netlify, pages HTML servies en 200 à des navigateurs) : France 13, Belgique 20, aucun référent Google. Le reste vient de robots.
+
+**Constats**
+- **Pas de vente, parce qu'il n'y a pas de visiteurs.**
+  - Le SEO est trop jeune : les pages datent du 23/11 au 07/12.
+  - Les fiches gratuites Shopping n'apportent rien de visible ; l'état de Merchant est inconnu.
+  - Le taux de conversion du site ne pourra être mesuré qu'avec le trafic payant.
+- **Le site a changé depuis la préparation des annonces.**
+  - Livraison offerte dès 120 € HT, alors que les annonces disent 150 €.
+  - L'express n'est proposé que si tout le panier est en stock. Aucun stock n'étant saisi, il n'est jamais proposé.
+  - Noël est terminé.
+  - 3 nouvelles pages (bonnet, flocage, textile publicitaire) s'ajoutent à la page hub.
+- **Flux** : 176 articles (+81), tous en stock, prix cohérents. Les tailles en plages et les images chez le fournisseur restent à corriger. Les vestes et polaires comptent 72 articles, dont 69 peu demandés.
+- **Demandes techniques** : I1, I2 et I7 sont faites. I3, I4 et I5 (GA4) restent ouvertes : sans I4, les demandes de devis resteront invisibles en janvier.
+- **Boîte Gmail connectée** : aucune notification Google Ads ni Merchant Center pour les comptes alwaan. Les deux seuls e-mails Google Ads (offre Performance Max, avoir de 400 €) concernent un autre numéro client (543-714-2764).
+- **Rappel du 04/01** : il cite un groupe « flocage t-shirt ». Ce groupe est remplacé par les seules requêtes pros (section 5 de `docs/ads-lancement-janvier.md`).
+
+**Décisions prises**
+
+Ce sont des corrections de promesses et des baisses, autorisées sans validation. L'agent navigateur les applique ; les campagnes restent en pause.
+- Titre et description : « Livraison offerte dès 120 € HT ».
+- Express retiré de toutes les annonces (titres Polos et Sweats, description D2).
+- Annonces et règles Noël supprimées.
+- Annonces Janvier activées (la campagne est en veille, donc rien ne diffuse), avec une mise en veille programmée le 16/02.
+- URL du groupe Vêtements de travail : la page hub.
+- Shopping, Vestes et polaires : 0,30 € hors best-seller, au lieu de 0,50 €.
+- Règles de plafond mensuel :
+  - Search pro passe à 10 €/j au-delà de 650 € dans le mois ;
+  - Shopping passe à 3 €/j au-delà de 200 €.
+- Non achetés : « flocage tee shirt » générique, [bonnet personnalisé] et « flocage lille ».
+- « Retouche du logo offerte » interdite en annonce tant que le site ne l'affiche pas.
+
+**Proposé, à valider (sans budget supplémentaire)**
+- Groupe Textile publicitaire, CPC 1,00 €.
+- Groupe Bonnets entreprise, CPC 0,70 €, mis en veille le 01/03.
+- Mots-clés flocage pros.
+- Liens annexes et extension de prix pour le bonnet.
+- Détail dans la check-list C23 à C38.
+
+**Budgets**
+- Décembre : 0 € dépensé.
+- Janvier :
+  - plafond de 40 €/j (règle du 04/01 validée le 23/11) ;
+  - dépense attendue d'environ 630 €, maximum d'environ 1 040 € avec les règles ;
+  - Meta : 0 € au lieu de 70 €.
+- Prévision médiane : environ 10 commandes, CA d'environ 1 250 € HT, ROAS d'environ 2,0, marge nette d'environ −90 €. Prudent : environ −480 €. Ambitieux : environ +950 €.
+- Au rythme attendu, le seuil des 400 € sans commande serait atteint vers le 22/01.
+
+**En attente du gérant** : section 7 de `docs/ads-lancement-janvier.md` (budget de janvier, structure, CPC, seuils, enchères, zones, pixel, Roly et stock, Meta).
+
+**Apprentissages**
+- Sans publicité, alwaan.fr ne reçoit presque aucun visiteur : on ne pourra rien conclure sur l'offre ou le site avant les premiers clics payants.
+- Les promesses du site changent vite (seuil de livraison, express) : chaque routine recontrôle les textes d'annonce contre le site.
+
+**Prochaine étape**
+- C23 (état des lieux) avant le 23/12.
+- C35 à C37 entre le 28 et le 31/12.
+- Le 04/01 : lancement si les conditions de C38 sont réunies.
+- Lundi 11/01 : 1er bilan. 14/01 : point d'étape.
+- Préparation du printemps (saison du site à partir du 16/02), dès le 04/01 : annonces étiquetées « Printemps » dans les groupes Tabliers professionnels et Polos entreprise.
 
 ---
 
