@@ -41,6 +41,8 @@ export function Tracking() {
       ${GA4 ? `gtag('config', '${GA4}');` : ''}
       ${GADS ? `gtag('config', '${GADS}');` : ''}
     `}</Script>
-    <Script src={`https://www.googletagmanager.com/gtag/js?id=${tag}`} strategy="afterInteractive" />
+    {/* Bibliothèque Google (≈ 70 Ko) chargée une fois la page affichée et au repos : les commandes gtag() passées avant
+        attendent dans dataLayer et partent à son arrivée (consentement, conversions). */}
+    <Script src={`https://www.googletagmanager.com/gtag/js?id=${tag}`} strategy="lazyOnload" />
   </>);
 }

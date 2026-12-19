@@ -1,3 +1,4 @@
+import { htTok } from '@/lib/priceToken';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -35,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ ville: string
     ...(c.sectors.includes('btp-logistique') ? [[`Vos gilets haute visibilité conviennent-ils aux chantiers et entrepôts de ${c.name} ?`, 'Nos vêtements haute visibilité sont conformes à la norme EN ISO 20471 (classe indiquée sur la fiche produit et l\'étiquette). Le logo ne recouvre ni les bandes rétroréfléchissantes ni la surface fluorescente minimale : la conformité est conservée. Le détail est dans notre guide sur la norme.'] as [string, string]] : []),
     ...(c.sectors.includes('restauration') ? [[`Quel tablier choisir pour un restaurant ou un café de ${c.name} ?`, 'Tablier à bavette avec poche pour la salle et la cuisine, tablier court (mi-long) pour le service en salle ou au comptoir. Le logo se place sur la poche ou en grand sur le devant. Notre guide compare les modèles.'] as [string, string]] : []),
     ...(c.sectors.includes('evenementiel-associations') ? [[`Comment équiper un club ou une association de ${c.name} sans avancer tout l'argent ?`, 'Avec la boutique du club : chaque adhérent commande et paie sa tenue en ligne, livrée chez lui, et le club reçoit une commission en bons d\'achat. Pour une commande groupée, le lien d\'équipe récupère les tailles de chacun.'] as [string, string]] : []),
-    ...(c.country === 'BE' ? [['Les prix et la livraison sont-ils les mêmes en Belgique ?', `Oui : mêmes prix, et livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles. En dessous, ${eur(SHIPPING_HT)} HT à domicile ou en entreprise, ou ${eur(RELAY_HT)} HT en point relais.`] as [string, string]] : []),
+    ...(c.country === 'BE' ? [['Les prix et la livraison sont-ils les mêmes en Belgique ?', `Oui : mêmes prix, et livraison offerte dès ${htTok(FREE_SHIPPING_HT)} d'articles. En dessous, ${htTok(SHIPPING_HT)} à domicile ou en entreprise, ou ${htTok(RELAY_HT)} en point relais.`] as [string, string]] : []),
   ];
   const faq: [string, string][] = [
     [`Livrez-vous à ${c.name} ?`, `Oui. Nous livrons partout ${c.country === 'BE' ? 'en Belgique' : 'en France'}, ${c.name} compris. Délai indicatif : production en 7 jours ouvrés après validation de la maquette, puis 1 à 3 jours de transport${c.near ? ', souvent moins vers ' + c.name + ', toute proche de notre atelier' : ''}. En express, quand tous les articles du panier sont en stock à l'atelier : 4 jours ouvrés de production.`],

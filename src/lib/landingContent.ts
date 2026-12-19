@@ -12,6 +12,7 @@ import {
 import { EXPRESS_DAYS, PRODUCTION_DAYS } from './delivery';
 import { ON_ORDER_PRINT_DAYS } from './stockTypes';
 import { eur, unitAt } from './pricing';
+import { htTok } from './priceToken';
 import type { PriceRow } from './categorySeo';
 import type { Landing } from './landings';
 import { colorName, productL, type Lang } from '@/i18n';
@@ -38,13 +39,12 @@ export type LandingText = {
 /** Dates de saison déjà formatées dans la langue (absentes hors période de Noël). */
 export type LandingCtx = { until?: string; target?: string };
 
-/** Montant rond sans décimales (« 15 € », « €15 »), sinon format monétaire complet. */
-const e = (n: number, lang: Lang) => (Number.isInteger(n) ? (lang === 'en' ? `€${n}` : `${n} €`) : eur(n, lang));
 /** Liste « a, b et c » (sans se tromper sur les virgules décimales des prix). */
 const list = (xs: string[], lang: Lang) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')}${lang === 'en' ? ' and ' : ' et '}${xs[xs.length - 1]}`);
-const ht = (n: number, lang: Lang) => (lang === 'en' ? `${eur(n, 'en')} excl. VAT` : `${eur(n)} HT`);
+// Montants en jetons (priceToken.ts) : HT ou TTC à l'écran selon le mode, HT écrit dans les balises meta et le JSON-LD.
+const ht = (n: number, _lang?: Lang) => htTok(n);
 /** Idem, montant rond sans décimales (tarifs des emplacements, prénom imprimé). */
-const htR = (n: number, lang: Lang) => (lang === 'en' ? `${e(n, lang)} excl. VAT` : `${e(n, lang)} HT`);
+const htR = (n: number, _lang?: Lang) => htTok(n);
 const u = (slug: string, zones: string[], q: number) => unitAt({ slug, zones }, q);
 const pName = (slug: string, lang: Lang) => productL(lang, getProduct(slug)!).name;
 const pct = (d: number) => Math.round(d * 100);
@@ -52,11 +52,11 @@ const markTiers = TIERS.filter(([, d]) => d > 0);
 const tiersTxt = (lang: Lang) => markTiers.map(([m, d], i) => (lang === 'en' ? `-${pct(d)}% from ${m}${i ? '' : ' pieces'}` : `-${pct(d)} % dès ${m}${i ? '' : ' pièces'}`))
   .join(', ').replace(/, (?=[^,]*$)/, lang === 'en' ? ' and ' : ' et ');
 const expressTxt = (lang: Lang) => EXPRESS_FEES.map(([max, fee], i) => (lang === 'en'
-  ? (max === Infinity ? `${e(fee, lang)} above` : `${e(fee, lang)}${i ? '' : ' excl. VAT'} up to ${max}${i ? '' : ' pieces'}`)
-  : (max === Infinity ? `${e(fee, lang)} au-delà` : `${e(fee, lang)}${i ? '' : ' HT'} jusqu'à ${max}${i ? '' : ' pièces'}`))).join(', ');
+  ? (max === Infinity ? `${htTok(fee)} above` : `${htTok(fee)} up to ${max}${i ? '' : ' pieces'}`)
+  : (max === Infinity ? `${htTok(fee)} au-delà` : `${htTok(fee)} jusqu'à ${max}${i ? '' : ' pièces'}`))).join(', ');
 const shipTxt = (lang: Lang) => (lang === 'en'
-  ? `Free delivery from ${e(FREE_SHIPPING_HT, lang)} excl. VAT of items, otherwise ${ht(SHIPPING_HT, lang)} to your address or ${e(RELAY_HT, lang)} to a pickup point, in France and Belgium.`
-  : `Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles, sinon ${ht(SHIPPING_HT, lang)} à domicile ou ${ht(RELAY_HT, lang)} en point relais, en France et en Belgique.`);
+  ? `Free delivery from ${htTok(FREE_SHIPPING_HT)} of items, otherwise ${ht(SHIPPING_HT, lang)} to your address or ${ht(RELAY_HT, lang)} to a pickup point, in France and Belgium.`
+  : `Livraison offerte dès ${htTok(FREE_SHIPPING_HT)} d'articles, sinon ${ht(SHIPPING_HT, lang)} à domicile ou ${ht(RELAY_HT, lang)} en point relais, en France et en Belgique.`);
 const colorsTxt = (slug: string, lang: Lang) => getProduct(slug)!.colors.map((c) => colorName(lang, c).toLowerCase()).join(', ').replace(/, (?=[^,]*$)/, lang === 'en' ? ' or ' : ' ou ');
 /** Grammage lu dans la composition (« 165 g/m² »). */
 const weight = (slug: string) => getProduct(slug)!.composition.match(/\d+\s?g\/m²/)?.[0].replace(/(\d)g/, '$1 g') ?? '';

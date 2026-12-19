@@ -40,7 +40,7 @@ export function TeamLinkView({ lang }: { lang: Lang }) {
         <ul className="perks acct-perks">{t.perks.map((p) => <li key={p}><I name="check" size={16} className="ico" /> {p}</li>)}</ul>
         <Link className="btn cta block" href={href(lang, '/assistant')}>{t.cta}</Link>
         <h2 className="mt">FAQ</h2>
-        <Faq items={t.faq} />
+        <Faq lang={lang} items={t.faq} />
       </section>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'HowTo', name: t.h1, step: t.steps.map(([, b, s], i) => ({ '@type': 'HowToStep', position: i + 1, name: b, text: s })) }} />
     </>

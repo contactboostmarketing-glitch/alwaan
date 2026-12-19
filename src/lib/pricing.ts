@@ -1,7 +1,7 @@
 // Calcul des prix. Le même code tourne dans le navigateur (affichage) et sur le serveur (paiement),
 // le serveur ne fait jamais confiance aux montants envoyés par le client.
 import {
-  DESIGN_FEE, FREE_SHIPPING_HT, capPrice, NAME_FEE, NAMES_MIN, promoRate, RESELLER_RATE, REWORK_FEE, SHIPPING_HT, expressFee, VAT, getProduct, tierFor, zonesFor,
+  DESIGN_FEE, FREE_SHIPPING_HT, capPrice, defaultZone, type Product, NAME_FEE, NAMES_MIN, promoRate, RESELLER_RATE, REWORK_FEE, SHIPPING_HT, expressFee, VAT, getProduct, tierFor, zonesFor,
 } from './catalog';
 
 /** uploaded = logo fourni ; text = pas de logo, seulement un texte imprimé. */
@@ -68,6 +68,9 @@ export function unitAt(l: Pick<LineConfig, 'slug' | 'zones'> & { printNames?: bo
   if (cap !== undefined) return round(cap + fixed);
   return round(garment + fixed + marking * (1 - tierFor(pool)[1]));
 }
+
+/** Prix pour 1 pièce, logo à l'emplacement par défaut : le prix d'entrée affiché à côté du prix de volume (fromPrice). */
+export const oneUnit = (p: Product) => unitAt({ slug: p.slug, zones: [defaultZone(p)] }, 1);
 
 /** Clé du logo : les pièces au même logo (ou au même texte) cumulent leurs quantités pour la remise marquage. */
 export const logoKey = (l: Pick<LineConfig, 'logoId' | 'logoName' | 'text' | 'logoStatus' | 'slug'>) =>

@@ -41,10 +41,12 @@ export const colorName = (lang: Lang, hex: string) => (lang === 'en' ? COLOR_EN[
 // Composition Roly (en français) traduite mot à mot pour la version anglaise.
 const COMP_EN: [RegExp, string][] = [[/coton peigné/g, 'combed cotton'], [/coton biologique|coton bio/g, 'organic cotton'], [/coton/g, 'cotton'], [/polyester recyclé/g, 'recycled polyester'], [/élasthanne/g, 'elastane'], [/viscose/g, 'viscose'], [/maille piquée/g, 'piqué knit'], [/maille single jersey|maille single/g, 'single jersey knit'], [/molleton gratté|molleton/g, 'fleece'], [/polaire/g, 'fleece'], [/Couleur(s)?/g, 'Colours'], [/Blanc/g, 'White'], [/gris chiné/gi, 'heather grey'], [/ et /g, ' and '], [/tissu/g, 'fabric'], [/doublure/g, 'lining']];
 const compEn = (c: string) => COMP_EN.reduce((s, [r, v]) => s.replace(r, v), c);
+/** Version anglaise d'un produit : nom, résumé et composition relus (PRODUCTS_EN) ; à défaut, composition Roly traduite mot à mot. */
 export const productL = (lang: Lang, p: Product): Product => {
-  if (lang !== 'en' || !PRODUCTS_EN[p.slug]) return p;
-  const en = { ...p, ...PRODUCTS_EN[p.slug] };
-  return ROLY_INFO[p.slug]?.composition ? { ...en, composition: compEn(ROLY_INFO[p.slug].composition) } : en;
+  if (lang !== 'en') return p;
+  const en = PRODUCTS_EN[p.slug];
+  if (en) return { ...p, ...en };
+  return ROLY_INFO[p.slug]?.composition ? { ...p, composition: compEn(ROLY_INFO[p.slug].composition) } : p;
 };
 export const categoryL = (lang: Lang, c: Category): Category => (lang === 'en' && CATEGORIES_EN[c.slug] ? { ...c, ...CATEGORIES_EN[c.slug] } : c);
 export const categoryBySlug = (lang: Lang, slug: string) => { const c = getCategory(slug); return c && categoryL(lang, c); };

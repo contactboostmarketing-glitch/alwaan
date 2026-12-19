@@ -1,3 +1,5 @@
+import { PriceText } from '@/components/PriceText';
+import { htTok } from '@/lib/priceToken';
 import Link from 'next/link';
 import { CATEGORIES, FREE_SHIPPING_HT, GENERAL_FAQ, PRODUCTS, SECTORS, defaultColor, fromPrice, productsIn, defaultZone } from '@/lib/catalog';
 import { Garment } from '@/components/Garment';
@@ -13,7 +15,7 @@ import { I } from '@/components/Icons';
 const ABOUT_FR = [
   'alwaan imprime vos vêtements de travail et vos textiles promotionnels à votre logo : polos, t-shirts, chemises, tabliers, casquettes et vêtements haute visibilité EN ISO 20471. Nous équipons les restaurants, hôtels, commerces, artisans, entreprises du BTP et de la logistique, clubs et associations en France et en Belgique.',
   'Le marquage est réalisé en impression DTF haute définition : couleurs vives, dégradés et petits détails, sur textile clair ou foncé. Vous commandez dès 1 pièce, sans frais de préparation. Le prix du marquage baisse automatiquement de 15 % dès 5 pièces, 20 % dès 10 et 40 % dès 30, en cumulant les pièces qui portent le même logo.',
-  `La maquette s'affiche en direct avec votre logo, détouré automatiquement si besoin. La maquette validée sert de bon à tirer : l'impression la reproduit fidèlement. Production en 7 jours ouvrés, livraison offerte dès ${FREE_SHIPPING_HT} € HT.`,
+  `La maquette s'affiche en direct avec votre logo, détouré automatiquement si besoin. La maquette validée sert de bon à tirer : l'impression la reproduit fidèlement. Production en 7 jours ouvrés, livraison offerte dès ${htTok(FREE_SHIPPING_HT)} d'articles.`,
 ];
 
 export function HomeView({ lang }: { lang: Lang }) {
@@ -123,8 +125,8 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       <section className="section"><div className="wrap page-narrow">
         <div className="sec-head"><h2>{t('Questions fréquentes')}</h2></div>
-        <Faq items={generalFaq(lang, GENERAL_FAQ)} />
-        <MoreInfo title={t('alwaan en bref')}>{(lang === 'en' ? HOME_EN_ABOUT : ABOUT_FR).map((p) => <p key={p.slice(0, 20)}>{p}</p>)}</MoreInfo>
+        <Faq lang={lang} items={generalFaq(lang, GENERAL_FAQ)} />
+        <MoreInfo title={t('alwaan en bref')}>{(lang === 'en' ? HOME_EN_ABOUT : ABOUT_FR).map((p) => <p key={p.slice(0, 20)}><PriceText text={p} /></p>)}</MoreInfo>
       </div></section>
     </>
   );

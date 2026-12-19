@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { getCategory, getProduct, defaultZone, tiersOf } from '@/lib/catalog';
 import { deliveryDate, fmtDay } from '@/lib/delivery';
@@ -12,6 +13,8 @@ import { Breadcrumbs, Faq, JsonLd, LinkChips, Perks, ProductCard } from '@/compo
 import { Garment } from '@/components/Garment';
 import { Price } from '@/components/Price';
 import { PriceExamples } from '@/components/PriceExamples';
+import { PriceText } from '@/components/PriceText';
+import { plainPrices } from '@/lib/priceToken';
 import { I } from '@/components/Icons';
 import { categoryL, colorName, href, productL, tr, type Lang } from '@/i18n';
 import { alternates } from '@/i18n/seo';
@@ -31,7 +34,8 @@ function seasonCtx(lang: Lang): LandingCtx {
 
 export function landingMeta(id: Landing['id'], lang: Lang): Metadata {
   const l = getLanding(id), t = LANDING_CONTENT[id](lang, {});
-  return { title: t.title, description: t.description, alternates: alternates(lang, l.path), openGraph: { title: t.title, description: t.description } };
+  const title = plainPrices(t.title, lang), description = plainPrices(t.description, lang);
+  return { title, description, alternates: alternates(lang, l.path), openGraph: { title, description } };
 }
 
 /** Prix tout compris par palier (casquettes, bonnets) : quantité, prix par pièce, exemple de total. */
@@ -85,7 +89,7 @@ export function LandingView({ id, lang }: { id: Landing['id']; lang: Lang }) {
   const to = (path: string) => href(lang, path);
   const hub = to('/vetements-de-travail-personnalises');
   const links = (xs: [string, string][]) => xs.map(([label, path]): [string, string] => [label, to(path)]);
-  const perks = t.perks.map(([ic, p]): [string, string] => [ic, p.replace('{d}', fmtDay(deliveryDate(), lang))]);
+  const perks = t.perks.map(([ic, p]): [string, ReactNode] => [ic, <PriceText key={ic} text={p.replace('{d}', fmtDay(deliveryDate(), lang))} />]);
   const url = SITE_URL + to(l.path);
   return (
     <>
@@ -93,7 +97,7 @@ export function LandingView({ id, lang }: { id: Landing['id']; lang: Lang }) {
       <section className="wrap workwear landing">
         <span className="season-kicker"><I name={t.kicker[0]} size={16} /> {t.kicker[1]}</span>
         <h1>{t.h1}</h1>
-        <p className="lead">{t.lead}</p>
+        <p className="lead"><PriceText text={t.lead} /></p>
         <Perks items={perks} />
         {ctx.until && ctx.target && <p className="season-deadline"><I name="clock" size={16} /> {t.deadline.replace('{d}', ctx.until).replace('{t}', ctx.target)}</p>}
         <div className="ctas">{t.ctas.map(([label, path], i) => <Link key={path} className={`btn ${i ? 'line' : 'cta'}`} href={to(path)}>{label}</Link>)}</div>
@@ -102,7 +106,7 @@ export function LandingView({ id, lang }: { id: Landing['id']; lang: Lang }) {
           {t.sections.map((s) => (
             <section key={s.h2}>
               <h2 className="mt">{s.h2}</h2>
-              {s.p.map((p) => <p key={p.slice(0, 48)}>{p}</p>)}
+              {s.p.map((p) => <p key={p.slice(0, 48)}><PriceText text={p} /></p>)}
               {s.colors && <Colors slug={s.colors} lang={lang} />}
               {s.ladder && <Ladder slug={s.ladder} lang={lang} />}
               {s.prices && <PriceExamples rows={s.prices} lang={lang} />}
@@ -113,13 +117,13 @@ export function LandingView({ id, lang }: { id: Landing['id']; lang: Lang }) {
           ))}
 
           <h2 className="mt">{t.faqH}</h2>
-          <Faq items={t.faq} />
+          <Faq lang={lang} items={t.faq} />
           <div className="ctas"><Link className="btn cta" href={to(t.ctas[0][1])}>{t.ctas[0][0]}</Link><Link className="btn line" href={to('/devis')}>{lang === 'en' ? 'Request a quote' : 'Demander un devis'}</Link></div>
           <LinkChips title={t.moreH} links={links(t.more)} />
         </div>
       </section>
       <JsonLd data={{
-        '@context': 'https://schema.org', '@type': 'Service', name: t.h1, serviceType: t.service, description: t.lead, url, inLanguage: lang,
+        '@context': 'https://schema.org', '@type': 'Service', name: t.h1, serviceType: t.service, description: plainPrices(t.lead, lang), url, inLanguage: lang,
         provider: { '@type': 'LocalBusiness', name: 'alwaan', url: SITE_URL, address: { '@type': 'PostalAddress', streetAddress: '121 rue Léon Gambetta', postalCode: '59320', addressLocality: 'Haubourdin', addressCountry: 'FR' } },
         areaServed: t.countries.map((name) => ({ '@type': 'Country', name })),
         hasOfferCatalog: parent

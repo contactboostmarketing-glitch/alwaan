@@ -13,3 +13,11 @@ export const PACKS: Pack[] = [
   { id: 'hotel', icon: 'bell', products: ['chemise-moscu-homme', 'polo-pegaso', 'tablier-mini'], place: 'heart',
     fr: { name: 'Pack hôtel', sub: 'Chemise, polo, tablier' }, en: { name: 'Hotel pack', sub: 'Shirt, polo, apron' } },
 ];
+
+/** Tenue type des pages métiers : le pack du secteur et une taille d'équipe d'exemple (quantités et prix calculés comme au panier). */
+export const SECTOR_PACK: Record<string, { pack: string; people: number }> = {
+  restauration: { pack: 'restaurant', people: 6 },
+  hotellerie: { pack: 'hotel', people: 8 },
+  'btp-logistique': { pack: 'chantier', people: 10 },
+  'evenementiel-associations': { pack: 'evenement', people: 30 },
+};

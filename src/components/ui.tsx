@@ -7,6 +7,9 @@ import { SITE_URL } from '@/lib/site';
 import { ROLY_WORN } from '@/lib/rolyViews';
 import { Garment } from './Garment';
 import { Price } from './Price';
+import { PriceText } from './PriceText';
+import { plainPrices } from '@/lib/priceToken';
+import { oneUnit } from '@/lib/pricing';
 import { I } from './Icons';
 
 export function JsonLd({ data }: { data: object }) {
@@ -30,15 +33,16 @@ export function Breadcrumbs({ items, lang = 'fr' }: { items: [string, string?][]
 }
 
 /** FAQ visible + balisage FAQPage (utile au SEO et aux moteurs IA). */
-export function Faq({ items, withSchema = true, schemaOnly = false }: { items: [string, string][]; withSchema?: boolean; schemaOnly?: boolean }) {
+/** Les montants en jetons (priceToken.ts) suivent le mode HT / TTC à l'écran ; le balisage les écrit en HT. */
+export function Faq({ items, withSchema = true, schemaOnly = false, lang = 'fr' }: { items: [string, string][]; withSchema?: boolean; schemaOnly?: boolean; lang?: Lang }) {
   return (
     <div className="faq">
       {!schemaOnly && items.map(([q, a]) => (
-        <details key={q}><summary>{q}</summary><p>{a}</p></details>
+        <details key={q}><summary>{q}</summary><p><PriceText text={a} /></p></details>
       ))}
       {withSchema && <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'FAQPage',
-        mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plainPrices(a, lang) } })),
       }} />}
     </div>
   );
@@ -51,11 +55,15 @@ export function ProductCard({ p: base, lang = 'fr', blank = false }: { p: Produc
       {p.bestseller && <span className="flag">{tr(lang, 'Recommandé')}</span>}
       {/* Photo portée (mannequin, Roly) quand elle existe : plus parlante qu'une vue à plat. */}
       <div className="img">{ROLY_WORN[p.slug]?.[0] && !blank
-        ? <img src={ROLY_WORN[p.slug][0]} alt={`${p.name} porté`} loading="lazy" decoding="async" />
+        ? <img src={ROLY_WORN[p.slug][0]} alt={lang === 'en' ? `${p.name}, worn` : `${p.name} porté`} loading="lazy" decoding="async" />
         : <Garment slug={p.slug} color={defaultColor(p)} />}</div>
       <strong>{p.name}</strong>
       <small>{p.type}</small>
-      <span className="price">{tr(lang, 'dès')} <Price ht={blank ? base.price : fromPrice(p)} />{!blank && <small> {fromQty(p) === 30 ? tr(lang, 'dès 30 pièces') : tr(lang, 'dès {n} pièces', { n: fromQty(p) })}</small>}</span>
+      {/* Prix à l'unité d'abord (logo compris), puis le prix de volume avec sa condition : jamais le tarif de volume seul. */}
+      {blank
+        ? <span className="price"><Price ht={base.price} /> <small>{tr(lang, 'sans marquage')}</small></span>
+        : <><span className="price"><Price ht={oneUnit(base)} /> <small>{tr(lang, 'pour 1 pièce')}</small></span>
+          {fromQty(p) > 1 && <small className="price2"><Price ht={fromPrice(p)} /> {tr(lang, 'la pièce dès {n} pièces', { n: fromQty(p) })}</small>}</>}
       <span className="dots" aria-label={tr(lang, '{n} coloris', { n: p.colors.length })}>
         {p.colors.slice(0, 6).map((c) => <i key={c} style={{ background: c }} title={colorName(lang, c)} />)}
         {p.colors.length > 6 && <small>+{p.colors.length - 6}</small>}

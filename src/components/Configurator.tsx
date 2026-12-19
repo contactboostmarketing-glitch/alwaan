@@ -17,7 +17,7 @@ import { contrast, logoAverage, monochrome } from '@/lib/logoInk';
 import { rolyColor } from '@/lib/rolyMatch';
 import { ROLY_INFO } from '@/lib/rolyInfo';
 import { track } from '@/lib/track';
-import { deliveryDate, fmtDay } from '@/lib/delivery';
+import { BLANK_DAYS, PRODUCTION_DAYS, deliveryDate, fmtDay } from '@/lib/delivery';
 import { available, colorStocked, onOrderDays, shortSizes } from '@/lib/stockTypes';
 import { useStock } from '@/lib/useStock';
 import { I } from './Icons';
@@ -330,7 +330,8 @@ export function Configurator({ slug }: { slug: string }) {
         {thumbs.length > 0 && (
           <div className="thumbs" role="group" aria-label={t('Photos du produit')}>
             <button aria-pressed={!photo} onClick={() => setPhoto(null)} title={t('Votre maquette')}><Garment slug={slug} color={cfg.color} view={view} zones={cfg.zones} logo={cfg.logo} text={cfg.text} /></button>
-            {thumbs.map((u) => <button key={u} aria-pressed={photo === u} onClick={() => setPhoto(u)}><img src={u} alt={`${pL.name} · ${t('photo')}`} loading="lazy" /></button>)}
+            {/* Miniatures : version 100 px du fournisseur (≈ 15 Ko au lieu de 55 Ko) ; la photo choisie s'affiche en grand (600 px). */}
+            {thumbs.map((u) => <button key={u} aria-pressed={photo === u} onClick={() => setPhoto(u)}><img src={u.replace('/large/', '/small/')} alt={`${pL.name} · ${t('photo')}`} width={100} height={100} loading="lazy" decoding="async" /></button>)}
           </div>
         )}
         {photo && <div className="stage photo"><img src={photo} alt={pL.name} /><button className="btn line small back-mock" onClick={() => setPhoto(null)}>{t('Voir ma maquette')}</button></div>}
@@ -354,7 +355,7 @@ export function Configurator({ slug }: { slug: string }) {
           <h1 className="pdp-title">{pL.name}</h1>
           <p className="muted">{pL.type} · {pL.composition}</p>
           {blank
-            ? <p className="from">{t('dès')} <b><Price ht={at(tiers[tiers.length - 1][0])} /></b> {t('la pièce, sans marquage')}</p>
+            ? <p className="from"><b><Price ht={p.price} /></b> {t('la pièce, sans marquage')}</p>
             : <p className="from">{t('dès')} <b><Price ht={at(tiers[tiers.length - 1][0])} /></b> {t('la pièce dès {n} pièces', { n: tiers[tiers.length - 1][0] })}, {t('marquage {z} compris', { z: zLabel })} <span className="muted">· <Price ht={at(1)} /> {t('pour 1 pièce')}</span></p>}
         </div>
 
@@ -517,7 +518,7 @@ export function Configurator({ slug }: { slug: string }) {
           {!blank && editIndex === null && <button className="link small" onClick={share} disabled={saving}><I name="users" size={18} /> {t('Partager ma maquette pour la faire valider')}</button>}
           <button className="link small" onClick={() => window.dispatchEvent(new Event('alwaan:chat'))}><I name="sparkles" size={18} /> {t('Une question ? Le conseiller vous répond')}</button>
         </div>
-        <Perks items={[['eye', t('Imprimé comme la maquette')], ['lock', t('Paiement sécurisé')], ['redo', t('Défaut refait')], ['truck', t('Expédié en 7 jours ouvrés')], ['home', t('Imprimé dans le Nord')]]} />
+        <Perks items={[['eye', t('Imprimé comme la maquette')], ['lock', t('Paiement sécurisé')], ['redo', t('Défaut refait')], ['truck', blank ? t('Vierge en stock : expédié sous {n} jours ouvrés', { n: BLANK_DAYS }) : t('Expédié en {n} jours ouvrés', { n: PRODUCTION_DAYS })], ['home', t('Imprimé dans le Nord')]]} />
       </div>
       {added && !blank && <SameLogo current={p.category} logo={cfg.logo} />}
       {sizeGuide && <SizeGuide sizes={sizesFor(p)} measures={ROLY_INFO[slug]?.measures} onClose={() => setSizeGuide(false)} />}

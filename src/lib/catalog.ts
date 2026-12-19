@@ -1,4 +1,5 @@
 import { ROLY_INFO } from './rolyInfo';
+import { htTok } from './priceToken';
 // Catalogue, zones de marquage et grille de prix.
 // Source unique : utilisée par les pages, le configurateur ET le calcul serveur du paiement.
 
@@ -54,7 +55,7 @@ export const CATEGORIES: Category[] = [
     faq: [['Quel grammage choisir pour un polo de travail ?', '190 à 230 g/m² pour un usage quotidien en salle ou en boutique, la fourchette de nos polos. Au-delà, le polo est plus épais et tient mieux les lavages fréquents.'],
       ['Qu\'est-ce que l\'impression DTF ?', 'Le DTF (Direct To Film) imprime votre logo sur un film puis le transfère à chaud sur le textile. Il reproduit toutes les couleurs, les dégradés et les petits détails, sur coton comme sur polyester, dès 1 pièce, et résiste aux lavages.']] },
   { slug: 't-shirts-personnalises', name: 'T-shirts', singular: 't-shirt', shape: 'tee', title: 'T-shirts personnalisés dès 1 pièce',
-    intro: 'T-shirts personnalisés pour événements, associations, clubs et équipes. Coton bio ou classique, plus de 12 coloris, dès 1 pièce.',
+    intro: 'T-shirts personnalisés pour événements, associations, clubs et équipes. Coton ou coton-polyester, de 150 à 170 g/m², jusqu\'à 11 coloris, dès 1 pièce.',
     faq: [['Quel t-shirt pour un événement d\'un jour ?', 'Un 150 g/m² comme l\'Atomic 150 suffit et reste le plus économique en grande quantité.'],
       ['Peut-on imprimer une photo sur un t-shirt ?', 'Oui, l\'impression DTF reproduit les photos et les dégradés sur textile clair ou foncé.']] },
   { slug: 'chemises-personnalisees', name: 'Chemises', singular: 'chemise', shape: 'shirt', title: 'Chemises personnalisées à votre logo',
@@ -64,7 +65,7 @@ export const CATEGORIES: Category[] = [
     intro: 'Tabliers bavette, mi-longs et denim à votre logo pour restaurants, bars, boulangeries et cafés.',
     faq: [['Quelle taille de logo sur un tablier ?', 'Entre 8 et 12 cm de large sur la bavette pour rester lisible de loin.']] },
   { slug: 'casquettes-personnalisees', name: 'Casquettes et bonnets', singular: 'casquette', shape: 'cap', title: 'Casquettes et bonnets personnalisés à votre logo',
-    intro: 'Casquettes 6 pans, trucker et techniques, et bonnet à revers, à votre logo imprimé en DTF. Taille unique, idéals en cuisine, sur les salons, les chantiers et en extérieur.',
+    intro: 'Casquettes 6 pans et trucker, visière de sport et bonnet à revers, à votre logo imprimé en DTF. Taille unique, idéals en cuisine, sur les salons, les chantiers et en extérieur.',
     faq: [['Les casquettes sont-elles réglables ?', 'Oui, tous nos modèles ont une fermeture réglable : une seule taille convient à toute l\'équipe.'],
       ['Où se place le logo sur un bonnet ?', 'Sur le revers, à l\'avant, jusqu\'à 7 × 4 cm. Le bonnet Rosmal est en taille unique, double couche, en polyester recyclé.']] },
   { slug: 'sweats-personnalises', name: 'Sweats', singular: 'sweat', shape: 'hoodie', title: 'Sweats et sweats à capuche personnalisés',
@@ -164,8 +165,10 @@ export const PRODUCTS: Product[] = [
   p('doudoune-norway-femme', 'vestes-personnalisees', 'Doudoune Norway Femme', 'Veste matelassée à capuche, coupe femme', 'S–2XL', 14.18, 'jacket', ['#151a2d', '#1d2a5c', '#d43f8d'], 'Polyester matelassé, imperméable'),
   p('veste-makalu', 'vestes-personnalisees', 'Veste Makalu', 'Veste légère, capuche amovible', 'S–3XL', 12.55, 'jacket', ['#151a2d', '#1d2a5c', '#55613f'], 'Polyester déperlant, rembourré'),
 ];
-// Composition exacte du fabricant (Roly) quand elle est connue.
-for (const p of PRODUCTS) if (ROLY_INFO[p.slug]?.composition) p.composition = ROLY_INFO[p.slug].composition;
+// Composition exacte du fabricant (Roly) quand elle est connue, avec la typographie remise d'aplomb
+// (espace après les points, deux-points à la française, accents manquants, point final retiré).
+const tidy = (c: string) => c.trim().replace(/\.(?=[A-ZÉa-zé])/g, '. ').replace(/\s*:\s*/g, ' : ').replace(/\bExterieur\b/g, 'Extérieur').replace(/\bInterieur\b/g, 'Intérieur').replace(/\s{2,}/g, ' ').replace(/\.$/, '');
+for (const p of PRODUCTS) if (ROLY_INFO[p.slug]?.composition) p.composition = tidy(ROLY_INFO[p.slug].composition);
 
 
 /** Zones de marquage DTF. size = gabarit maximal (le logo y est inscrit) ; fixed = prix fixe, sans remise de quantité. */
@@ -244,7 +247,7 @@ const DETAILS: Record<string, string[]> = {
   "Le logo se place le plus souvent au cœur, complété d'un grand marquage au dos pour être visible de loin. Nos polos existent en une seule coupe, dans une large gamme de tailles (jusqu'au 5XL pour le Polo Pegaso)."
  ],
  "t-shirts-personnalises": [
-  "Le t-shirt personnalisé est la solution la plus économique pour habiller une équipe, un club ou les participants d'un événement. Il se décline en coton classique, en coton bio ou en tissu technique respirant pour le sport.",
+  "Le t-shirt personnalisé est la solution la plus économique pour habiller une équipe, un club ou les participants d'un événement. Il se décline en 100 % coton (Atomic 150, Dogo), en coton-polyester plus résistant aux lavages fréquents (Kutta) ou en polyester chiné (Fox).",
   "Le grammage fait la différence : 150 g/m² pour un événement ponctuel, 165 g/m² et plus pour un t-shirt porté toute l'année. Les modèles sans couture latérale tombent mieux et restent plus confortables.",
   "L'impression DTF permet d'imprimer un logo en couleurs, une photo ou un visuel d'événement, dès 1 pièce et sans frais de préparation."
  ],
@@ -346,20 +349,20 @@ export const COMPLETE_THE_LOOK: Record<string, string[]> = {
 /** Grille de remise du marquage en toutes lettres : source unique (FAQ, guides, pages, chat). */
 export const tiersLabel = (lang: 'fr' | 'en' = 'fr') => TIERS.filter(([, d]) => d > 0)
   .map(([m, d]) => (lang === 'en' ? `-${Math.round(d * 100)}% from ${m} pieces` : `-${Math.round(d * 100)} % dès ${m} pièces`)).join(', ');
-const e2 = (n: number, lang: 'fr' | 'en' = 'fr') => (lang === 'en' ? `€${n.toFixed(2)}` : `${n.toFixed(2).replace('.', ',')} €`);
-/** Exemple chiffré de la remise (polo Pegaso, logo au cœur) : prix à l'unité, prix au meilleur palier, part du marquage. */
+/** Exemple chiffré de la remise (polo Pegaso, logo au cœur) : prix à l'unité, prix au meilleur palier, part du marquage.
+ *  Montants en jetons (priceToken.ts) : HT ou TTC selon le mode d'affichage. */
 export const discountExample = (lang: 'fr' | 'en' = 'fr') => {
   const p = PRODUCTS.find((x) => x.slug === 'polo-pegaso')!, z = zonesFor(p)[0], [m, d] = TIERS[TIERS.length - 1];
   const one = p.price + z.price, best = p.price + z.price * (1 - d);
   return lang === 'en'
-    ? `Example: a Pegaso polo with a left-chest logo costs ${e2(one, 'en')} excl. VAT for 1 piece (${e2(p.price, 'en')} polo + ${e2(z.price, 'en')} printing) and ${e2(best, 'en')} excl. VAT per piece from ${m} pieces (printing at ${e2(z.price * (1 - d), 'en')}).`
-    : `Exemple : un polo Pegaso avec logo au cœur coûte ${e2(one)} HT pour 1 pièce (${e2(p.price)} de polo + ${e2(z.price)} de marquage) et ${e2(best)} HT la pièce dès ${m} pièces (marquage à ${e2(z.price * (1 - d))}).`;
+    ? `Example: a Pegaso polo with a left-chest logo costs ${htTok(one)} for 1 piece (${htTok(p.price)} polo + ${htTok(z.price)} printing) and ${htTok(best)} per piece from ${m} pieces (printing at ${htTok(z.price * (1 - d))}).`
+    : `Exemple : un polo Pegaso avec logo au cœur coûte ${htTok(one)} pour 1 pièce (${htTok(p.price)} de polo + ${htTok(z.price)} de marquage) et ${htTok(best)} la pièce dès ${m} pièces (marquage à ${htTok(z.price * (1 - d))}).`;
 };
 
 export const GENERAL_FAQ: [string, string][] = [
   ['Y a-t-il un minimum de commande ?', `Non, vous pouvez commander dès 1 pièce. Le prix du marquage baisse automatiquement : ${tiersLabel()}. La remise porte sur le marquage seulement, pas sur le vêtement, et le grand devant garde un prix fixe. Toutes les pièces au même logo se cumulent, quels que soient le modèle, la taille et la couleur. ${discountExample()} Casquettes et bonnets : prix tout compris (article + logo), dégressif par palier.`],
   ['Quand vais-je recevoir ma commande ?', `Délais indicatifs en jours ouvrés (hors week-ends et jours fériés) : 7 jours de production après le paiement et la validation de la maquette (une commande passée après 14 h démarre le jour ouvré suivant), puis 1 à 3 jours de transport. En option, quand tous les articles du panier sont en stock à l'atelier, la production express passe à 4 jours (${EXPRESS_FEES.map(([max, f]) => (max === Infinity ? `${f} € au-delà` : `${f} € jusqu'à ${max} pièces`)).join(', ')}). Une couleur ou une taille sur commande chez notre fournisseur ajoute 1 jour ouvré (5 jours pour le textile vierge). La date de réception estimée s'affiche sur la page produit et dans le panier.`],
-  ['Combien coûte la livraison ?', `Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles (${Math.round(FREE_SHIPPING_HT * (1 + VAT))} € TTC). En dessous : ${e2(SHIPPING_HT)} HT à domicile ou à l'adresse de l'entreprise (Colissimo), ou ${e2(RELAY_HT)} HT en point relais Mondial Relay, en France et en Belgique. Vous choisissez le mode de livraison sur la page de paiement ; pour le point relais, le point est choisi juste après le paiement.`],
+  ['Combien coûte la livraison ?', `Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles (${Math.round(FREE_SHIPPING_HT * (1 + VAT))} € TTC). En dessous : ${htTok(SHIPPING_HT)} à domicile ou à l'adresse de l'entreprise (Colissimo), ou ${htTok(RELAY_HT)} en point relais Mondial Relay, en France et en Belgique. Vous choisissez le mode de livraison sur la page de paiement ; pour le point relais, le point est choisi juste après le paiement.`],
   ['Quel fichier de logo envoyer ?', 'Un PNG à fond transparent ou un SVG, le plus grand possible (au moins 800 pixels de large). Le site vous prévient si votre logo est en petite définition. Pas de logo ? Vous pouvez imprimer un simple texte.'],
   ['Puis-je retourner un vêtement personnalisé ?', 'Les articles marqués à votre logo sont fabriqués sur mesure et ne bénéficient pas du droit de rétractation (article L221-28 3° du Code de la consommation). Un défaut d\'impression ou une erreur de notre part est refait à nos frais.'],
 ];

@@ -19,9 +19,17 @@ function apply(c: Consent) {
   window.dispatchEvent(new CustomEvent('alwaan-consent', { detail: c }));
 }
 
+/** Script lu avant le premier affichage (layout) : choix déjà fait et encore valable → le bandeau, rendu dans le HTML, reste caché. */
+export const CONSENT_PREPAINT = `try{var c=JSON.parse(localStorage.getItem('${KEY}')||'null');if(c&&Date.now()-new Date(c.date).getTime()<${1000 * 60 * 60 * 24 * 182})document.documentElement.setAttribute('data-consent','1')}catch(e){}`;
+
+/**
+ * Bandeau de consentement rendu dès le HTML initial (et non après le chargement du JavaScript) : il s'affiche avec le reste
+ * de la page au lieu d'apparaître tard et de devenir le plus grand élément affiché (LCP mobile de l'assistant).
+ * Les visiteurs qui ont déjà choisi ne le voient pas : CONSENT_PREPAINT le masque avant l'affichage.
+ */
 export function CookieBanner() {
   const { t } = useT();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [custom, setCustom] = useState(false);
   const [ads, setAds] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -30,9 +38,9 @@ export function CookieBanner() {
     try {
       const c: Consent | null = JSON.parse(localStorage.getItem(KEY) || 'null');
       const sixMonths = 1000 * 60 * 60 * 24 * 182;
-      if (c && Date.now() - new Date(c.date).getTime() < sixMonths) apply(c); else setOpen(true);
-    } catch { setOpen(true); }
-    const reopen = () => setOpen(true);
+      if (c && Date.now() - new Date(c.date).getTime() < sixMonths) { apply(c); setOpen(false); }
+    } catch {}
+    const reopen = () => { document.documentElement.removeAttribute('data-consent'); setOpen(true); };
     window.addEventListener('alwaan-open-consent', reopen);
     return () => window.removeEventListener('alwaan-open-consent', reopen);
   }, []);

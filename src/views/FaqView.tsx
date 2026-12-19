@@ -18,7 +18,7 @@ export function FaqView({ lang }: { lang: Lang }) {
         <h2 className="mt">{t('Commande et livraison')}</h2><Faq items={general} withSchema={false} />
         <h2 className="mt" id="tailles">{t('Tailles')}</h2><Faq items={SIZES[lang]} withSchema={false} />
         {cats.map((c) => <div key={c.slug}><h2 className="mt">{c.name}</h2><Faq items={c.faq} withSchema={false} /></div>)}
-        <Faq items={[...general, ...SIZES[lang], ...cats.flatMap((c) => c.faq)]} schemaOnly />
+        <Faq lang={lang} items={[...general, ...SIZES[lang], ...cats.flatMap((c) => c.faq)]} schemaOnly />
       </section>
     </>
   );

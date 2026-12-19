@@ -219,7 +219,7 @@ export const GUIDES: Guide[] = [
     links: [['Flocage de t-shirt : prix et délais', '/flocage-t-shirt'], ['Textile publicitaire à votre logo', '/textile-publicitaire']],
     intro: 'Pour un événement, le t-shirt personnalisé fédère votre groupe et le rend visible. Trois questions guident le choix.',
     sections: [
-      { h2: 'Usage unique ou durable ?', p: ['Pour un événement d\'un jour, un 150 g/m² suffit et reste le plus économique. Pour un club qui portera ses t-shirts toute la saison, préférez un t-shirt plus épais : le Dogo (100 % coton, 165 g/m²) ou le Kutta (coton et polyester, 170 g/m²), plus résistants aux lavages répétés.'] },
+      { h2: 'Usage unique ou durable ?', p: [`Pour un événement d'un jour, un 150 g/m² comme l'Atomic 150 suffit et reste le plus économique. Pour un club qui portera ses t-shirts toute la saison, préférez un t-shirt plus épais : le Dogo (${prod(DOGO).composition.replace(/,? maille single jersey/, '')}) ou le Kutta (${prod(KUTTA).composition}), plus résistants aux lavages répétés.`, 'Les tailles ne sont pas encore connues ? Partagez un lien d\'équipe : chaque membre ou bénévole indique son nom et sa taille, et le panier se remplit seul.'] },
       { h2: 'Le budget par personne', p: [`Le marquage baisse automatiquement avec la quantité : ${tiersText}. Commander toutes les tailles ensemble permet d\'atteindre plus vite un palier.`] },
       { h2: 'Le délai', p: ['Comptez 7 jours ouvrés de production après validation de la maquette (4 en express, quand tous les articles sont en stock), puis 1 à 3 jours ouvrés de transport : anticipez d\'au moins deux semaines avant votre événement.'] },
     ],
@@ -350,6 +350,7 @@ export const GUIDES: Guide[] = [
         'Les paliers se calculent sur toutes les pièces qui portent le même logo dans le panier, tous vêtements, coloris et tailles confondus.',
         `Exemple : une équipe de 12 personnes, avec 2 polos chacune pour la rotation des lavages, commande ${team.polos} polos Pegaso avec un logo au cœur : ${team.polos} × ${ht(pu(PEGASO, ['heart'], team.polos))}, soit ${ht(teamPolos)}, livraison offerte.`,
         `Si l'équipe ajoute ${team.aprons} tabliers Benoit au même logo (sur la poche), la commande atteint ${teamPool} pièces : chaque polo passe à ${ht(pu(PEGASO, ['heart'], teamPool))} et chaque tablier coûte ${ht(pu(BENOIT, ['pocket'], teamPool))}. Total : ${ht(teamAll)} pour ${team.polos} polos et ${team.aprons} tabliers.`,
+        'Au-delà de 50 pièces, pour plusieurs modèles ou avec une date de livraison impérative, une demande de devis vous donne un prix ferme et un délai confirmé sous 24 h ouvrées.',
         'Le lien d\'équipe aide à tout regrouper : chacun indique son nom et sa taille, et une seule commande réunit toute l\'équipe.',
       ] },
       { h2: 'Les frais à anticiper', p: [

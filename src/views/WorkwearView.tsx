@@ -1,3 +1,5 @@
+import { PriceText } from '@/components/PriceText';
+import { htTok, plainPrices } from '@/lib/priceToken';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -26,13 +28,11 @@ export const WORKWEAR_PATH = '/vetements-de-travail-personnalises';
 const tiers = TIERS.filter(([, d]) => d > 0);
 const pct = (d: number) => Math.round(d * 100);
 const [maxQty, maxOff] = [tiers[tiers.length - 1][0], pct(tiers[tiers.length - 1][1])];
-/** Montant rond sans décimales (« 6 € », « €6 »), sinon format monétaire complet. */
-const e = (n: number, lang: Lang) => (Number.isInteger(n) ? (lang === 'en' ? `€${n}` : `${n} €`) : eur(n, lang));
 const tiersTxt = (lang: Lang) => tiers.map(([m, d], i) => (lang === 'en' ? `-${pct(d)}% from ${m}${i ? '' : ' pieces'}` : `-${pct(d)} % dès ${m}${i ? '' : ' pièces'}`))
   .join(', ').replace(/, (?=[^,]*$)/, lang === 'en' ? ' and ' : ' et ');
 const expressTxt = (lang: Lang) => EXPRESS_FEES.map(([max, fee], i) => (lang === 'en'
-  ? (max === Infinity ? `${e(fee, lang)} above` : `${e(fee, lang)}${i ? '' : ' excl. VAT'} up to ${max}${i ? '' : ' pieces'}`)
-  : (max === Infinity ? `${e(fee, lang)} au-delà` : `${e(fee, lang)}${i ? '' : ' HT'} jusqu'à ${max}${i ? '' : ' pièces'}`))).join(', ');
+  ? (max === Infinity ? `${htTok(fee)} above` : `${htTok(fee)} up to ${max}${i ? '' : ' pieces'}`)
+  : (max === Infinity ? `${htTok(fee)} au-delà` : `${htTok(fee)} jusqu'à ${max}${i ? '' : ' pièces'}`))).join(', ');
 const BACK = ZONES.find((z) => z.id === 'back')!.price;
 const CAP = 'casquette-mercury';
 
@@ -74,7 +74,7 @@ const T = {
     ],
     priceH: 'Combien coûte un vêtement de travail personnalisé ?',
     price1: `Le prix comprend le vêtement et le marquage, sans frais de préparation. Le marquage baisse automatiquement : ${tiersTxt('fr')}, en cumulant toutes les pièces au même logo, même sur des vêtements différents (hors grand devant, à prix fixe). Le vêtement garde son prix.`,
-    price2: `Un logo au dos ajoute ${e(BACK, 'fr')} HT par pièce avant remise (${e(PREMIUM_MARK, 'fr')} HT sur les vêtements vendus plus de ${e(PREMIUM_PRICE, 'fr')} HT). Casquettes : prix logo compris, dégressif jusqu'à ${eur(capPrice(CAP, 100) ?? 0)} HT dès 100 pièces. Livraison offerte dès ${e(FREE_SHIPPING_HT, 'fr')} HT d'articles, sinon ${eur(SHIPPING_HT)} HT à domicile ou ${eur(RELAY_HT)} HT en point relais.`,
+    price2: `Un logo au dos ajoute ${htTok(BACK)} par pièce avant remise (${htTok(PREMIUM_MARK)} sur les vêtements vendus plus de ${htTok(PREMIUM_PRICE)}). Casquettes : prix logo compris, dégressif jusqu'à ${htTok(capPrice(CAP, 100) ?? 0)} dès 100 pièces. Livraison offerte dès ${htTok(FREE_SHIPPING_HT)} d'articles, sinon ${htTok(SHIPPING_HT)} à domicile ou ${htTok(RELAY_HT)} en point relais.`,
     stepsH: 'Commander pour toute une équipe',
     steps: [['shirt', 'Choisissez le vêtement', 'Modèle, couleur et emplacement du logo'], ['upload', 'Ajoutez votre logo', 'Fond retiré automatiquement, maquette en direct'], ['users', 'Partagez le lien d\'équipe', 'Chacun indique son nom et sa taille'], ['truck', `Expédié en ${PRODUCTION_DAYS} jours ouvrés`, `${EXPRESS_DAYS} en express, photo de contrôle avant envoi`]],
     pay: 'Paiement par carte, Apple Pay ou Google Pay, ou par virement pour les pros connectés à leur compte client. Le devis PDF se télécharge en un clic depuis le panier. Au-delà de 50 pièces ou pour plusieurs modèles, demandez un devis : réponse sous 24 h ouvrées.',
@@ -87,7 +87,7 @@ const T = {
       ['Brodez-vous les logos ?', 'Non. Tous nos marquages sont imprimés en DTF : le logo garde toutes ses couleurs et ses détails, sur coton comme sur polyester, dès 1 pièce. Nous ne faisons ni broderie ni sérigraphie.'],
       ['Comment récupérer les tailles de toute l\'équipe ?', 'Avec le lien d\'équipe : vous le partagez, chacun indique son nom, son prénom et sa taille, et votre panier se remplit seul. Vous validez ensuite une seule commande.'],
       ['Peut-on payer par virement et obtenir un devis ?', 'Oui. Les pros connectés à leur compte client peuvent payer par virement : la production démarre à réception des fonds. Un devis PDF se télécharge en un clic depuis le panier. Pour plus de 50 pièces ou plusieurs modèles, le formulaire de devis vous apporte une réponse sous 24 h ouvrées.'],
-      ['Livrez-vous en Belgique ?', `Oui, en France métropolitaine et en Belgique, aux mêmes conditions : livraison offerte dès ${e(FREE_SHIPPING_HT, 'fr')} HT d'articles, sinon ${eur(SHIPPING_HT)} HT (Colissimo) ou ${eur(RELAY_HT)} HT en point relais Mondial Relay. Un client professionnel établi en Belgique qui communique un numéro de TVA intracommunautaire valide avant la commande est facturé hors taxes (autoliquidation).`],
+      ['Livrez-vous en Belgique ?', `Oui, en France métropolitaine et en Belgique, aux mêmes conditions : livraison offerte dès ${htTok(FREE_SHIPPING_HT)} d'articles, sinon ${htTok(SHIPPING_HT)} (Colissimo) ou ${htTok(RELAY_HT)} en point relais Mondial Relay. Un client professionnel établi en Belgique qui communique un numéro de TVA intracommunautaire valide avant la commande est facturé hors taxes (autoliquidation).`],
       ['Peut-on recevoir un échantillon avant une grande série ?', `Oui, dès ${SAMPLE_MIN} pièces : une pièce imprimée vous est envoyée pour validation avant la série, offerte. Comptez ${SAMPLE_EXTRA_DAYS} jours ouvrés de plus.`],
     ] as [string, string][],
     guidesH: 'Nos guides pour bien choisir', moreH: 'À voir aussi',
@@ -116,7 +116,7 @@ const T = {
     ],
     priceH: 'How much does custom workwear cost?',
     price1: `The price includes the garment and the print, with no setup fee. Printing gets cheaper automatically: ${tiersTxt('en')}, counting every piece with the same logo, even across different garments (except the large front, which has a fixed price). The garment price stays the same.`,
-    price2: `A back logo adds ${e(BACK, 'en')} excl. VAT per piece before discount (${e(PREMIUM_MARK, 'en')} on garments sold above ${e(PREMIUM_PRICE, 'en')} excl. VAT). Caps: logo included, down to ${eur(capPrice(CAP, 100) ?? 0, 'en')} excl. VAT from 100 pieces. Free delivery from ${e(FREE_SHIPPING_HT, 'en')} excl. VAT of items, otherwise ${eur(SHIPPING_HT, 'en')} excl. VAT to your address or ${eur(RELAY_HT, 'en')} to a pickup point.`,
+    price2: `A back logo adds ${htTok(BACK)} per piece before discount (${htTok(PREMIUM_MARK)} on garments sold above ${htTok(PREMIUM_PRICE)}). Caps: logo included, down to ${htTok(capPrice(CAP, 100) ?? 0)} from 100 pieces. Free delivery from ${htTok(FREE_SHIPPING_HT)} of items, otherwise ${htTok(SHIPPING_HT)} to your address or ${eur(RELAY_HT, 'en')} to a pickup point.`,
     stepsH: 'Ordering for a whole team',
     steps: [['shirt', 'Choose the garment', 'Model, colour and logo position'], ['upload', 'Add your logo', 'Background removed automatically, live mock-up'], ['users', 'Share the team link', 'Everyone enters their name and size'], ['truck', `Shipped in ${PRODUCTION_DAYS} business days`, `${EXPRESS_DAYS} with express, photo check before shipping`]],
     pay: 'Pay by card, Apple Pay or Google Pay, or by bank transfer for business customers signed in to their account. A PDF quote downloads in one click from the cart. Above 50 pieces or for several models, request a quote: we reply within 24 business hours.',
@@ -129,7 +129,7 @@ const T = {
       ['Do you embroider logos?', 'No. All our prints are made with DTF: your logo keeps every colour and detail, on cotton or polyester, from 1 piece. We do not offer embroidery or screen printing.'],
       ['How do I collect everyone\'s sizes?', 'With the team link: share it, everyone enters their first name, last name and size, and your cart fills itself. You then confirm a single order.'],
       ['Can I pay by bank transfer and get a quote?', 'Yes. Business customers signed in to their account can pay by bank transfer: production starts when the funds arrive. A PDF quote downloads in one click from the cart. For more than 50 pieces or several models, the quote form gets you an answer within 24 business hours.'],
-      ['Do you deliver to Belgium?', `Yes, to mainland France and Belgium, on the same terms: free delivery from ${e(FREE_SHIPPING_HT, 'en')} excl. VAT of items, otherwise ${eur(SHIPPING_HT, 'en')} excl. VAT (Colissimo) or ${eur(RELAY_HT, 'en')} to a Mondial Relay pickup point. A business customer established in Belgium who provides a valid EU VAT number before ordering is invoiced without VAT (reverse charge).`],
+      ['Do you deliver to Belgium?', `Yes, to mainland France and Belgium, on the same terms: free delivery from ${htTok(FREE_SHIPPING_HT)} of items, otherwise ${htTok(SHIPPING_HT)} (Colissimo) or ${htTok(RELAY_HT)} to a Mondial Relay pickup point. A business customer established in Belgium who provides a valid EU VAT number before ordering is invoiced without VAT (reverse charge).`],
       ['Can I get a sample before a large run?', `Yes, from ${SAMPLE_MIN} pieces: one printed piece is sent to you for approval before the run, free of charge. Allow ${SAMPLE_EXTRA_DAYS} extra business days.`],
     ] as [string, string][],
     guidesH: 'Our buying guides', moreH: 'See also',
@@ -142,7 +142,7 @@ const GUIDES_HERE = ['prix-vetement-personnalise-quantite', 'taille-vetement-equ
 
 export function workwearMeta(lang: Lang): Metadata {
   const t = T[lang];
-  return { title: t.title, description: t.description, alternates: alternates(lang, WORKWEAR_PATH), openGraph: { title: t.title, description: t.description } };
+  return { title: t.title, description: plainPrices(t.description, lang), alternates: alternates(lang, WORKWEAR_PATH), openGraph: { title: t.title, description: t.description } };
 }
 
 export function WorkwearView({ lang }: { lang: Lang }) {
@@ -159,7 +159,7 @@ export function WorkwearView({ lang }: { lang: Lang }) {
       <section className="wrap workwear">
         <span className="season-kicker"><I name="briefcase" size={16} /> {t.kicker}</span>
         <h1>{t.h1}</h1>
-        <p className="lead">{t.lead}</p>
+        <p className="lead"><PriceText text={t.lead} /></p>
         <Perks items={perks} />
         {until && target && <p className="season-deadline"><I name="clock" size={16} /> {t.deadline.replace('{d}', until.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' })).replace('{t}', target.toLocaleDateString(loc, { day: 'numeric', month: 'long' }))}</p>}
         <div className="ctas"><Link className="btn cta" href={href(lang, '/assistant')}>{t.cta}</Link><Link className="btn line" href={href(lang, '/lien-equipe')}><I name="users" size={18} /> {t.cta2}</Link><Link className="btn line" href={href(lang, '/devis')}>{t.cta3}</Link></div>
@@ -187,28 +187,28 @@ export function WorkwearView({ lang }: { lang: Lang }) {
 
         <div className="seo1">
           <h2 className="mt">{t.priceH}</h2>
-          <p>{t.price1}</p>
+          <p><PriceText text={t.price1} /></p>
           <PriceExamples rows={rows(lang)} lang={lang} />
-          <p className="muted small">{t.price2}</p>
+          <p className="muted small"><PriceText text={t.price2} /></p>
           {lang === 'fr' && <LinkChips links={[['Prix d\'un vêtement personnalisé : ce qui le fait varier', '/guides/prix-vetement-personnalise-quantite']]} />}
         </div>
 
         <h2 className="mt">{t.stepsH}</h2>
         <ol className="steps-ic">{t.steps.map(([ic, b, s]) => <li key={b}><I name={ic} size={30} className="ico" /><b>{b}</b><small>{s}</small></li>)}</ol>
-        <p className="mt8">{t.pay}</p>
+        <p className="mt8"><PriceText text={t.pay} /></p>
 
         <h2 className="mt">{t.whyH}</h2>
         <div className="advantages">{t.why.map(([ic, b, s]) => <div key={b} className="adv"><span className="adv-ic"><I name={ic} size={22} /></span><b>{b}</b><small>{s}</small></div>)}</div>
 
         <div className="seo1">
           <h2 className="mt">{t.faqH}</h2>
-          <Faq items={t.faq} />
+          <Faq lang={lang} items={t.faq} />
           {lang === 'fr' && <LinkChips title={t.guidesH} links={guides} />}
           <LinkChips title={t.moreH} links={t.more.map(([l, to]): [string, string] => [l, href(lang, to)])} />
         </div>
       </section>
       <JsonLd data={{
-        '@context': 'https://schema.org', '@type': 'Service', name: t.h1, serviceType: t.service, description: t.lead, url, inLanguage: lang,
+        '@context': 'https://schema.org', '@type': 'Service', name: t.h1, serviceType: t.service, description: plainPrices(t.lead, lang), url, inLanguage: lang,
         provider: { '@type': 'LocalBusiness', name: 'alwaan', url: SITE_URL, address: { '@type': 'PostalAddress', streetAddress: '121 rue Léon Gambetta', postalCode: '59320', addressLocality: 'Haubourdin', addressCountry: 'FR' } },
         areaServed: t.countries.map((name) => ({ '@type': 'Country', name })),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: t.catsH, itemListElement: CATEGORIES.map((c) => ({ '@type': 'OfferCatalog', name: categoryL(lang, c).name, url: SITE_URL + href(lang, `/vetements/${c.slug}`) })) },
