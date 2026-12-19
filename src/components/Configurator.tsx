@@ -427,10 +427,10 @@ export function Configurator({ slug }: { slug: string }) {
             {zones.map((z) => {
               const on = cfg.zones.includes(z.id);
               return (
-                <button key={z.id} className="ztile" aria-pressed={on} aria-label={`${z.name}, ${z.size}`} title={`${z.name} · ${z.size}`} onClick={() => toggleZone(z.id)}>
+                <button key={z.id} className="ztile" aria-pressed={on} title={`${z.name} · ${z.size}`} onClick={() => toggleZone(z.id)}>
                   {on && <span className="tick"><I name="check" size={12} strokeWidth={3} /></span>}
                   <Garment slug={slug} color={cfg.color} view={z.view} zones={[z.id]} logo={cfg.logo} text={cfg.logoStatus === 'text' ? cfg.text : undefined} textFont={cfg.textFont} textColor={cfg.textColor} zoneText={cfg.zoneText} />
-                  <b>{z.name}</b><small>+<Price ht={z.price} suffix={false} /></small>
+                  <b>{z.name}</b><span className="sr-only">, {z.size}</span><small>+<Price ht={z.price} suffix={false} /></small>
                 </button>
               );
             })}

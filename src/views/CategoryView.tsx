@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { I } from '@/components/Icons';
-import { CATEGORIES, GENERAL_FAQ, SECTORS, getCategory, productsIn, customName } from '@/lib/catalog';
+import { CATEGORIES, GENERAL_FAQ, SECTORS, fromPrice, getCategory, productsIn, customName } from '@/lib/catalog';
+import { CatalogGrid, type GridItem } from '@/components/CatalogGrid';
 import { Breadcrumbs, Faq, LinkChips, MoreInfo, Perks, ProductCard } from '@/components/ui';
 import { guidesFor } from '@/lib/guides';
 import { CATEGORY_SEO } from '@/lib/categorySeo';
 import { PriceExamples } from '@/components/PriceExamples';
 import { landingLinks } from '@/lib/landings';
-import { categoryL, generalFaq, href, sectorL, tr, type Lang } from '@/i18n';
+import { categoryL, colorName, generalFaq, href, productL, sectorL, tr, type Lang } from '@/i18n';
 import { alternates } from '@/i18n/seo';
 
 export function categoryMeta(lang: Lang, slug: string): Metadata {
@@ -25,6 +26,9 @@ export function CategoryView({ lang, slug }: { lang: Lang; slug: string }) {
   const t = (s: string, v?: Record<string, string | number>) => tr(lang, s, v);
   const list = [...productsIn(c.slug)].sort((a, b) => Number(!!b.bestseller) - Number(!!a.bestseller));
   const sectors = SECTORS.filter((s) => s.categories.includes(c.slug)).map((s) => sectorL(lang, s));
+  // Famille du modèle pour le filtre : « Polaire », « Softshell », « Gilet »… (en anglais : « fleece », « softshell »…).
+  const familyOf = (name: string) => { const w = name.split(' '); const f = lang === 'en' ? w.slice(1).join(' ') : w[0]; return f.charAt(0).toUpperCase() + f.slice(1); };
+  const items: GridItem[] = list.map((p) => ({ slug: p.slug, price: fromPrice(p), family: familyOf(productL(lang, p).name), colors: p.colors.map((x): [string, string] => [x, colorName(lang, x)]) }));
   const seo = lang === 'fr' ? CATEGORY_SEO[c.slug] : undefined;
   return (
     <>
@@ -34,8 +38,7 @@ export function CategoryView({ lang, slug }: { lang: Lang; slug: string }) {
           <div><h1>{lang === 'en' ? `Custom ${c.name.toLowerCase()}` : seo?.h1 ?? customName(c)}</h1><p className="mt8">{seo?.lead ?? c.intro}</p></div>
           <Perks items={[['one', t('Dès 1 pièce')], ['eye', t('Maquette en direct')], ['truck', t('Expédié en 7 jours ouvrés')]]} />
         </div>
-        <div className="grid cat-grid">
-          {list.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}
+        <CatalogGrid items={items} cards={list.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)} extra={<>
           <Link className="cat-cta" href={href(lang, '/assistant')}>
             <span className="cat-cta-ic"><I name="sparkles" size={26} /></span>
             <b>{tr(lang, 'Créer ma tenue en 1 minute')}</b>
@@ -48,7 +51,7 @@ export function CategoryView({ lang, slug }: { lang: Lang; slug: string }) {
             <small>{tr(lang, 'Chacun donne sa taille, votre panier se remplit seul')}</small>
             <span className="btn line small">{tr(lang, 'Découvrir')} <I name="arrow" size={16} /></span>
           </Link>
-        </div>
+        </>} />
         <div className="seo1">
           <LinkChips title={t('Voir aussi')} links={landingLinks(lang, { category: c.slug }).map(([l, to]): [string, string] => [l, href(lang, to)])} />
           {seo?.sections.map((x) => (

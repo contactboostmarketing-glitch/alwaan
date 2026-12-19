@@ -907,3 +907,13 @@ svg image[href^="https://static.gorfactory.es"],img[src^="https://static.gorfact
   .hd .acctlink,.cartlink{flex-shrink:0}
 }
 @media (max-width:380px){.hd{gap:3px}.logo b{font-size:16px}.hd .mode button{padding:6px 7px;font-size:12px}}
+/* Catégories : tri et filtres (à partir de 4 modèles). */
+.cat-cell{display:contents}
+.cat-tools{display:grid;gap:10px;margin:4px 0 14px}
+.cat-tools .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cat-tools-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cat-colors{display:flex;flex-wrap:wrap;gap:6px}.cat-colors .sw{width:30px;height:30px}
+.cat-sort{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.cat-sort select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-height:40px;font-size:15px}
+.cat-tools p{margin:0}
+@media (max-width:640px){.cat-tools{gap:8px}.cat-tools .chips,.cat-colors{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.cat-tools .chip{flex:0 0 auto;padding:6px 12px}.cat-colors .sw{flex:0 0 auto;width:28px;height:28px}.cat-sort select{min-height:38px;font-size:14px;padding:6px 8px}}
