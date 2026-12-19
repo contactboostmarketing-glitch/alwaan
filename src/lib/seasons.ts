@@ -46,7 +46,10 @@ export function currentSeason(now = new Date()): Season {
   const forced = process.env.SEASON && SEASONS.find((s) => s.id === process.env.SEASON);
   if (forced) return forced;
   const x = md(now);
-  return SEASONS.find((s) => { const a = s.from[0] * 100 + s.from[1], b = s.to[0] * 100 + s.to[1]; return a <= b ? x >= a && x <= b : x >= a || x <= b; }) ?? SEASONS[1];
+  const s = SEASONS.find((s) => { const a = s.from[0] * 100 + s.from[1], b = s.to[0] * 100 + s.to[1]; return a <= b ? x >= a && x <= b : x >= a || x <= b; }) ?? SEASONS[1];
+  // Date limite dépassée (Noël après le dernier jour de commande) : plus de promesse de saison, on passe à la suivante.
+  if (s.deadline && !orderBy(s, now)) { const after = new Date(now.getFullYear(), s.to[0] - 1, s.to[1] + 1); return currentSeason(after); }
+  return s;
 }
 
 /** Dernier jour pour commander et être livré avant la date limite de la saison (ex. Noël). */

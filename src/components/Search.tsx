@@ -35,7 +35,9 @@ export function Search({ lang }: { lang: Lang }) {
       {words.length > 0 && <p className="muted small" role="status">{en ? `${hits.length} result${hits.length > 1 ? 's' : ''}` : `${hits.length} résultat${hits.length > 1 ? 's' : ''}`}</p>}
       <div className="grid cat-grid mt">{hits.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}</div>
       {words.length > 0 && !hits.length && <p className="mt">{en ? 'Nothing found. Ask us on WhatsApp or request a quote: we source other garments.' : 'Rien trouvé. Demandez-nous sur WhatsApp ou par devis : nous trouvons d\'autres vêtements.'}</p>}
-      {words.length > 0 && !hits.length && <div className="chips mt8">{CATEGORIES.map((c) => <Link key={c.slug} className="chip" href={href(lang, `/vetements/${c.slug}`)}>{categoryL(lang, c).name}</Link>)}</div>}
+      {!words.length && <><p className="muted small mt">{en ? 'Popular searches' : 'Recherches fréquentes'}</p><div className="chips mt8">{(en ? ['Polo', 'Apron', 'Hi-vis vest', 'T-shirt', 'Hoodie', 'Cap', 'Beanie'] : ['Polo', 'Tablier', 'Gilet jaune', 'T-shirt', 'Sweat', 'Casquette', 'Bonnet']).map((x) => <button key={x} type="button" className="chip" onClick={() => setQ(x)}>{x}</button>)}</div>
+        <p className="muted small mt">{en ? 'Or browse by category' : 'Ou parcourez par catégorie'}</p></>}
+      {(!words.length || !hits.length) && <div className="chips mt8">{CATEGORIES.map((c) => <Link key={c.slug} className="chip" href={href(lang, `/vetements/${c.slug}`)}>{categoryL(lang, c).name}</Link>)}</div>}
     </section>
   );
 }

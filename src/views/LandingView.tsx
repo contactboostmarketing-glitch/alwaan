@@ -51,7 +51,7 @@ function Ladder({ slug, lang }: { slug: string; lang: Lang }) {
           const pu = unitAt({ slug, zones: z }, m);
           return (
             <tr key={m}><td>{range(i)}</td><td><Price ht={pu} /></td>
-              <td>{m === 1 ? <small>{lang === 'en' ? 'logo included' : 'logo compris'}</small> : <><span className="nw"><Price ht={round(pu * m)} /></span><small>{lang === 'en' ? `for ${m} pieces` : `pour ${m} pièces`}</small></>}</td></tr>
+              <td>{m === 1 ? <small>{lang === 'en' ? 'for 1 piece' : 'pour 1 pièce'}</small> : <><span className="nw"><Price ht={round(pu * m)} /></span><small>{lang === 'en' ? `for ${m} pieces` : `pour ${m} pièces`}</small></>}</td></tr>
           );
         })}</tbody>
       </table>

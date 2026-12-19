@@ -153,6 +153,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;border:1.5px solid
 .ctr input{width:36px;border:0;text-align:center;font-weight:700;font-size:16px;padding:0;background:none;font-variant-numeric:tabular-nums}
 .nudge{background:var(--warnbg);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .nudge.ok{background:var(--okbg)}
+.tiers-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-variant-numeric:tabular-nums}
 .tiers div small{display:block;font-size:11px;margin-top:1px}
 .tiers div{background:var(--soft);border-radius:8px;padding:6px 2px;text-align:center;font-size:12px;color:var(--muted)}
@@ -665,6 +666,7 @@ h1.with-ic,h2.with-ic{display:flex}
   .addrow-extra .eta svg{vertical-align:-3px;margin-right:4px}
   /* La barre d'achat collante suffit : la bulle de chat est remplacée par un lien sous la barre. */
   body:has(.addrow) .chat-fab{display:none}
+  body:has(.asst) .chat-fab,body:has(.quote-form) .chat-fab{display:none}
 }
 .bat-blk{padding:10px 12px;border-radius:12px;border:1.5px solid transparent}
 .blk.invalid,.bat-blk.invalid{border:1.5px solid #b4232f;border-radius:12px;padding:10px 12px;background:#fff6f6}
@@ -875,3 +877,33 @@ svg image[href^="https://static.gorfactory.es"],img[src^="https://static.gorfact
 .ladder td .nw{white-space:nowrap;display:block}
 .ladder td small{display:block;color:var(--muted);font-size:12.5px}
 @media (max-width:480px){.ladder th,.ladder td{padding-left:6px;padding-right:6px;font-size:14px}}
+/* Page contact : demandes en cartes cliquables, coordonnées en liste. */
+.contact-intents a.adv,.contact-intents button.adv{text-decoration:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border:1.5px solid var(--line)}
+.contact-intents a.adv:hover,.contact-intents button.adv:hover{border-color:var(--ink)}
+.contact-intents{grid-template-columns:repeat(3,1fr)}
+@media (max-width:720px){.contact-intents{grid-template-columns:1fr}}
+.contact-coord{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.contact-coord>div{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--soft)}
+.contact-coord span{display:grid;gap:2px}.contact-coord a{font-weight:600;font-size:16px}
+@media (max-width:640px){.contact-coord{grid-template-columns:1fr}}
+/* Formulaire de devis : libellés au-dessus des champs, toujours visibles. */
+.form .fld{display:grid;gap:5px;font-weight:600;font-size:14px}
+.form .fld small{font-weight:400;color:var(--muted);font-size:13px}
+.form .fld-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form select,.form input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;min-height:46px;font-size:16px;font-weight:400}
+.form input[type=file]{font-weight:400;font-size:14px}
+.quote-ok p{margin:6px 0 0}
+@media (max-width:560px){.form .fld-row{grid-template-columns:1fr}}
+/* En-tête mobile : moins d'éléments, cibles tactiles plus grandes. WhatsApp et la langue restent dans le pied de page,
+   la page Contact et le chat. */
+@media (max-width:600px){
+  .hd{gap:5px}
+  .hd .walink,.hd .langsw{display:none}
+  .hd .acctlink{width:38px;height:38px;margin-right:0}
+  .cartlink{min-height:38px;padding:6px 10px}
+  .hd .mode,.hd .langsw + .mode{margin-left:auto}
+  .mode button{min-height:34px;padding:6px 9px;font-size:12.5px}
+  .menu a{padding:10px 10px}
+  .hd .acctlink,.cartlink{flex-shrink:0}
+}
+@media (max-width:380px){.hd{gap:3px}.logo b{font-size:16px}.hd .mode button{padding:6px 7px;font-size:12px}}

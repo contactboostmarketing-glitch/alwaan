@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCategory, getSector, customName } from '@/lib/catalog';
-import { GUIDES, getGuide } from '@/lib/guides';
+import { GUIDES, getGuide, guideDate } from '@/lib/guides';
 import { SITE_URL } from '@/lib/site';
 import { Breadcrumbs, Faq, JsonLd } from '@/components/ui';
 
@@ -23,6 +23,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <Breadcrumbs items={[['Guides', '/guides'], [g.title]]} />
       <article className="wrap guide">
         <h1>{g.title}</h1>
+        <p className="guide-by muted small">Par l&apos;équipe de l&apos;atelier alwaan (impression DTF à Haubourdin, Nord) · publié le {new Date(`${guideDate(g)}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · prix tenus à jour depuis le catalogue</p>
         <p className="lead-txt">{g.intro}</p>
         {g.sections.map((s) => (
           <section key={s.h2}><h2>{s.h2}</h2>{s.p.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</section>
@@ -41,7 +42,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </nav>
       </article>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, inLanguage: 'fr', about: main.name,
-        mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, publisher: { '@type': 'Organization', name: 'alwaan', url: SITE_URL } }} />
+        mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`, datePublished: guideDate(g), author: { '@type': 'Organization', name: 'alwaan', url: `${SITE_URL}/notre-atelier` }, publisher: { '@type': 'Organization', name: 'alwaan', url: SITE_URL } }} />
     </>
   );
 }

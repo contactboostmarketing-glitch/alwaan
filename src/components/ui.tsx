@@ -48,7 +48,7 @@ export function ProductCard({ p: base, lang = 'fr', blank = false }: { p: Produc
   const p = productL(lang, base);
   return (
     <Link className="pcard" href={`${href(lang, `/produits/${p.slug}`)}${blank ? '?vierge=1' : ''}`}>
-      {p.bestseller && <span className="flag">Best-seller</span>}
+      {p.bestseller && <span className="flag">{tr(lang, 'Recommandé')}</span>}
       {/* Photo portée (mannequin, Roly) quand elle existe : plus parlante qu'une vue à plat. */}
       <div className="img">{ROLY_WORN[p.slug]?.[0] && !blank
         ? <img src={ROLY_WORN[p.slug][0]} alt={`${p.name} porté`} loading="lazy" decoding="async" />

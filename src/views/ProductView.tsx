@@ -11,7 +11,7 @@ import { ReviewList } from '@/components/ReviewList';
 import { publishedReviews, stats } from '@/lib/reviews';
 import { Breadcrumbs, Faq, Icon, JsonLd, LinkChips, MoreInfo, ProductCard } from '@/components/ui';
 import { SITE_URL } from '@/lib/site';
-import { categoryL, colorName, generalFaq, href, productL, sectorL, tr, type Lang } from '@/i18n';
+import { categoryL, colorName, generalFaq, href, productL, sectorL, tr, zonesL, type Lang } from '@/i18n';
 import { alternates } from '@/i18n/seo';
 import { landingLinks } from '@/lib/landings';
 
@@ -51,7 +51,7 @@ export async function ProductView({ lang, slug }: { lang: Lang; slug: string }) 
               <div>
                 <h1 className="pdp-title">{p.name}</h1>
                 <p className="muted">{p.type} · {p.composition}</p>
-                <p className="from">{t('dès')} <b><Price ht={fromPrice(p0)} /></b> {t('la pièce à partir de {n} pièces, logo compris', { n: fromQty(p0) })} <span className="muted">· <Price ht={unitAt({ slug: p0.slug, zones: [defaultZone(p0)] }, 1)} /> {t('à l\'unité')}</span></p>
+                <p className="from">{t('dès')} <b><Price ht={fromPrice(p0)} /></b> {t('la pièce dès {n} pièces', { n: fromQty(p0) })}, {t('marquage {z} compris', { z: zonesL(lang, p0)[0].name.toLowerCase() })} <span className="muted">· <Price ht={unitAt({ slug: p0.slug, zones: [defaultZone(p0)] }, 1)} /> {t('pour 1 pièce')}</span></p>
               </div>
               <div className="skel-block" aria-hidden="true" />
             </div>

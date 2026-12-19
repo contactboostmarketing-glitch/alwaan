@@ -1,6 +1,6 @@
 // Calendrier des fêtes (France) : la prochaine fête est mise en avant quelques semaines avant,
 // avec ses designs et la date limite de commande pour être livré à temps.
-import { addBusinessDays, PRODUCTION_DAYS, TRANSIT_DAYS } from './delivery';
+import { addBusinessDays, EXPRESS_DAYS, PRODUCTION_DAYS, TRANSIT_DAYS } from './delivery';
 
 export type GiftEvent = { id: string; icon: string; date: Date; designs: string[]; occasion: string; fr: string; en: string };
 
@@ -31,18 +31,22 @@ export function giftEvents(y: number): GiftEvent[] {
 }
 
 /** Dernier jour pour commander et recevoir avant la date (production standard + transport). */
-export function lastOrderDay(target: Date, now = new Date()): Date | null {
+export function lastOrderDay(target: Date, now = new Date(), days = PRODUCTION_DAYS + TRANSIT_DAYS): Date | null {
   const t = new Date(target); t.setHours(0, 0, 0, 0);
   let d = new Date(now); d.setHours(10, 0, 0, 0);
-  const ok = (x: Date) => addBusinessDays(x, PRODUCTION_DAYS + TRANSIT_DAYS) <= t;
+  const ok = (x: Date) => addBusinessDays(x, days) <= t;
   if (!ok(d)) return null;
   while (ok(new Date(d.getTime() + 864e5))) d = new Date(d.getTime() + 864e5);
   return d;
 }
 
 /** Prochaine fête dans les 60 jours (encore livrable à temps de préférence). */
-export function nextGiftEvent(now = new Date()): (GiftEvent & { orderBy: Date | null }) | null {
+// Une fête qui n'est plus livrable à temps, même en express, n'est plus annoncée : on passe à la suivante.
+export function nextGiftEvent(now = new Date()): (GiftEvent & { orderBy: Date | null; expressBy: Date }) | null {
   const all = [...giftEvents(now.getFullYear()), ...giftEvents(now.getFullYear() + 1)].filter((e) => e.date.getTime() >= now.getTime() - 864e5 && e.date.getTime() - now.getTime() <= 60 * 864e5);
-  const e = all.sort((a, b) => a.date.getTime() - b.date.getTime())[0];
-  return e ? { ...e, orderBy: lastOrderDay(e.date, now) } : null;
+  for (const e of all.sort((a, b) => a.date.getTime() - b.date.getTime())) {
+    const expressBy = lastOrderDay(e.date, now, EXPRESS_DAYS + TRANSIT_DAYS);
+    if (expressBy) return { ...e, orderBy: lastOrderDay(e.date, now), expressBy };
+  }
+  return null;
 }

@@ -1,5 +1,5 @@
 'use client';
-// Première visite : -10 % contre l'email, proposé une seule fois, discrètement (après 25 s ou en milieu de page).
+// Première visite : -10 % contre l'email, proposé une seule fois, discrètement (dès la 2e page vue, après 40 s ou aux deux tiers de la page).
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useT } from '@/i18n/client';
@@ -19,9 +19,12 @@ export function SignupNudge() {
     // Offre affichée seulement si le code peut être envoyé par email.
     fetch('/api/inscription').then((r) => r.json()).then((d) => { enabled = !!d.enabled; }).catch(() => {});
     const open = () => { if (enabled && !document.querySelector('.cookie')) setShow(true); };
-    // Ouverture : après 8 s, à 30 % de défilement, ou quand la souris quitte la page par le haut (ordinateur).
-    const timer = setTimeout(open, 8000);
-    const onScroll = () => { if (window.scrollY > document.body.scrollHeight * 0.3) open(); };
+    // Pas dès l'arrivée : à partir de la 2e page vue, après 40 s ou aux deux tiers de la page,
+    // ou quand la souris quitte la page par le haut (ordinateur).
+    let views = 1; try { views = Number(sessionStorage.getItem(KEY + '-pv') || 0) + 1; sessionStorage.setItem(KEY + '-pv', String(views)); } catch {}
+    if (views < 2) return;
+    const timer = setTimeout(open, 40000);
+    const onScroll = () => { if (window.scrollY > document.body.scrollHeight * 0.6) open(); };
     const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && !e.relatedTarget) open(); };
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('mouseout', onLeave);

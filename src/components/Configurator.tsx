@@ -165,6 +165,8 @@ export function Configurator({ slug }: { slug: string }) {
   const cur = tierOf(p, pool);
   const nt = nextTierOf(p, pool);
   const at = (n: number) => unitAt(cfg, n);
+  // Emplacements compris dans le prix affiché (« cœur », « cœur + dos ») : le prix « dès » dit exactement ce qu'il inclut.
+  const zLabel = (zones.filter((z) => cfg.zones.includes(z.id)).length ? zones.filter((z) => cfg.zones.includes(z.id)) : zones.slice(0, 1)).map((z) => z.name.toLowerCase()).join(' + ');
   const set = (patch: Partial<LineConfig>) => setCfg((c) => ({ ...c, ...patch }));
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(''), 3200); };
   const fail = (at: 'logo' | 'zones' | 'qty' | 'bat', msg: string) => {
@@ -353,7 +355,7 @@ export function Configurator({ slug }: { slug: string }) {
           <p className="muted">{pL.type} · {pL.composition}</p>
           {blank
             ? <p className="from">{t('dès')} <b><Price ht={at(tiers[tiers.length - 1][0])} /></b> {t('la pièce, sans marquage')}</p>
-            : <p className="from">{t('dès')} <b><Price ht={at(tiers[tiers.length - 1][0])} /></b> {t('la pièce à partir de {n} pièces, logo compris', { n: tiers[tiers.length - 1][0] })} <span className="muted">· <Price ht={at(1)} /> {t('à l\'unité')}</span></p>}
+            : <p className="from">{t('dès')} <b><Price ht={at(tiers[tiers.length - 1][0])} /></b> {t('la pièce dès {n} pièces', { n: tiers[tiers.length - 1][0] })}, {t('marquage {z} compris', { z: zLabel })} <span className="muted">· <Price ht={at(1)} /> {t('pour 1 pièce')}</span></p>}
         </div>
 
         <div className="blk">
@@ -482,6 +484,9 @@ export function Configurator({ slug }: { slug: string }) {
           {!blank && <div className="tiers">
             {tiers.map(([m, d]) => <div key={m} className={m === cur[0] ? 'on' : ''}><b><Price ht={at(m)} suffix={false} /></b>{m}+ pcs{d ? <small>{capMode ? '' : `${t('marquage')} `}-{Math.round(d * 100)} %</small> : null}</div>)}
           </div>}
+          {!blank && cfg.zones.length > 0 && <p className="tiers-note">{capMode
+            ? t('Prix tout compris (article + logo), qui baisse avec le nombre de pièces à ce logo, modèles et couleurs confondus.')
+            : <>{t('Pour 1 pièce')} : {t('vêtement')} <Price ht={p.price} /> + {t('marquage')} <Price ht={at(1) - p.price} />. {t(cfg.zones.includes('chest') ? 'La remise ne porte que sur le marquage (grand devant à prix fixe). Toutes les pièces à ce logo se cumulent, modèles, tailles et couleurs confondus.' : 'La remise ne porte que sur le marquage. Toutes les pièces à ce logo se cumulent, modèles, tailles et couleurs confondus.')}</>}</p>}
         </div>
 
         {!blank && <div className={`bat-blk ${fieldErr?.at === 'bat' ? 'invalid' : ''}`} id="cfg-bat">

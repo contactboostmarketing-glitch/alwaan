@@ -14,6 +14,7 @@ export type Guide = {
   intro: string;
   sections: { h2: string; p: string[] }[];
   faq: [string, string][];
+  published?: string; // date de publication AAAA-MM-JJ (à renseigner pour chaque nouveau guide)
 };
 
 // Prix et grammages lus dans le catalogue (jamais saisis à la main) pour les guides de décembre 2026.
@@ -371,3 +372,7 @@ export const GUIDES: Guide[] = [
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);
 export const guidesFor = (category: string) => GUIDES.filter((g) => g.categories.includes(category));
 export const guidesForSector = (sector: string) => GUIDES.filter((g) => g.sectors?.includes(sector));
+
+// Dates de publication des premiers guides (relevées dans l'historique du dépôt).
+const PUBLISHED: Record<string, string> = { 'grammage-t-shirt': '2026-12-07', 'polo-personnalise-pas-cher': '2026-12-07' };
+export const guideDate = (g: Guide) => g.published ?? PUBLISHED[g.slug] ?? '2026-11-20';

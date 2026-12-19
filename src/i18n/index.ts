@@ -17,12 +17,18 @@ export function tr(lang: Lang, fr: string, vars?: Record<string, string | number
 }
 
 // Correspondance des adresses françaises → anglaises. Les pages non traduites (guides, CGV…) restent en français.
-const MAP: [string, string][] = [['/vetements/', '/en/clothing/'], ['/produits/', '/en/products/'], ['/metiers/', '/en/industries/'], ['/panier', '/en/cart'], ['/assistant', '/en/assistant'], ['/faq', '/en/faq'], ['/devis', '/en/quote'], ['/compte', '/en/account'], ['/equipe/', '/en/team/'], ['/boutique/', '/en/shop/'], ['/lien-equipe', '/en/team-link'], ['/idees-cadeaux', '/en/gift-ideas'], ['/textile-vierge', '/en/blank-garments'], ['/notre-atelier', '/en/our-workshop'], ['/realisations', '/en/our-work'], ['/clubs-associations', '/en/clubs'], ['/recherche', '/en/search'], ['/vetements-de-travail-personnalises', '/en/custom-workwear'], ...LANDINGS.map((l): [string, string] => [l.path, l.enPath])];
+const MAP: [string, string][] = [['/vetements/', '/en/clothing/'], ['/produits/', '/en/products/'], ['/metiers/', '/en/industries/'], ['/panier', '/en/cart'], ['/assistant', '/en/assistant'], ['/faq', '/en/faq'], ['/devis', '/en/quote'], ['/compte', '/en/account'], ['/equipe/', '/en/team/'], ['/boutique/', '/en/shop/'], ['/lien-equipe', '/en/team-link'], ['/idees-cadeaux', '/en/gift-ideas'], ['/textile-vierge', '/en/blank-garments'], ['/notre-atelier', '/en/our-workshop'], ['/realisations', '/en/our-work'], ['/clubs-associations', '/en/clubs'], ['/recherche', '/en/search'], ['/vetements-de-travail-personnalises', '/en/custom-workwear'], ['/contact', '/en/contact'], ...LANDINGS.map((l): [string, string] => [l.path, l.enPath])];
 export function href(lang: Lang, fr: string): string {
   if (lang === 'fr') return fr;
   if (fr === '/') return '/en';
   for (const [a, b] of MAP) if (fr === a.replace(/\/$/, '') || fr.startsWith(a)) return b + fr.slice(a.length).replace(/^\//, a.endsWith('/') ? '' : '/');
   return fr;
+}
+/** Lien du sélecteur de langue : la même page dans l'autre langue, ou l'accueil anglais si la page n'est pas traduite. */
+export function otherLangPath(path: string, lang: Lang): string {
+  if (lang === 'en') return frPath(path);
+  const en = href('en', path);
+  return en === path ? '/en' : en;
 }
 /** Adresse française d'une page anglaise (pour le sélecteur de langue et hreflang). */
 export function frPath(en: string): string {

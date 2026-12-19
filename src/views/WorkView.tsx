@@ -17,7 +17,7 @@ export async function WorkView({ lang }: { lang: Lang }) {
   const s = stats(reviews);
   return (
     <>
-      <Breadcrumbs lang={lang} items={[[t('Réalisations clients')]]} />
+      <Breadcrumbs lang={lang} items={[[t(photos.length ? 'Réalisations clients' : 'Nos réalisations')]]} />
       <section className="wrap">
         <span className="season-kicker"><I name="camera" size={16} /> {t(photos.length ? 'Photos de nos clients' : 'Nos réalisations')}</span>
         <h1>{t(photos.length ? 'Ils portent leurs tenues alwaan' : 'Vos tenues, de la maquette à la livraison')}</h1>

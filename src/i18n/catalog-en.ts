@@ -1,5 +1,5 @@
 // English catalogue content (same products, prices and slugs as the French site).
-import { FREE_SHIPPING_HT, type Category, type Product, type Sector } from '@/lib/catalog';
+import { EXPRESS_FEES, FREE_SHIPPING_HT, VAT, discountExample, tiersLabel, type Category, type Product, type Sector } from '@/lib/catalog';
 
 export const COLOR_EN: Record<string, string> = {
   '#ffffff': 'White', '#f2d33b': 'Yellow', '#e8892b': 'Orange', '#c8302f': 'Red', '#8b1e2d': 'Burgundy',
@@ -14,9 +14,9 @@ export const ZONE_EN: Record<string, string> = {
 };
 
 export const GENERAL_FAQ_EN: [string, string][] = [
-  ['Is there a minimum order?', 'No, you can order from 1 piece. Printing gets cheaper automatically: -15% from 5 pieces, -20% from 10 and -40% from 30 (except the large front, which has a fixed price). Pieces carrying the same logo add up, even across different garments.'],
-  ['When will I receive my order?', 'Estimated lead time: 7 working days of production after your order, plus delivery. When every item in the cart is in stock at the workshop, express production (4 working days) is available as an option: €15 up to 10 pieces, €20 up to 20, €30 up to 30, €60 above. The estimated date is shown on the product page and in the cart.'],
-  ['How much is delivery?', 'Free delivery from €120 excl. VAT of items. Below that: €9.90 excl. VAT to your home or business address (Colissimo), or €4.90 excl. VAT to a Mondial Relay pickup point, in France and Belgium. You choose the delivery method on the payment page; the pickup point is selected right after payment.'],
+  ['Is there a minimum order?', `No, you can order from 1 piece. The printing price drops automatically: ${tiersLabel('en')}. The discount applies to printing only, not to the garment, and the large front keeps a fixed price. All pieces carrying the same logo add up, whatever the model, size and colour. ${discountExample('en')} Caps and beanies: all-in price (item + logo), lower at each quantity step.`],
+  ['When will I receive my order?', `Estimated lead times in working days (excluding weekends and public holidays): 7 days of production after payment and mock-up approval (orders placed after 2 pm start the next working day), then 1 to 3 days of transport. When every item in the cart is in stock at the workshop, express production (4 days) is available as an option: ${EXPRESS_FEES.map(([max, f]) => (max === Infinity ? `€${f} above` : `€${f} up to ${max} pieces`)).join(', ')}. A colour or size on order from our supplier adds 1 working day (5 days for blank garments). The estimated delivery date is shown on the product page and in the cart.`],
+  ['How much is delivery?', `Free delivery from €${FREE_SHIPPING_HT} excl. VAT of items (€${Math.round(FREE_SHIPPING_HT * (1 + VAT))} incl. VAT). Below that: €9.90 excl. VAT to your home or business address (Colissimo), or €4.90 excl. VAT to a Mondial Relay pickup point, in France and Belgium. You choose the delivery method on the payment page; the pickup point is selected right after payment.`],
   ['Which logo file should I send?', 'A PNG with a transparent background or an SVG, as large as possible (at least 800 pixels wide). If your logo has a background, the site removes it for you or keeps it, your choice. No logo? You can print a simple text.'],
   ['Can I return a personalised garment?', 'Garments printed with your logo are made to order, so the right of withdrawal does not apply (French Consumer Code, art. L221-28 3°). A printing defect or a mistake on our side is reprinted at our expense.'],
 ];

@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { CATEGORIES } from '@/lib/catalog';
+import { CATEGORIES, FREE_SHIPPING_HT } from '@/lib/catalog';
 import { qtyOf } from '@/lib/pricing';
 import { useCart } from './CartProvider';
 import { useT } from '@/i18n/client';
-import { categoryL, frPath, href } from '@/i18n';
+import { categoryL, otherLangPath } from '@/i18n';
 
 const WA = process.env.NEXT_PUBLIC_WHATSAPP || '33608897282';
 /** 33608897282 → 06 08 89 72 82 */
@@ -22,16 +22,19 @@ export function Logo() {
 }
 
 export function Header() {
-  const { pro, setPro, lines } = useCart();
+  const { pro, setPro, lines, vatFactor } = useCart();
   const path = usePathname();
   const count = lines.reduce((a, l) => a + qtyOf(l), 0);
   const { t, l, lang } = useT();
-  const other = lang === 'en' ? frPath(path) : href('en', path);
+  // Seuil de livraison offerte dans l'affichage choisi : 120 € HT en Pro, 144 € TTC en Particulier.
+  const free = Math.round(FREE_SHIPPING_HT * vatFactor), freeFrom = lang === 'en' ? `€${free} ${pro ? 'excl.' : 'incl.'} VAT` : `${free} € ${pro ? 'HT' : 'TTC'}`;
+  // Page sans version anglaise (guides, CGV…) : le lien EN mène à l'accueil anglais plutôt qu'à la même page.
+  const other = otherLangPath(path, lang);
   // Langue de la page (lecteurs d'écran, traduction automatique), y compris après une navigation FR ↔ EN.
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   return (
     <>
-      <div className="promo">{t('Livraison offerte dès 120 € HT · Maquette en direct avec votre logo · Dès 1 pièce')}</div>
+      <div className="promo">{t('Livraison offerte dès {p}', { p: freeFrom })} · {t('Maquette en direct avec votre logo · Dès 1 pièce')}</div>
       <header className="site">
         <div className="wrap hd">
           <Link className="logo" href={l('/')} aria-label={t('alwaan, accueil')}><Logo /><b>alwaan</b></Link>

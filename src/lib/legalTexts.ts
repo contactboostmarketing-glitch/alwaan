@@ -1,6 +1,6 @@
 // Textes juridiques complets (CGV, confidentialité). Format : "## " = titre, "- " = élément de liste.
 // À faire relire par un juriste avant de s'y fier. Les éléments variables viennent de COMPANY (site.ts).
-import { DESIGN_FEE, EXPRESS_FEES, FREE_SHIPPING_HT, NAME_FEE, RELAY_HT, NAMES_MIN, REFERRAL_DEFAULTS, RESELLER_RATE, REWORK_FEE, SAMPLE_MIN, SHIPPING_HT, SHOP_COMMISSION } from './legalParams';
+import { DESIGN_FEE, EXPRESS_FEES, FREE_SHIPPING_HT, NAME_FEE, RELAY_HT, NAMES_MIN, REFERRAL_DEFAULTS, RESELLER_RATE, REWORK_FEE, SAMPLE_MIN, SHIPPING_HT, SHOP_COMMISSION, VAT } from './legalParams';
 import { COMPANY } from './site';
 
 const email = COMPANY.email || 'contact@alwaan.fr';
@@ -154,7 +154,7 @@ export const LIVRAISON: string[] = [
   '## Zones de livraison',
   'Nous livrons en France métropolitaine et en Belgique, à domicile ou à l\'adresse de l\'entreprise (Colissimo), ou en point relais Mondial Relay. Le mode de livraison est choisi sur la page de paiement ; pour le point relais, le point est choisi juste après le paiement. Un email de suivi est envoyé à l\'expédition.',
   '## Frais de livraison',
-  `Livraison offerte dès ${eur(FREE_SHIPPING_HT)} HT d'articles. En dessous : ${eur(SHIPPING_HT)} HT par commande à domicile ou en entreprise, ou ${eur(RELAY_HT)} HT en point relais.`,
+  `Livraison offerte dès ${eur(FREE_SHIPPING_HT)} HT d'articles (${eur(FREE_SHIPPING_HT * (1 + VAT))} TTC). En dessous : ${eur(SHIPPING_HT)} HT par commande à domicile ou en entreprise, ou ${eur(RELAY_HT)} HT en point relais.`,
   '## Délais indicatifs',
   'La date de réception estimée est affichée sur chaque fiche produit et dans le panier. Elle tient compte des jours ouvrés (hors week-end) ; une commande passée après 14 h démarre le jour ouvré suivant.',
   '- Articles personnalisés : production en 7 jours ouvrés après le paiement et la validation de la maquette, puis 1 à 3 jours ouvrés de transport.',

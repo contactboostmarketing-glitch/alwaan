@@ -47,13 +47,6 @@ export const COLOR_NAMES: Record<string, string> = {
 };
 const ALL = ['#ffffff', '#f2d33b', '#e8892b', '#c8302f', '#8b1e2d', '#d43f8d', '#3a5bd0', '#1d2a5c', '#2fb3d6', '#2f8a4d', '#9aa0a6', '#151a2d'];
 
-export const GENERAL_FAQ: [string, string][] = [
-  ['Y a-t-il un minimum de commande ?', 'Non, vous pouvez commander dès 1 pièce. Le marquage baisse automatiquement : -15 % dès 5 pièces, -20 % dès 10 et -40 % dès 30 (hors grand devant, à prix fixe). Les pièces qui portent le même logo se cumulent, même sur des vêtements différents.'],
-  ['Quand vais-je recevoir ma commande ?', 'Délai indicatif : 7 jours ouvrés de production après votre commande, plus la livraison. En option, quand tous les articles du panier sont en stock à l\'atelier, la production express passe à 4 jours ouvrés (15 € jusqu\'à 10 pièces, 20 € jusqu\'à 20, 30 € jusqu\'à 30, 60 € au-delà). La date estimée s\'affiche sur la page produit et dans le panier.'],
-  ['Combien coûte la livraison ?', 'Livraison offerte dès 120 € HT d\'articles. En dessous : 9,90 € HT à domicile ou à l\'adresse de l\'entreprise (Colissimo), ou 4,90 € HT en point relais Mondial Relay, en France et en Belgique. Vous choisissez le mode de livraison sur la page de paiement ; pour le point relais, le point est choisi juste après le paiement.'],
-  ['Quel fichier de logo envoyer ?', 'Un PNG à fond transparent ou un SVG, le plus grand possible (au moins 800 pixels de large). Le site vous prévient si votre logo est en petite définition. Pas de logo ? Vous pouvez imprimer un simple texte.'],
-  ['Puis-je retourner un vêtement personnalisé ?', 'Les articles marqués à votre logo sont fabriqués sur mesure et ne bénéficient pas du droit de rétractation (article L221-28 3° du Code de la consommation). Un défaut d\'impression ou une erreur de notre part est refait à nos frais.'],
-];
 
 export const CATEGORIES: Category[] = [
   { slug: 'polos-personnalises', name: 'Polos', singular: 'polo', shape: 'polo', title: 'Polos personnalisés imprimés à votre logo',
@@ -349,3 +342,24 @@ export const COMPLETE_THE_LOOK: Record<string, string[]> = {
   'vestes-personnalisees': ['bonnet-rosmal', 'sweat-capuche-urban'],
   'sweats-personnalises': ['bonnet-rosmal', 'casquette-mercury'],
 };
+
+/** Grille de remise du marquage en toutes lettres : source unique (FAQ, guides, pages, chat). */
+export const tiersLabel = (lang: 'fr' | 'en' = 'fr') => TIERS.filter(([, d]) => d > 0)
+  .map(([m, d]) => (lang === 'en' ? `-${Math.round(d * 100)}% from ${m} pieces` : `-${Math.round(d * 100)} % dès ${m} pièces`)).join(', ');
+const e2 = (n: number, lang: 'fr' | 'en' = 'fr') => (lang === 'en' ? `€${n.toFixed(2)}` : `${n.toFixed(2).replace('.', ',')} €`);
+/** Exemple chiffré de la remise (polo Pegaso, logo au cœur) : prix à l'unité, prix au meilleur palier, part du marquage. */
+export const discountExample = (lang: 'fr' | 'en' = 'fr') => {
+  const p = PRODUCTS.find((x) => x.slug === 'polo-pegaso')!, z = zonesFor(p)[0], [m, d] = TIERS[TIERS.length - 1];
+  const one = p.price + z.price, best = p.price + z.price * (1 - d);
+  return lang === 'en'
+    ? `Example: a Pegaso polo with a left-chest logo costs ${e2(one, 'en')} excl. VAT for 1 piece (${e2(p.price, 'en')} polo + ${e2(z.price, 'en')} printing) and ${e2(best, 'en')} excl. VAT per piece from ${m} pieces (printing at ${e2(z.price * (1 - d), 'en')}).`
+    : `Exemple : un polo Pegaso avec logo au cœur coûte ${e2(one)} HT pour 1 pièce (${e2(p.price)} de polo + ${e2(z.price)} de marquage) et ${e2(best)} HT la pièce dès ${m} pièces (marquage à ${e2(z.price * (1 - d))}).`;
+};
+
+export const GENERAL_FAQ: [string, string][] = [
+  ['Y a-t-il un minimum de commande ?', `Non, vous pouvez commander dès 1 pièce. Le prix du marquage baisse automatiquement : ${tiersLabel()}. La remise porte sur le marquage seulement, pas sur le vêtement, et le grand devant garde un prix fixe. Toutes les pièces au même logo se cumulent, quels que soient le modèle, la taille et la couleur. ${discountExample()} Casquettes et bonnets : prix tout compris (article + logo), dégressif par palier.`],
+  ['Quand vais-je recevoir ma commande ?', `Délais indicatifs en jours ouvrés (hors week-ends et jours fériés) : 7 jours de production après le paiement et la validation de la maquette (une commande passée après 14 h démarre le jour ouvré suivant), puis 1 à 3 jours de transport. En option, quand tous les articles du panier sont en stock à l'atelier, la production express passe à 4 jours (${EXPRESS_FEES.map(([max, f]) => (max === Infinity ? `${f} € au-delà` : `${f} € jusqu'à ${max} pièces`)).join(', ')}). Une couleur ou une taille sur commande chez notre fournisseur ajoute 1 jour ouvré (5 jours pour le textile vierge). La date de réception estimée s'affiche sur la page produit et dans le panier.`],
+  ['Combien coûte la livraison ?', `Livraison offerte dès ${FREE_SHIPPING_HT} € HT d'articles (${Math.round(FREE_SHIPPING_HT * (1 + VAT))} € TTC). En dessous : ${e2(SHIPPING_HT)} HT à domicile ou à l'adresse de l'entreprise (Colissimo), ou ${e2(RELAY_HT)} HT en point relais Mondial Relay, en France et en Belgique. Vous choisissez le mode de livraison sur la page de paiement ; pour le point relais, le point est choisi juste après le paiement.`],
+  ['Quel fichier de logo envoyer ?', 'Un PNG à fond transparent ou un SVG, le plus grand possible (au moins 800 pixels de large). Le site vous prévient si votre logo est en petite définition. Pas de logo ? Vous pouvez imprimer un simple texte.'],
+  ['Puis-je retourner un vêtement personnalisé ?', 'Les articles marqués à votre logo sont fabriqués sur mesure et ne bénéficient pas du droit de rétractation (article L221-28 3° du Code de la consommation). Un défaut d\'impression ou une erreur de notre part est refait à nos frais.'],
+];

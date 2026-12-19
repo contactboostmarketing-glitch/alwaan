@@ -24,7 +24,7 @@ Le calendrier reste la base ; la voix du client peut remplacer un contenu prévu
 
 ## Travail du mois (dans cet ordre)
 1. **2 guides** du mois en cours dans `src/lib/guides.ts` (ajout à la fin de `GUIDES`), au format `Guide` :
-   1 200 à 1 800 mots au total, 4 à 6 sections, FAQ de 3 à 5 questions, `categories` = pages mères existantes, `related` = 2 à 3 guides existants. Réponse directe et factuelle dans `intro` (utile aux moteurs IA).
+   1 200 à 1 800 mots au total, 4 à 6 sections, FAQ de 3 à 5 questions, `categories` = pages mères existantes, `related` = 2 à 3 guides existants. Réponse directe et factuelle dans `intro` (utile aux moteurs IA). Renseigner `published` (date du jour, AAAA-MM-JJ) : elle s'affiche sous le titre avec l'auteur. Remises : toujours lire `TIERS` / `tiersLabel()` (sur le marquage seulement, pièces au même logo cumulées), jamais de pourcentage écrit à la main ; ne pas écrire « logo compris » sans dire quel emplacement.
 2. **1 page** : la page métier, ville ou besoin prévue par le calendrier, sur le modèle des pages existantes (ex. `src/app/vetements-personnalises/[ville]` + `src/lib/cities.ts`, ou une vue dans `src/views/`). Si la page demande un produit absent du catalogue (sweat, pull, veste sans manches…), la reporter et le noter dans le journal.
 3. **Rafraîchir 2 pages existantes** liées à la saison : ajouter une question de FAQ, actualiser un exemple de prix (calculé depuis `catalog.ts`), une date limite de commande.
 4. **Maillage** : chaque nouveau guide est relié depuis 2 guides voisins (`related`) ; vérifier qu'il apparaît dans `src/app/sitemap.ts` (les guides y sont ajoutés automatiquement : contrôler).

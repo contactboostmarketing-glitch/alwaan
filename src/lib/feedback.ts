@@ -24,7 +24,7 @@ export async function logQuestion(q: Omit<Question, 'at'>) {
   await putJSON('questions', id(), { ...q, text, at: new Date().toISOString() }).catch(() => {});
 }
 
-export type Demande = { at: string; company?: string; name: string; email: string; phone?: string; need: string };
+export type Demande = { at: string; company?: string; name: string; email: string; phone?: string; need: string; qty?: string; date?: string; logoId?: string; logoName?: string };
 export const addDemande = async (d: Omit<Demande, 'at'>) => { const k = id(); await putJSON('demandes', k, { ...d, at: new Date().toISOString() }); return k; };
 
 export const RETOUR_TYPES = ['question', 'demande', 'litige', 'retour', 'compliment', 'suggestion'] as const;
