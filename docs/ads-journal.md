@@ -6,17 +6,17 @@ Entrée la plus récente en haut. Pas de donnée personnelle ici. Stratégie de 
 Aucun. Pas de test A/B avant d'avoir au moins 30 conversions par mois : janvier sert à apprendre des termes de recherche.
 
 ## Demandes en attente
-État au 14/12/2026.
+État au 21/12/2026.
 
 | Date | Pour | Demande | Priorité | État |
 |---|---|---|---|---|
-| 23/11/2026 | Informaticien | Conversion « Achat (serveur) » vers Google Ads depuis le webhook (gclid, valeur HT, n° de commande, virements compris, rétractations) ; pixel Shopify en secondaire | P0 | Fait le 23/11 (import planifié). Restent les rétractations (I8) et gbraid/wbraid (I3) : au 14/12, l'export ne contient toujours que le gclid |
-| 23/11/2026 | Informaticien | GA4 : identifiants + API secret, vérification des événements | P1 | Ouvert. Au 14/12, aucune balise GA4 sur le site |
+| 23/11/2026 | Informaticien | Conversion « Achat (serveur) » vers Google Ads depuis le webhook (gclid, valeur HT, n° de commande, virements compris, rétractations) ; pixel Shopify en secondaire | P0 | Fait le 23/11 (import planifié). Restent les rétractations (I8) et gbraid/wbraid (I3) : au 21/12, l'export ne contient toujours que le gclid (code inchangé depuis le 23/11) |
+| 23/11/2026 | Informaticien | GA4 : identifiants + API secret, vérification des événements | P1 | Ouvert. Au 21/12, aucun identifiant GA4 dans le code publié |
 | 23/11/2026 | Informaticien / gérant | Bannière de confidentialité Shopify active sur le checkout (FR, BE) ; pixel « Google Ads alwaan » connecté | P0 | Ouvert. Non vérifiable sans accès (C35) |
 | 23/11/2026 | Informaticien | Conversion Stripe de secours : ajouter la valeur HT | P2 | Ouvert. Au 14/12, toujours sans valeur ; passée en P2, car c'est une action secondaire |
 | 23/11/2026 | Informaticien + gérant | Achat test réel visible dans Google Ads, puis remboursement et rétractation | P0 | Reporté au 04/01 (C38 ; rappel programmé à 8 h 10) |
-| 23/11/2026 | Informaticien | Flux : custom_label 2/3/4 (marge, saison, cible), taille valide, images sur alwaan.fr, Offer au prix du flux (lowPrice 14,40 contre 16,32), diffusion BE | P1 | Labels et Offer faits le 23/11. Au 14/12 : tailles encore en plages (150 articles) et images chez le fournisseur (176) ; I9 et I6 ouverts |
-| 23/11/2026 | Informaticien | Micro-conversions : devis /devis, lien d'équipe, boutique club, clic WhatsApp | P1 | Ouvert. Au 14/12, aucun événement sur /devis |
+| 23/11/2026 | Informaticien | Flux : custom_label 2/3/4 (marge, saison, cible), taille valide, images sur alwaan.fr, Offer au prix du flux (lowPrice 14,40 contre 16,32), diffusion BE | P1 | Labels et Offer faits le 23/11. Images sur alwaan.fr faites le 19/12 (commit 181f043) : flux relu par Merchant le 20/12 à 00 h 07, puis 933 photos récupérées par Googlebot-Image, toutes en 200. Restent les tailles en plage (150 articles, I9) et la diffusion BE (non vérifiable sans accès) |
+| 23/11/2026 | Informaticien | Micro-conversions : devis /devis, lien d'équipe, boutique club, clic WhatsApp | P1 | Ouvert. Au 21/12, toujours aucun événement sur /devis (le formulaire a été refait le 19/12, sans suivi) |
 | 23/11/2026 | Informaticien | Pages : « Nouvelles tenues 2027 » (04/01), « Restauration printemps » (09/02) | P1 | « Nouvelles tenues » : remplacée par le bloc saison janvier de l'accueil (automatique dès le 26/12) et par la page hub. « Restauration printemps » : ouvert, brief au plus tard le 11/01 |
 | 23/11/2026 | Gérant | Coût réel du marquage DTF et de la main-d'œuvre (hypothèses : 0,40 € / 1,50 € par zone, 1,00 € + 0,40 € par zone) ; port réel ; coûts Wizer et Barny ; tarifs Roly définitifs | — | Marquage reçu (≈ 2 € par zone). Restent le port réel, Wizer, Barny, les tarifs Roly et, depuis le 14/12, le coût du marquage du bonnet Rosmal |
 | 23/11/2026 | Gérant | Part acceptable de la marge pour la pub (35 % proposé ; équilibre accepté pendant l'apprentissage déc.–janv.) | — | Validé le 23/11 |
@@ -26,20 +26,147 @@ Aucun. Pas de test A/B avant d'avoir au moins 30 conversions par mois : janvier 
 | 23/11/2026 | Informaticien | I2 : fiche produit, « dès … la pièce » avec la quantité + prix à 1 pièce et paliers visibles sans interaction | P0 | Fait. Vérifié le 14/12 : « dès 3,50 € HT la pièce à partir de 100 pièces, logo compris · 6,00 € HT à l'unité » |
 | 23/11/2026 | Informaticien | I3 bis : bandeau date limite de Noël sur les pages catégorie, métiers et villes jusqu'au 10/12 | P0 | Fait le 23/11 ; sans objet depuis le 10/12 |
 | 23/11/2026 | Informaticien | I3 : colonnes GBRAID / WBRAID dans l'export des conversions (ou API) | P1 | Ouvert |
-| 23/11/2026 | Informaticien | I4 : conversion secondaire « Demande de devis » + attribution jointe aux demandes de devis | P1 | Ouvert. À faire avant le 04/01 si possible |
-| 23/11/2026 | Informaticien | I6 à I11 : images via le CDN, page hub travail, rétractations, tailles, TVA B2B Belgique, réassurance (voir `docs/ads-audit-prelancement.md`) | P2 | I7 fait (page hub en ligne). I6, I8, I9, I10 et I11 ouverts |
+| 23/11/2026 | Informaticien | I4 : conversion secondaire « Demande de devis » + attribution jointe aux demandes de devis | P1 | Ouvert au 21/12. À faire avant le 04/01 si possible |
+| 23/11/2026 | Informaticien | I6 à I11 : images via le CDN, page hub travail, rétractations, tailles, TVA B2B Belgique, réassurance (voir `docs/ads-audit-prelancement.md`) | P2 | I7 fait (page hub en ligne). I6 fait le 19/12 pour le flux et le balisage ; les vignettes « produits associés » des pages restent chez le fournisseur (I13). I8, I9, I10 et I11 ouverts |
 | 23/11/2026 | Agent navigateur | Check-list C1 à C12 de `docs/ads-audit-prelancement.md` avant le 30/11 (campagnes en pause) | — | État inconnu, aucun retour : à confirmer par C23 |
 | 23/11/2026 | Gérant | Décisions audit : budget décembre 800 ou 980 € ; seuils par groupe à 1,5 × CPA d'équilibre ; CPC Clubs 1,20 € ; « Maximiser la valeur » au lieu de « Maximiser les conversions » ; pixel Shopify déconnecté si la bannière n'est pas prête | — | Budget de décembre et CPC Clubs sans objet (le groupe Clubs est fusionné). Restent les seuils, « Maximiser la valeur », +15 % géographique et le pixel Shopify |
 | 23/11/2026 | Agent navigateur | Check-list C13 à C22 de `docs/ads-recalage-semrush.md` (restructuration en 7 groupes, campagne Génériques à 3 €/j, nouveaux mots-clés, négatifs, annonces, règles), après C1 à C12 | — | État inconnu : à confirmer par C23 |
 | 23/11/2026 | Gérant | Décisions recalage : 7 groupes + suppression de Local, Noël et Janvier ; option Noël par annonces ; Génériques 3 €/j (Search pro 27 €/j, total inchangé) ; CPC T-shirts 1,50 € ; polos 1,30 puis 1,50 € | — | Ouvert. L'option Noël est sans objet |
 | 23/11/2026 | Agent SEO | 13 opportunités SEO (section 8 de `docs/ads-recalage-semrush.md`), en priorité la page hub vêtements de travail, la page HV « gilet de sécurité / gilet jaune » et la page polos « entreprise » | — | En cours : opportunités 1, 2, 3, 4, 5, 7 et 9 faites (journal SEO des 23/11, 29/11 et 07/12), plus les pages bonnet et flocage |
-| 14/12/2026 | Agent navigateur / gérant | Check-list C23 à C38 de `docs/ads-lancement-janvier.md` : C23 à C34 avant le 23/12, C35 à C37 avant le 31/12, C38 le 04/01 | — | Ouvert |
-| 14/12/2026 | Gérant | Trois rapports Google Ads planifiés chaque lundi à 6 h (CSV, envoi à la boîte Gmail connectée) + notifications Merchant Center (C36) | — | Ouvert |
+| 14/12/2026 | Agent navigateur / gérant | Check-list C23 à C38 de `docs/ads-lancement-janvier.md` : C23 à C34 avant le 23/12, C35 à C37 avant le 31/12, C38 le 04/01 | — | Ouvert. Aucun retour au 21/12 : **C23 à C34 sont dus mercredi 23/12** |
+| 14/12/2026 | Gérant | Trois rapports Google Ads planifiés chaque lundi à 6 h (CSV, envoi à la boîte Gmail connectée) + notifications Merchant Center (C36) | — | Ouvert. Au 21/12, aucun rapport ni aucune notification dans la boîte Gmail connectée |
 | 14/12/2026 | Gérant | Budget de janvier : plafond 40 €/j, dépense attendue ≈ 630 €, maximum ≈ 1 040 € (règles C32) ; 2 nouveaux groupes sans budget supplémentaire | — | Ouvert |
-| 14/12/2026 | Gérant | Dates de réouverture de Roly et de l'atelier ; stock de départ (produits A, 841 €) commandé ? | — | Ouvert |
-| 14/12/2026 | Informaticien | Fermetures exceptionnelles de l'atelier et de Roly dans `delivery.ts` (seuls les jours fériés sont comptés) | P2 | Ouvert |
-| 14/12/2026 | Gérant | Fuseau horaire de la boutique Shopify : America/New_York → Europe/Paris (les rapports Shopify sont décalés de 6 h) | P2 | Ouvert |
-| 14/12/2026 | Gérant | Fiche `.claude/agents/ads-senior.md` à mettre à jour : livraison offerte dès 120 € HT (et non 150), Merchant 144 € TTC (et non 180), lancement au 04/01 | — | Ouvert |
+| 14/12/2026 | Gérant | Dates de réouverture de Roly et de l'atelier ; stock de départ (produits A, 841 €) commandé ? | — | Ouvert. Au 21/12, aucun stock saisi sur le site (`/api/stock` : `tracking: false`) |
+| 14/12/2026 | Informaticien | Fermetures exceptionnelles de l'atelier et de Roly dans `delivery.ts` (seuls les jours fériés sont comptés) | P2 | Ouvert au 21/12 |
+| 14/12/2026 | Gérant | Fuseau horaire de la boutique Shopify : America/New_York → Europe/Paris (les rapports Shopify sont décalés de 6 h) | P2 | Ouvert. Toujours America/New_York au 21/12 |
+| 14/12/2026 | Gérant | Fiche `.claude/agents/ads-senior.md` à mettre à jour : livraison offerte dès 120 € HT (et non 150), Merchant 144 € TTC (et non 180), lancement au 04/01 | — | Fait pour la livraison (commit 3327642). La date de lancement n'y figure pas : elle reste dans ce journal |
+| 21/12/2026 | Gérant | Fenêtre « −10 % sur votre 1re commande » (en ligne depuis le 19/12) : la garder ou la masquer pour les visiteurs venus des annonces (0 € de dépense, voir l'entrée du 21/12) | — | Ouvert. Recommandation : la garder en janvier et mesurer |
+| 21/12/2026 | Informaticien | I12 : dans les insights, part des commandes payées avec un code promo et montant des remises, par source (google / cpc, autres) | P2 | Ouvert. Nécessaire pour le bilan de janvier |
+| 21/12/2026 | Informaticien | I13 : route `/images/photo`, forcer `Content-Type: image/jpeg` (5 photos de la visière Wizer en `application/octet-stream`) ; balisage Product, photos du coloris de `?couleur=` ; vignettes « produits associés » servies par `/images/photo` | P3 | Ouvert. Sans effet sur l'approbation Merchant |
+
+---
+
+## 21/12/2026 : bilan de la semaine du 14/12, contrôle du flux après le passage des photos sur alwaan.fr
+
+**Contexte**
+- Routine hebdomadaire. Le lancement publicitaire reste fixé au lundi 04/01/2027 et le site reste ouvert aux commandes.
+- En ligne depuis le 19/12 (commit 181f043) :
+  - photos du flux et du balisage Product servies depuis `https://alwaan.fr/images/photo/…`, et non plus depuis static.gorfactory.es, dont le robots.txt bloque Google ;
+  - balisage Product avec la livraison FR/BE et les retours ;
+  - bandeau cookies rendu côté serveur, gtag.js chargé en lazyOnload.
+- Aussi en ligne depuis le 19/12 (commit 4d5e637) : une fenêtre « −10 % sur votre 1re commande » qui s'ouvre à partir de la 2e page vue (voir plus bas).
+
+**Données lues**
+- Insights sur 7, 14 et 90 jours (réponse 200, saison « janvier ») : 0 commande, 0 avis, 0 question, 0 retour, 0 rupture. Le stock n'est pas suivi (`/api/stock` : `tracking: false`). Une seule demande de devis, le 19/12, marquée « TEST, à ignorer » : exclue.
+- Shopify (ShopifyQL, lecture seule), semaine du 14/12 : 0 commande, 0 € de ventes, 1 session. Le fuseau de la boutique est toujours America/New_York.
+- Flux Merchant (176 articles, 41 modèles) : toutes les images, tous les prix, toutes les disponibilités, comparés au balisage Product des 176 pages du flux.
+- Netlify, journaux du 14 au 21/12 : lectures du flux par Merchant Center, passages de Googlebot-Image et d'AdsBot, pages vues.
+- 25 URL du site utilisées ou citées par les annonces : statut, temps de réponse, prix « dès », livraison, express, Noël.
+- Code : `Tracking.tsx`, `track.ts`, `CookieBanner.tsx`, `SignupNudge.tsx`, `pricing.ts`, `stockTypes.ts`, `delivery.ts`, `adsConversions.ts`, `images/photo/[file]/route.ts`, `feeds/google.xml/route.ts`.
+- Gmail : aucun e-mail Google Ads ni Merchant Center depuis le 13/12 (pas de rapport planifié C36, pas de notification).
+- **Pas d'accès** à Google Ads, Merchant Center, GA4, Search Console, Meta ni TikTok.
+  - Aucun connecteur pour ces comptes dans la session.
+  - Zapier propose une application Google Ads, mais elle n'est pas connectée.
+  - L'extension Claude in Chrome ne fonctionne pas dans une session cloud.
+
+**Chiffres**
+
+| Semaine | Dépense Google Ads | Commandes payées | CA HT | CPA | ROAS | Marge estimée | Devis | Sessions Shopify |
+|---|---|---|---|---|---|---|---|---|
+| 14/12 → 20/12 | 0 € attendu (campagnes en veille jusqu'au 04/01, non vérifié) | 0 | 0 € | — | — | 0 € | 0 (1 test exclu) | 1 |
+| Cumul depuis le 23/11 | 0 € (non vérifié) | 0 (commande test #1001 annulée, exclue) | 0 € | — | — | 0 € | 0 | — |
+
+Trafic, d'après Netlify (pages HTML servies en 200 à des navigateurs) :
+- France 248 et Belgique 34, contre 13 et 20 la semaine précédente. La hausse vient probablement des vérifications des audits du 19/12, que Netlify ne permet pas de séparer.
+- 50 pages vues avec un référent www.google.com, contre aucune la semaine précédente. Ce sont probablement les premiers clics venus de Google (recherche ou fiches gratuites), à confirmer dans Search Console.
+
+**Flux et balisage après le passage des photos sur alwaan.fr**
+
+| Contrôle | Résultat |
+|---|---|
+| Hôte des images | Les 176 images principales et les 792 secondaires sont toutes sur `https://alwaan.fr/images/photo/…`. Le flux ne contient plus aucun lien vers static.gorfactory.es |
+| Réponse des images | 176 images principales sur 176 en 200, en JPEG 600 × 600 (Google demande au moins 250 × 250 pour l'habillement). 792 secondaires sur 792 en 200. Cache de 30 jours côté navigateur et d'un an dans le cache durable Netlify. Le robots.txt d'alwaan.fr n'interdit pas `/images/` |
+| Lecture par Google | Merchant Center (robot google-xrawler) lit le flux **chaque nuit à 00 h 07**, heure de Paris, en 200. Googlebot-Image n'avait jamais lu `/images/photo` avant la lecture du 20/12 à 00 h 07. Dans l'heure qui a suivi, il a récupéré **933 photos, toutes en 200**, puis 187 autres dans la nuit du 20 au 21/12 |
+| Erreurs | 3 photos secondaires en erreur 500 le 21/12 vers 1 h (doudoune Finland femme, gilet HV Beta, sweat Montblanc). L'erreur était passagère : les 3 répondent en 200 au nouveau contrôle. 5 photos secondaires de la visière Wizer partent avec le type `application/octet-stream` au lieu de `image/jpeg` ; ce sont pourtant bien des JPEG (I13) |
+| Prix | Sur les 176 articles, le prix du flux est identique au prix de l'`Offer` du balisage Product (TTC, 1 pièce, logo cœur). Aucun prix n'a changé depuis le 14/12 : Polo Pegaso 16,32 €, Mercury 7,20 €, Rosmal 9,48 €, Epsilon 66,00 € TTC |
+| Disponibilité | 176 « in_stock » dans le flux et 176 « InStock » dans le balisage. C'est cohérent : sans stock saisi, tout est fabriqué à la commande en 7 jours ouvrés |
+| Livraison (balisage) | Colissimo 11,88 € TTC et point relais 5,88 € TTC, France et Belgique. Préparation de 7 à 8 jours ouvrés, transport de 1 à 3 jours. Le seuil de gratuité (120 € HT) n'est pas balisé, ce qui est normal pour une offre à 1 pièce |
+| Retours (balisage) | « Retour non accepté » (article personnalisé), France et Belgique. C'est identique à l'étiquette `personnalise` de Merchant Center |
+| Restent ouverts | Tailles en plage sur 150 articles (I9). Le balisage montre les photos du coloris par défaut, quel que soit `?couleur=` : sur 135 articles, l'image du flux ne fait pas partie des images balisées de sa page. C'est sans effet sur l'approbation, à corriger plus tard (I13). Les vignettes « produits associés » des pages viennent toujours de static.gorfactory.es : c'est un sujet SEO, pas Merchant |
+
+**Ce qu'on en conclut**
+- Côté site, la cause probable des refus d'images est levée.
+- Merchant a relu le flux et les photos le 20/12. Les refus « image » devraient disparaître d'ici le 23/12, puisque le réexamen prend au plus 3 jours ouvrés. À vérifier dans Diagnostics (C34).
+- Shopping peut donc démarrer le 04/01 si des articles sont approuvés.
+
+**Mesure**
+- gtag.js en lazyOnload n'a aucun effet sur « Achat (serveur) », la conversion principale. Le gclid, le gbraid, le wbraid et les UTM sont lus par le code du site (`captureAttribution`), pas par gtag.js. Le seul effet, faible, porte sur la balise secondaire : un visiteur qui part avant le chargement de gtag.js n'a pas de cookie de clic Google.
+- Avec le bandeau cookies rendu côté serveur, le refus par défaut et la mise à jour du consentement restent inchangés.
+- La balise AW-18590441820 est bien dans le code publié. Elle est chargée par le JavaScript du site et n'apparaît donc pas dans le HTML initial.
+- Toujours absents :
+  - GA4 : aucun identifiant G- dans le code publié ;
+  - événement sur le formulaire `/devis` (I4) ;
+  - gbraid et wbraid dans l'export (I3) ;
+  - rétractations (I8).
+
+**Promesses : le site contre les annonces**
+- Ces promesses n'ont pas changé et restent exactes :
+  - livraison offerte dès 120 € HT ;
+  - Polo Pegaso 13,60 € HT à l'unité, 12,00 € HT dès 30 ;
+  - Casquette Mercury 6,00 € HT à l'unité, 3,50 € HT dès 100 ;
+  - T-shirt Dogo 7,18 € HT dès 30 ;
+  - bonnet Rosmal 7,90 € HT, 6,85 € dès 10, 5,93 € dès 30, 4,61 € dès 100 ;
+  - t-shirt dès 5,40 € HT (30 pièces) sur `/textile-publicitaire`.
+- Le rendu serveur affiche les prix en HT (mode Pro) par défaut.
+- L'express n'est toujours pas proposé (`tracking: false`) et reste interdit en annonce.
+- 23 URL d'annonces répondent en 200 (0,17 à 0,48 s). `/metiers` et `/vetements-personnalises` sont toujours en 404 et ne sont utilisées nulle part.
+- Si le stock est saisi avant le 04/01, un article absent du stock prend 1 jour ouvré de plus (`ON_ORDER_PRINT_DAYS`). Il faudra alors vérifier que la fiche dit toujours « Expédié en 7 jours ouvrés », comme les annonces (ajouté à C38).
+
+**Nouveau : la fenêtre −10 % pèse sur la marge**
+- Fonctionnement :
+  - depuis le 19/12, la fenêtre propose un code personnel de −10 %, envoyé par e-mail et valable 30 jours ;
+  - elle s'ouvre à partir de la 2e page vue, après 40 s ou aux deux tiers de la page ;
+  - elle est masquée sur les fiches produit, le panier, le devis, le lien d'équipe et l'assistant, mais **visible sur les catégories et les pages d'atterrissage des annonces** ;
+  - elle est active (`/api/inscription` : `enabled: true`).
+- Le code porte sur les articles et le marquage, et s'ajoute à la remise de quantité. Il ne se cumule ni avec la remise revendeur ni avec un bon d'achat (un seul avantage par commande).
+- Effet sur une commande pro de 10 polos à 176 € HT : −17,60 € de marge, soit environ −23 %.
+  - ROAS d'équilibre d'une commande avec code : d'environ 2,3 à environ 2,7.
+  - ROAS cible (35 % de la marge) : d'environ 6,6 à environ 7,8.
+- Sur la prévision médiane de janvier (CA d'environ 1 255 € HT), chaque tranche de 10 % de commandes avec le code coûte environ 12,50 € de marge.
+- Les insights ne montrent pas la part des commandes avec code : demande I12.
+- **Décision du gérant** (aucune dépense) : garder la fenêtre pour les visiteurs venus des annonces, ou la masquer pour eux (`utm_medium=cpc` ou gclid présent).
+  - Ma recommandation : la garder en janvier. Elle peut aider les particuliers et elle collecte des e-mails.
+  - On tranche fin janvier sur la part des commandes payantes avec code : au-delà de 50 % chez les pros sans hausse visible du taux de conversion, on la masque pour le trafic payant.
+
+**Décisions prises**
+- Aucune. Rien ne diffuse : il n'y a rien à couper ni à baisser, et ni la structure, ni les budgets, ni les annonces ne changent.
+
+**Proposé, à valider (aucune dépense de plus)**
+- Fenêtre −10 % sur le trafic payant : voir plus haut.
+- Merchant : si des refus « image » restent au 23/12, demander un nouvel examen des articles concernés depuis Diagnostics, sans rien changer d'autre.
+
+**Budgets**
+- Décembre : 0 € dépensé.
+- Janvier : inchangé et toujours en attente de confirmation. Plafond de 40 €/j, environ 630 € attendus, environ 1 040 € au maximum avec les règles C32.
+- Meta et TikTok : 0 €.
+
+**En attente du gérant**
+- La section 7 de `docs/ads-lancement-janvier.md`, plus la décision sur la fenêtre −10 %.
+- **Urgent** :
+  - retour de C23 à C34 d'ici mercredi 23/12 (aucun retour à ce jour) ;
+  - rapports du lundi (C36), pour que le bilan du 28/12 ait enfin les chiffres du compte ;
+  - dates de réouverture de Roly et de l'atelier ;
+  - stock A (841 €) : reçu ? Au 21/12, aucun stock n'est saisi sur le site.
+
+**Apprentissages**
+- En attendant l'accès à Merchant Center, les journaux Netlify montrent ce que Google lit (flux, photos, pages). À refaire chaque lundi.
+- Merchant Center lit le flux à 00 h 07 : une correction mise en ligne avant minuit est prise en compte la nuit même.
+- Les changements du site touchent aussi la rentabilité (fenêtre −10 %), pas seulement les promesses. Chaque routine relit les commits de la semaine.
+
+**Prochaine étape**
+- Mercredi 23/12 : C23 à C34, dont les Diagnostics Merchant (les refus d'images sont-ils levés ?), et C36.
+- Lundi 28/12 : bilan de la semaine. C35 à C37 entre le 28 et le 31/12.
+- Lundi 04/01 : lancement si les conditions de C38 sont réunies. 05/01 : préparation du printemps (saison du site dès le 16/02). Lundi 11/01 : 1er bilan. 14/01 : point d'étape. Brief « Restauration printemps » au plus tard le 11/01.
 
 ---
 

@@ -10,6 +10,8 @@ Premier passage du 23/11/2026. Rien n'est activé, rien n'est dépensé.
 > - **Préparation du lancement** : `docs/ads-lancement-janvier.md`. On y trouve les corrections d'annonces (livraison offerte dès 120 € HT, aucune mention de l'express, plus de Noël), les nouvelles pages (hub, textile publicitaire, bonnets, flocage pour les pros), la prévision de janvier (≈ 630 € attendus, maximum ≈ 1 040 €) et la check-list C23 à C38.
 > - **Meta** : décalé à mars (ni compte ni pixel).
 
+> **Mise à jour 21/12** : photos du flux Merchant servies par alwaan.fr depuis le 19/12 et relues par Google le 20/12 (section 1.3, point 3, réglé). Nouvelle fenêtre « −10 % sur votre 1re commande » depuis le 19/12 : sur les commandes qui utilisent le code, le ROAS d'équilibre passe d'environ 2,3 à environ 2,7 et la cible (35 %) d'environ 6,6 à environ 7,8 (section 2). Détail dans `docs/ads-journal.md`.
+
 Journal des décisions : `docs/ads-journal.md`.
 
 ## 0. En une minute

@@ -8,6 +8,12 @@ Ce document complète les deux check-lists précédentes, qui restent la référ
 
 Il ajoute ce qui a changé depuis : le site, les prix, les nouvelles pages et le report du lancement. Il contient la check-list **C23 à C38** pour le gérant ou son agent navigateur. Rien n'est activé et aucun budget n'est augmenté.
 
+> **Mise à jour du 21/12** (détail dans `docs/ads-journal.md`, entrée du 21/12)
+> - **Photos du flux corrigées.** Depuis le 19/12, elles sont servies par alwaan.fr. Merchant Center a relu le flux le 20/12 à 00 h 07 et Google a récupéré 933 photos, toutes en 200. Prix et disponibilité concordent avec le balisage Product sur les 176 articles. C34 : les refus « image » doivent avoir disparu au 23/12, sinon il faut demander un nouvel examen.
+> - **Toujours aucun retour sur C23 à C34**, qui sont dus mercredi 23/12. Au 21/12 : aucun rapport Google Ads dans la boîte Gmail (C36) et aucun stock saisi sur le site.
+> - **Fenêtre « −10 % sur votre 1re commande »** en ligne depuis le 19/12, y compris sur les pages d'atterrissage des annonces. Le ROAS d'équilibre d'une commande avec code passe d'environ 2,3 à environ 2,7. Nouvelle décision 10 (section 7).
+> - Ajout à C38 : si le stock est saisi, vérifier que le délai affiché tient toujours « Expédié en 7 jours ouvrés ».
+
 ---
 
 ## 0. En bref
@@ -192,6 +198,7 @@ Libellés de l'interface en français, qui peuvent varier légèrement. **Ne rie
 - [ ] Produits > **Diagnostics** :
   - nombre d'articles approuvés, en attente et refusés, sur **176** ;
   - avertissements « taille », « image » et « prix » ;
+  - **images (mise à jour du 21/12)** : les photos sont sur alwaan.fr depuis le 19/12 et Google les a récupérées le 20/12. Si des articles restent refusés pour « image » (par exemple « image non récupérable » ou « bloquée par robots.txt »), noter le nombre et demander un nouvel examen depuis Diagnostics. Ne rien changer d'autre ;
   - export CSV à me transmettre.
 - [ ] Sources de données : dernière récupération de moins de 24 h, **176 articles**, pays France **et** Belgique.
 - [ ] Expédition, en France et en Belgique :
@@ -226,6 +233,7 @@ Libellés de l'interface en français, qui peuvent varier légèrement. **Ne rie
    - annonceur validé ;
    - règle de 6 h exécutée (budgets 27 / 3 / 8 / 2 ou 30 / 8 / 2) ;
    - **Roly rouvert, ou stock A reçu à l'atelier**. Sinon, décaler le lancement au jour de réouverture de Roly : le délai de 7 jours ouvrés n'a aucune marge sans stock.
+   - **Si le stock vient d'être saisi** (ajout du 21/12) : un article absent du stock prend 1 jour ouvré de plus (`ON_ORDER_PRINT_DAYS`). Ouvrir une fiche hors stock et vérifier qu'elle dit toujours « Expédié en 7 jours ouvrés ». Sinon, remplacer le titre « Expédié en 7 jours ouvrés » des annonces par le délai affiché par le site.
 3. **Vers 9 h** : activer Marque, Search pro (9 groupes) et Génériques (si validée). Activer Shopping **seulement si au moins une famille est approuvée** dans Merchant.
 4. Vérifier que les annonces sont « Éligible » et « Approuvée » avec l'outil **Aperçu et diagnostic des annonces**, jamais par une recherche Google (elle fausse les chiffres).
 5. **Achat test** (M5) : depuis un téléphone, hors du réseau de l'atelier.
@@ -311,7 +319,9 @@ Lecture :
 | P1 | I3 : gbraid et wbraid dans l'export des conversions | Clics iPhone depuis les applications Google |
 | P2 | Fermetures exceptionnelles (atelier, Roly) dans `delivery.ts` | Dates estimées justes pendant les fermetures |
 | P2 | Conversion Stripe de secours : ajouter `value` HT et `currency` | Action secondaire, faible impact |
-| P2 | I6 (images via le CDN), I8 (rétractations), I9 (tailles), I10 (TVA Belgique), I11 (réassurance) | Inchangés depuis le 23/11 |
+| P2 | I6 (images via le CDN), I8 (rétractations), I9 (tailles), I10 (TVA Belgique), I11 (réassurance) | I6 fait le 19/12 pour le flux et le balisage. Les autres sont inchangés depuis le 23/11 |
+| P2 | I12 (ajout du 21/12) : dans les insights, part des commandes payées avec un code promo et montant des remises, par source | Mesurer ce que coûte la fenêtre −10 % sur le trafic payant (décision 10) |
+| P3 | I13 (ajout du 21/12) : `Content-Type: image/jpeg` forcé sur `/images/photo` ; photos du coloris de `?couleur=` dans le balisage Product ; vignettes « produits associés » via `/images/photo` | 5 photos Wizer partent en `application/octet-stream`. Le balisage montre le coloris par défaut sur 135 articles |
 | Agent SEO / gérant | Search Console : demander l'indexation de `/bonnet-personnalise`, `/flocage-t-shirt`, `/textile-publicitaire` et `/vetements-de-travail-personnalises` | Le trafic naturel est presque nul |
 
 ---
@@ -331,3 +341,7 @@ Lecture :
    - date de réouverture de Roly et de l'atelier ;
    - stock de départ (produits A, 841 €) : commandé aujourd'hui, comme prévu dans `docs/stock-plan.md` ?
 9. **Meta** : accord de principe pour créer le compte Business et poser le pixel et CAPI en février (0 € de média). Le reciblage se proposera fin février pour mars.
+10. **Fenêtre « −10 % sur votre 1re commande »** (ajout du 21/12, 0 € de dépense) : la garder pour les visiteurs venus des annonces, ou la masquer pour eux (`utm_medium=cpc` ou gclid présent).
+    - Sur une commande pro de 10 polos (176 € HT), le code coûte 17,60 € de marge, soit environ −23 %.
+    - Sur janvier (scénario médian), chaque tranche de 10 % de commandes avec code coûte environ 12,50 €.
+    - Recommandation : la garder en janvier, mesurer la part des commandes payantes avec code (demande I12), puis trancher fin janvier.
